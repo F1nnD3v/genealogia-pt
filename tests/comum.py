@@ -30,8 +30,9 @@ def esquema(nome: str) -> dict:
 
 
 def ficheiros_markdown() -> list[Path]:
-    pastas = ['metodo', 'prompts', 'casos', 'exemplos', 'fontes']
-    ficheiros = [RAIZ / 'README.md', RAIZ / 'README.en.md', RAIZ / 'CONTRIBUTING.md']
+    pastas = ['metodo', 'casos', 'exemplos', 'fontes']
+    ficheiros = [RAIZ / 'README.md', RAIZ / 'README.en.md', RAIZ / 'CONTRIBUTING.md',
+                 RAIZ / 'PROTOCOLO.md']
     for pasta in pastas:
         ficheiros.extend(sorted((RAIZ / pasta).rglob('*.md')))
     return [f for f in ficheiros if f.exists()]

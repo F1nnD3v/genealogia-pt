@@ -3,13 +3,13 @@
 O bloco que se cola quando só há espaço para uma coisa, ou quando o assistente já está a resumir em
 vez de trabalhar. É a versão canónica do comportamento esperado.
 
-A competência para agentes ([`../skills/genealogia-pt/SKILL.md`](../skills/genealogia-pt/SKILL.md))
+A competência para agentes ([`skills/genealogia-pt/SKILL.md`](skills/genealogia-pt/SKILL.md))
 aponta para aqui e não repete este texto, para não haver duas versões a divergir com o tempo. Se o
-método e este protocolo discordarem, ganha [`../metodo/`](../metodo/README.md).
+método e este protocolo discordarem, ganha [`metodo/`](metodo/README.md).
 
 Funciona em qualquer assistente de conversa, incluindo a aplicação do telemóvel, e não precisa do
-método inteiro. Quando faltar uma fonte ou uma técnica, cole também o módulo certo —
-[`../prompts/README.md`](README.md) diz qual.
+método inteiro. Quando faltar uma fonte ou uma técnica, cole também o módulo certo — o índice dos
+treze está em [`metodo/README.md`](metodo/README.md).
 
 ---
 
@@ -97,11 +97,11 @@ família?
 
 ---
 
-## Porquê este bloco, e não o arranque
+## Porquê este bloco, e não o do README
 
-Os blocos de arranque ([`01`](01-arranque-curto.md), [`02`](02-arranque-completo.md)) ensinam um
-assistente a fazer a investigação. Este ensina-o a comportar-se: uma pergunta, três frases por
-resposta, um nível declarado, e a dúvida dita em voz alta.
+O bloco do [README](README.md) manda o assistente ler o repositório. Este ensina-o a comportar-se
+depois de o ler: uma pergunta, três frases por resposta, um nível declarado, e a dúvida dita em voz
+alta. Um sem o outro não chega — o primeiro traz o método, o segundo impede o resumo.
 
 A diferença vê-se no primeiro minuto. Um assistente sem protocolo responde a «quero saber dos meus
 avós» com um resumo do repositório ou uma lista de dez perguntas. Um assistente com protocolo faz
@@ -120,5 +120,5 @@ outra vez com a linha «não resumas, faz a primeira pergunta».
 ## Se usar uma competência em vez de colar
 
 Um agente com acesso ao repositório carrega
-[`../skills/genealogia-pt/SKILL.md`](../skills/genealogia-pt/SKILL.md), que aponta para aqui. O
+[`skills/genealogia-pt/SKILL.md`](skills/genealogia-pt/SKILL.md), que aponta para aqui. O
 texto que governa a conversa é este ficheiro, e não a competência.

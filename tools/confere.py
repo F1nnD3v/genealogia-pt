@@ -24,8 +24,11 @@ RAIZ = Path(__file__).resolve().parent.parent
 
 # O que vai para dentro de um assistente. docs/ fica de fora: é gerado daqui e
 # a frescura já é testada. launch/ fica de fora: nunca foi publicado.
-PASTAS = ('metodo', 'prompts', 'casos', 'fontes', 'skills', 'integrations',
+PASTAS = ('metodo', 'casos', 'fontes', 'skills', 'integrations',
           'tools/templates', 'tools/assets')
+
+# Os ficheiros soltos à raiz que também vão para dentro de um assistente.
+FICHEIROS = ('README.md', 'README.en.md', 'AGENTS.md', 'PROTOCOLO.md', 'CONTRIBUTING.md')
 
 # Onde um trecho pode ficar escondido de quem lê a página. Um .css cala texto
 # de propósito e não conta: as regras de ecrã pequeno usam display:none.
@@ -128,7 +131,7 @@ def recado_escondido(caminho: str, texto: str) -> list[tuple[int, str]]:
 
 
 def ficheiros(raiz: Path = RAIZ) -> list[Path]:
-    lista: list[Path] = []
+    lista: list[Path] = [raiz / nome for nome in FICHEIROS if (raiz / nome).is_file()]
     for pasta in PASTAS:
         caminho = raiz / pasta
         if caminho.is_dir():

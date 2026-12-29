@@ -203,14 +203,7 @@ def guia_markdown() -> str:
         ('metodo/10-emigrantes.md', ''),
         ('metodo/11-ilhas.md', ''),
         ('metodo/12-roteiro.md', ''),
-        ('prompts/README.md', 'Parte II — Prompts'),
-        ('prompts/01-arranque-curto.md', ''),
-        ('prompts/02-arranque-completo.md', ''),
-        ('prompts/03-leitura-de-assento.md', ''),
-        ('prompts/04-conflito.md', ''),
-        ('prompts/05-diario-e-arvore.md', ''),
-        ('prompts/06-emigrantes.md', ''),
-        ('prompts/07-telemovel.md', ''),
+        ('PROTOCOLO.md', 'Parte II — Protocolo'),
         ('casos/README.md', 'Parte III — Casos'),
         ('casos/oleiros.md', ''),
         ('casos/lisboa.md', ''),
@@ -268,7 +261,27 @@ def diretorio_fontes_markdown() -> str:
 
 # --------------------------------------------------------------------------- home
 
+def bloco_de_arranque() -> str:
+    """O bloco que se manda, lido do README.
+
+    O site e o README dizem a mesma coisa porque é o mesmo texto. Um bloco copiado à mão para dentro
+    do gerador divergia à primeira alteração, e o leitor ficava com duas versões de confiança
+    diferente.
+    """
+    texto = (RAIZ / 'README.md').read_text(encoding='utf-8')
+    padrao = r'```\n(https://github\.com/TomasVSantos/genealogia-pt\n.*?)```'
+    encontrado = re.search(padrao, texto, re.S)
+    if not encontrado:
+        raise ValueError('o README.md já não tem o bloco de arranque entre crases')
+    return encontrado.group(1).rstrip('\n')
+
+
+def milhares(caracteres: int) -> str:
+    return f'{caracteres // 1000:.0f} mil'
+
+
 def home(shell: str, fontes: list[dict]) -> str:
+    o_bloco = bloco_de_arranque()
     total_mod = len(MODULOS)
     lidas = sum(1 for f in fontes if f['level'] == 'imagem')
     bloqueadas = sum(1 for f in fontes if f['level'] == 'bloqueado')
@@ -286,7 +299,7 @@ def home(shell: str, fontes: list[dict]) -> str:
     custos.</p>
     <div class="acoes">
       <a class="btn" href="comecar/index.html">Começar em três minutos</a>
-      <a class="btn-texto" href="prompts/01-arranque-curto.html">ou copiar o prompt</a>
+      <a class="btn-texto" href="#bloco">ou copiar o bloco</a>
     </div>
     <p class="mote">Nenhum nome entra na árvore sem rasto.</p>
   </div>
@@ -325,13 +338,18 @@ def home(shell: str, fontes: list[dict]) -> str:
     <li><h3>Abra uma conversa</h3>
       <p>No ChatGPT ou no Claude. Uma conversa por ramo: juntos, os avós paternos e os maternos
       começam a trocar pessoas.</p></li>
-    <li><h3>Cole o prompt</h3>
-      <p>Um bloco curto que proíbe invenções e pede uma pergunta de cada vez.</p></li>
+    <li><h3>Mande isto</h3>
+      <p>O endereço do repositório e o que abrir lá dentro. Proíbe invenções e pede uma pergunta de
+      cada vez.</p></li>
     <li><h3>Responda a uma pergunta</h3>
       <p>Só a uma. Lugares e pessoas primeiro; as datas vêm depois, e vêm mal.</p></li>
   </ol>
+  <div class="promptbox" id="bloco">
+    <button class="copiar" data-copiar="#o-bloco">Copiar</button>
+    <pre id="o-bloco">{html.escape(o_bloco, quote=False)}</pre>
+  </div>
   <div class="acoes">
-    <a class="btn btn--lacre" href="prompts/02-arranque-completo.html">Ver o prompt completo</a>
+    <a class="btn btn--lacre" href="PROTOCOLO.html">Ver o protocolo que ele segue</a>
     <a class="btn-texto" href="guia/genealogia-pt-guia.md">ou descarregar o guia em Markdown</a>
   </div>
 </section>
@@ -390,7 +408,7 @@ def home(shell: str, fontes: list[dict]) -> str:
 
 
 MAPA_CARDS = [
-    ('00-como-usar', 'Como usar', 'O que colar, e como não perder o fio entre sessões.'),
+    ('00-como-usar', 'Como usar', 'O que mandar, e como não perder o fio entre sessões.'),
     ('01-entrevista', 'Entrevista', 'O que perguntar em casa antes de tocar num arquivo.'),
     ('02-territorio', 'Território', 'De «Vale dos Pinheiros» até ao livro certo.'),
     ('03-nomes', 'Nomes', 'Porque o mesmo avô aparece com quatro apelidos.'),
@@ -475,8 +493,8 @@ def pagina_fontes(shell: str, fontes: list[dict]) -> str:
 
 # --------------------------------------------------------------------------- outras páginas
 
-def pagina_comecar(shell: str) -> str:
-    corpo = '''
+def pagina_comecar(shell: str, caracteres: int) -> str:
+    corpo = f'''
 <section class="wrap doc narrow">
   <p class="breadcrumb"><a href="../index.html">Início</a> › Começar</p>
   <h1>Começar em três minutos</h1>
@@ -487,27 +505,13 @@ def pagina_comecar(shell: str) -> str:
   <p>Uma por linha de família. Se estiver a fazer os avós paternos e os maternos, use duas conversas:
   as conversas longas começam a confundir pessoas com o mesmo nome.</p>
 
-  <h2>2. Cole o prompt de arranque</h2>
-  <p>Este bloco diz ao assistente que fontes portuguesas existem, proíbe-o de inventar referências, e
-  obriga-o a fazer uma pergunta de cada vez.</p>
+  <h2>2. Mande isto, tal e qual</h2>
+  <p>É a única coisa que há para mandar. A primeira linha é o endereço; o resto diz ao assistente o
+  que abrir lá dentro — as regras, o protocolo, o índice dos treze módulos e a competência para
+  agentes. Não há um bloco por situação, e não há nada para escolher.</p>
   <div class="promptbox">
-    <button class="copiar" data-copiar="#prompt-curto">Copiar</button>
-    <pre id="prompt-curto">Ajuda-me a investigar a minha família portuguesa. Regras, sem excepção:
-
-1. Uma pergunta de cada vez, e espera pela minha resposta.
-2. Nunca inventes referências: cotas, números de assento, fólios, livros ou endereços. Se não souberes, diz «não sei».
-3. Se não conseguires abrir uma ligação, diz isso e pede-me o texto da página. Não descrevas o que não abriste.
-4. Marca cada afirmação: documentado (com citação) / provável / hipótese / descartado.
-5. Não concluas que duas pessoas são a mesma por terem o mesmo nome. Pede duas coincidências independentes, uma delas não sendo o nome.
-6. Distingue nascimento de batismo e data lida de data calculada.
-7. No fim de cada resposta, escreve:
-   Diário: data | ramo | o que se procurou | onde | nível | resultado | próximo passo
-   Próxima pergunta: ...
-8. Privacidade: evita dados de pessoas vivas.
-
-Fontes portuguesas que existem e que podes usar quando eu as abrir: Tombo.pt (mapa dos livros paroquiais), Digitarq (catálogo dos arquivos, com cotas e imagens), GeneaPT (índice de assentos), FamilySearch (microfilmes), Arquivo.pt (páginas preservadas), CRAV (pedidos de reprodução). Na Madeira: Travessa e DRABL. Nos Açores: arquivos.azores.gov.pt.
-
-Começa por me perguntar o nome e a terra da pessoa mais antiga de quem tenho memória.</pre>
+    <button class="copiar" data-copiar="#bloco-arranque">Copiar</button>
+    <pre id="bloco-arranque">{html.escape(bloco_de_arranque(), quote=False)}</pre>
   </div>
 
   <h2>3. Responda a uma pergunta</h2>
@@ -515,45 +519,45 @@ Começa por me perguntar o nome e a terra da pessoa mais antiga de quem tenho me
   Ana de Jesus». As datas vêm depois, e vêm mal — quase ninguém se lembra do ano, e quem se lembra
   costuma errar dois ou três.</p>
 
+  <h2>Se ele resumir o repositório em vez de perguntar</h2>
+  <p>Escreva «não resumas: faz a primeira pergunta». Um assistente que abre o repositório e depois
+  resume não seguiu o protocolo, e o protocolo é a parte que interessa. Para saber se leu mesmo,
+  pergunte o que ele faz quando não consegue abrir uma ligação: a resposta certa é pedir-lhe o texto,
+  não descrever o que não viu.</p>
+
+  <h2>Se a conta não abrir ligações</h2>
+  <p>As aplicações de telemóvel e algumas contas gratuitas não abrem endereços. Nesse caso o
+  assistente di-lo-á na primeira linha, e resta o <a href="../guia/index.html">guia num ficheiro
+  só</a>: descarregue o Markdown, que tem cerca de {milhares(caracteres)} caracteres, e cole-o por
+  partes, dizendo sempre o que está a colar.</p>
+  <blockquote><p>Vou colar-te a parte I do método, em três mensagens. Lê-as e responde apenas
+  «lido» entre elas.</p></blockquote>
+
+  <h2>Se não houver espaço nem para isso</h2>
+  <p>Fica a linha que resolve metade do problema:</p>
+  <blockquote><p>Não tens acesso aos arquivos portugueses. Quando precisares de um documento que não
+  consegues abrir, pede-me para eu copiar o texto, e nunca inventes uma cota, um livro ou uma data.
+  Faz-me uma pergunta de cada vez.</p></blockquote>
+
   <h2>Depois disso</h2>
   <p>Siga o <a href="../metodo/12-roteiro.html">roteiro da primeira hora</a>: dez passos, uma hora, e
   no fim tem um nome documentado e um próximo passo escrito. Se quiser o método completo antes de
-  começar, o <a href="../metodo/index.html">método</a> tem treze módulos.</p>
-
-  <h2>Se preferir colar uma ligação</h2>
-  <p>Alguns assistentes leem um endereço e resumem-no. Cole o do guia e peça a leitura:</p>
-  <div class="promptbox">
-    <button class="copiar" data-copiar="#prompt-ligacao">Copiar</button>
-    <pre id="prompt-ligacao">Lê este documento e usa-o como método para a minha investigação:
-
-https://tomasvsantos.github.io/genealogia-pt/guia/genealogia-pt-guia.md
-
-Depois de o leres, diz-me em três linhas o que entendeste, e faz-me a primeira pergunta. Uma pergunta de cada vez. Não inventes referências de arquivo: se não estiveres certo, diz que não sabes.</pre>
-  </div>
-  <p class="pequeno">Se o assistente disser que não consegue abrir ligações, o caminho é descarregar o
-  guia e colar por partes. Ver <a href="../prompts/08-colar-a-ligacao.html">colar a ligação</a>.</p>
-
-  <h2>Se a conta não aceitar mensagens longas</h2>
-  <p>Use o <a href="../prompts/01-arranque-curto.html">prompt curto</a>. Há também uma versão para
-  <a href="../prompts/07-telemovel.html">telemóvel</a>, e uma linha única que funciona em qualquer
-  sítio:</p>
-  <blockquote><p>Faz-me perguntas, uma de cada vez, para reconstruir a minha família portuguesa. Não
-  inventes registos nem ligações. Para cada facto, diz se é documentado, provável ou hipótese.</p></blockquote>
+  começar, o <a href="../metodo/index.html">método</a> tem treze módulos, e o
+  <a href="../PROTOCOLO.html">protocolo</a> é o que o assistente segue.</p>
 </section>
 '''
     return pagina(shell, titulo='Começar · Caderneta',
-                  descricao='Comece a investigar a sua família portuguesa em três minutos, com um '
-                            'prompt para colar no ChatGPT ou no Claude.',
+                  descricao='Comece a investigar a sua família portuguesa em três minutos: mande o '
+                            'endereço do repositório e o bloco que o acompanha.',
                   corpo=corpo, profundidade=1)
 
 
 def pagina_guia(shell: str, caracteres: int) -> str:
-    milhares = f'{caracteres // 1000:.0f} mil'
     corpo = f'''
 <section class="wrap doc narrow">
   <p class="breadcrumb"><a href="../index.html">Início</a> › Guia</p>
   <h1>Guia completo, num ficheiro</h1>
-  <p>Todo o método, os prompts, os casos, os exemplos e o diretório de fontes num único ficheiro
+  <p>Todo o método, o protocolo, os casos, os exemplos e o diretório de fontes num único ficheiro
   Markdown. Serve para ler sem rede, imprimir, guardar, ou colar numa conversa em partes.</p>
 
   <div class="acoes">
@@ -570,11 +574,11 @@ def pagina_guia(shell: str, caracteres: int) -> str:
   </ul>
 
   <h2>Como colar numa conversa</h2>
-  <p>O ficheiro tem cerca de {milhares} caracteres. Cole por partes, nesta ordem, dizendo sempre o que
+  <p>O ficheiro tem cerca de {milhares(caracteres)} caracteres. Cole por partes, nesta ordem, dizendo sempre o que
   está a colar:</p>
   <ol>
     <li>«Vou colar-te a parte I do método. Lê-a e confirma em duas linhas.»</li>
-    <li>«Agora a parte II, os prompts. Aplica o de arranque.»</li>
+    <li>«Agora a parte II, o protocolo. Segue-o a partir daqui.»</li>
     <li>«Agora a parte V, as fontes. Usa só estas quando citares arquivos.»</li>
   </ol>
 
@@ -585,7 +589,7 @@ def pagina_guia(shell: str, caracteres: int) -> str:
   <h2>O que está lá dentro</h2>
   <ul>
     <li>Parte I — O método, treze módulos.</li>
-    <li>Parte II — Os sete prompts.</li>
+    <li>Parte II — O protocolo, e o bloco que se manda ao assistente.</li>
     <li>Parte III — Os seis casos.</li>
     <li>Parte IV — Exemplos: transcrição, diário, citação.</li>
     <li>Parte V — Tabela das 49 fontes verificadas, com nível e data.</li>
@@ -593,8 +597,8 @@ def pagina_guia(shell: str, caracteres: int) -> str:
 </section>
 '''
     return pagina(shell, titulo='Guia completo · Caderneta',
-                  descricao='Descarregue todo o método, prompts, casos e fontes num único ficheiro '
-                            'Markdown autónomo.',
+                  descricao='Descarregue todo o método, protocolo, casos e fontes num único '
+                            'ficheiro Markdown autónomo.',
                   corpo=corpo, profundidade=1)
 
 
@@ -649,7 +653,7 @@ def pagina_en_home(shell: str, fontes: list[dict]) -> str:
     <p class="lead">A research method written to be used inside an ordinary chat with ChatGPT or
     Claude. Free accounts and phones included. No API keys, no terminal, no recurring cost.</p>
     <div class="acoes">
-      <a class="btn" href="../prompts/02-arranque-completo.html">The starter prompt</a>
+      <a class="btn" href="../index.html#bloco">The block to send</a>
       <a class="btn-texto" href="../index.html">Read it in Portuguese</a>
     </div>
     <p class="mote">No name enters the tree without a trail.</p>
@@ -737,7 +741,7 @@ def construir(destino: Path = DOCS) -> dict:
     # páginas de markdown, mantendo a estrutura de directorias
     fontes_md = [
         'metodo/README.md', 'metodo/en/README.md',
-        'prompts/README.md', 'casos/README.md', 'exemplos/README.md', 'fontes/README.md',
+        'PROTOCOLO.md', 'casos/README.md', 'exemplos/README.md', 'fontes/README.md',
         'fontes/a-verificar.md', 'CONTRIBUTING.md',
         'metodo/en/00-como-usar.md', 'metodo/en/01-entrevista.md', 'metodo/en/02-territorio.md',
         'metodo/en/03-nomes.md', 'metodo/en/04-paleografia.md', 'metodo/en/05-prova.md',
@@ -746,8 +750,6 @@ def construir(destino: Path = DOCS) -> dict:
         'metodo/en/12-roteiro.md',
     ]
     fontes_md += [f'metodo/{slug}.md' for slug, _ in MODULOS]
-    fontes_md += sorted(str(p.relative_to(RAIZ)).replace('\\', '/')
-                        for p in (RAIZ / 'prompts').glob('[0-9]*.md'))
     fontes_md += [f'casos/{slug}.md' for slug, _, _ in CASOS]
     fontes_md += ['exemplos/transcricao.md', 'exemplos/diario.md', 'exemplos/citacao.md']
     fontes_md += ['integrations/README.md', 'integrations/mcp/README.md', 'skills/README.md',
@@ -777,9 +779,9 @@ def construir(destino: Path = DOCS) -> dict:
                            profundidade=profundidade, lang=lang, locale=locale))
 
     # páginas próprias
-    emit('index.html', home(shell, fontes))
-    emit('comecar/index.html', pagina_comecar(shell))
     guia = guia_markdown()
+    emit('index.html', home(shell, fontes))
+    emit('comecar/index.html', pagina_comecar(shell, len(guia)))
     emit('guia/index.html', pagina_guia(shell, len(guia)))
     emit('sobre/index.html', pagina_sobre(shell, fontes))
     emit('fontes/index.html', pagina_fontes(shell, fontes))

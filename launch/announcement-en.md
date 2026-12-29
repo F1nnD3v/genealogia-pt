@@ -31,7 +31,7 @@ What is in it:
   one 1790 foundling note; a newspaper that dates Fernando Pessoa's death by an adverb split across a
   line break; a Madeiran marriage index that warns you where it is unreliable; and a passport entry
   that names a destination and nothing else.
-- **Copy-paste prompts**, including a single-message starter for mobile.
+- **One link to send.** The assistant opens the repository and picks the module it needs.
 - **A single-file Markdown guide** you can read offline or paste into a chat in parts.
 - **An optional agent skill and a read-only MCP server**, with no dependencies.
 

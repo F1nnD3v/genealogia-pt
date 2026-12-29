@@ -1,7 +1,7 @@
 # O método
 
-Este diretório é a fonte de verdade. Tudo o resto — o sítio, os guias descarregáveis, os
-prompts, a competência para agentes — é gerado ou derivado daqui.
+Este diretório é a fonte de verdade. Tudo o resto — o sítio, os guias descarregáveis, o
+protocolo, a competência para agentes — é gerado ou derivado daqui.
 
 O método serve para uma coisa só: **levar um nome de família até ao assento que o prova**, com
 um rasto que outra pessoa possa seguir. Não serve para preencher uma árvore depressa.

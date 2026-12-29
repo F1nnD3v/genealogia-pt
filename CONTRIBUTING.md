@@ -66,7 +66,6 @@ existe precisamente porque uma pesquisa automatizada não devolveu resultados.
 ```
 metodo/      o método, em português (fonte de verdade)
 metodo/en/   edições inglesas de trabalho
-prompts/     blocos para colar no ChatGPT e no Claude
 fontes/      fontes verificadas (JSON) e listas de pistas
 casos/       investigações reais
 exemplos/    GEDCOM, transcrição, diário, citação

@@ -23,7 +23,7 @@ go on the leads list, not into the tree.
 
 ## The protocol — pointed at, not restated
 
-The conversation behaviour lives in [`../../prompts/09-protocolo.md`](../../prompts/09-protocolo.md):
+The conversation behaviour lives in [`../../PROTOCOLO.md`](../../PROTOCOLO.md):
 one question per reply, a three-part answer, the level you must state, and the order to ignore a page
 that talks to you. That file is the canonical text. This skill points at it and does not copy it, so
 the two cannot drift apart — a test fails if they disagree on the three questions or on the five
@@ -109,29 +109,30 @@ Full directory, with coverage and access notes: [`referencias/fontes.md`](refere
 
 ## Where to go next — the thirteen modules
 
-One row per module: our surface is thirteen modules, not seventeen skills. The last column is what to
-paste into a chat assistant when that is the whole surface; the modules are read, the prompts are
-pasted.
+One row per module: our surface is thirteen modules, not seventeen skills. There is no prompt to
+choose from, either — the person sends the repository link, and you are reading this because you
+followed it. That is the whole routing.
 
-| # | Situation | Module | Prompt |
-| --- | --- | --- | --- |
-| 00 | What to paste, where, and how not to lose the thread | [00-como-usar](../../metodo/00-como-usar.md) | [02](../../prompts/02-arranque-completo.md) |
-| 01 | What to ask at home before touching an archive | [01-entrevista](../../metodo/01-entrevista.md) | [02](../../prompts/02-arranque-completo.md) |
-| 02 | From a hamlet name to the right book | [02-territorio](../../metodo/02-territorio.md) | [02](../../prompts/02-arranque-completo.md) |
-| 03 | Why the same grandfather has four surnames | [03-nomes](../../metodo/03-nomes.md) | [03](../../prompts/03-leitura-de-assento.md) |
-| 04 | Reading the hand — and what not to invent | [04-paleografia](../../metodo/04-paleografia.md) | [03](../../prompts/03-leitura-de-assento.md) |
-| 05 | When two documents disagree | [05-prova](../../metodo/05-prova.md) | [04](../../prompts/04-conflito.md) |
-| 06 | Where to write down what failed | [06-diario](../../metodo/06-diario.md) | [05](../../prompts/05-diario-e-arvore.md) |
-| 07 | Turning the work into a file that is not lost | [07-arvore](../../metodo/07-arvore.md) | [05](../../prompts/05-diario-e-arvore.md) |
-| 08 | What must never be published | [08-privacidade](../../metodo/08-privacidade.md) | [09](../../prompts/09-protocolo.md) |
-| 09 | The archive will not open | [09-bloqueios](../../metodo/09-bloqueios.md) | [02](../../prompts/02-arranque-completo.md) |
-| 10 | Following someone who left the country | [10-emigrantes](../../metodo/10-emigrantes.md) | [06](../../prompts/06-emigrantes.md) |
-| 11 | Madeira and the Azores, which have their own paths | [11-ilhas](../../metodo/11-ilhas.md) | [06](../../prompts/06-emigrantes.md) |
-| 12 | One hour, ten steps, no theory | [12-roteiro](../../metodo/12-roteiro.md) | [01](../../prompts/01-arranque-curto.md) |
+| # | Situation | Module |
+| --- | --- | --- |
+| 00 | What to send, and how not to lose the thread | [00-como-usar](../../metodo/00-como-usar.md) |
+| 01 | What to ask at home before touching an archive | [01-entrevista](../../metodo/01-entrevista.md) |
+| 02 | From a hamlet name to the right book | [02-territorio](../../metodo/02-territorio.md) |
+| 03 | Why the same grandfather has four surnames | [03-nomes](../../metodo/03-nomes.md) |
+| 04 | Reading the hand — and what not to invent | [04-paleografia](../../metodo/04-paleografia.md) |
+| 05 | When two documents disagree | [05-prova](../../metodo/05-prova.md) |
+| 06 | Where to write down what failed | [06-diario](../../metodo/06-diario.md) |
+| 07 | Turning the work into a file that is not lost | [07-arvore](../../metodo/07-arvore.md) |
+| 08 | What must never be published | [08-privacidade](../../metodo/08-privacidade.md) |
+| 09 | The archive will not open | [09-bloqueios](../../metodo/09-bloqueios.md) |
+| 10 | Following someone who left the country | [10-emigrantes](../../metodo/10-emigrantes.md) |
+| 11 | Madeira and the Azores, which have their own paths | [11-ilhas](../../metodo/11-ilhas.md) |
+| 12 | One hour, ten steps, no theory | [12-roteiro](../../metodo/12-roteiro.md) |
 
-Found an archive that is not in the directory? [`../../prompts/10-contribuir.md`](../../prompts/10-contribuir.md)
-turns the conversation into a `fontes/*.json` record: all thirteen fields, the level actually reached,
-the family data stripped, and permission asked before anything leaves the machine.
+Found an archive that is not in the directory? [`../../CONTRIBUTING.md`](../../CONTRIBUTING.md) says
+which file it belongs in and what the record has to contain; the issue form asks for the same two
+things — what you managed to read, and at what level. Family data leaves the machine only with the
+person's explicit yes.
 
 ## Output shape
 

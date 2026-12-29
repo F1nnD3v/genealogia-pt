@@ -10,11 +10,11 @@
 ### O que ficou feito
 
 - **Método em treze módulos** (`metodo/`), em português europeu, com a escala de níveis — `imagem`, `registo`, `catálogo`, `informação`, `bloqueado` — como vocabulário comum entre método, fontes, casos e citações. Treze edições inglesas de trabalho em `metodo/en/`.
-- **Sete prompts** (`prompts/`), incluindo um bloco de arranque completo, um curto, um de leitura de assento e um de telemóvel. Todos proíbem referências inventadas e pedem uma pergunta de cada vez.
+- **Um bloco de arranque**, no `README.md`, mais o `PROTOCOLO.md`: o endereço do repositório e quatro ficheiros por ordem. Proíbe referências inventadas e pede uma pergunta de cada vez. Não há menus de prompts.
 - **Seis casos** (`casos/`): Oleiros (rural), Lisboa (urbano), Monção (identidade ambígua), sinal de exposto (documento contraditório), Madeira e Açores (índices insulares), passaporte (emigrante). Os quatro primeiros já existiam; os dois últimos foram escritos nesta sessão.
 - **Quarenta e nove fontes verificadas** (`fontes/`), em cinco ficheiros, cada uma com cobertura, pesquisa, acesso, alternativa, nível e data. `fontes/a-verificar.md` lista as pistas por confirmar.
 - **Esquemas, exemplos e ferramentas**: cinco esquemas JSON, GEDCOM 5.5.1 gerado e validado a partir de `exemplos/familia.json`, transcrição, diário e citações.
-- **Sítio estático** gerado em `docs/` por `tools/build.py`, com identidade portuguesa — papel, azulejo, lacre — e marca **Caderneta**. Inclui diretório de fontes filtrável, páginas de método, casos, prompts e guia de ficheiro único com cerca de 167 mil caracteres.
+- **Sítio estático** gerado em `docs/` por `tools/build.py`, com identidade portuguesa — papel, azulejo, lacre — e marca **Caderneta**. Inclui diretório de fontes filtrável, páginas de método, casos, protocolo e guia de ficheiro único com cerca de 167 mil caracteres.
 - **Competência para agentes** (`skills/genealogia-pt/`) e **servidor MCP de leitura** sem dependências (`integrations/mcp/`).
 - **Setenta e um testes**: esquemas, frescura de `docs/`, ligações internas, GEDCOM, paridade português/inglês, frontmatter da competência, servidor MCP e ausência de marcadores por preencher.
 - **Materiais de lançamento** (`launch/`), não publicados: metadados, anúncios em português e inglês, roteiro de contribuição a seis meses e checklist.

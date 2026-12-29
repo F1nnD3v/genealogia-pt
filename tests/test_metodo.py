@@ -1,4 +1,4 @@
-"""Testes do método, dos prompts, dos casos e da competência para agentes."""
+"""Testes do método, do bloco de arranque, dos casos e da competência para agentes."""
 
 from __future__ import annotations
 
@@ -7,9 +7,21 @@ import unittest
 
 from comum import RAIZ, ficheiros_markdown, todas_as_fontes
 
+import tools.build as build
+
 MODULOS = sorted((RAIZ / 'metodo').glob('[0-9][0-9]-*.md'))
 CASOS = [f for f in sorted((RAIZ / 'casos').glob('*.md')) if f.stem != 'README']
-PROMPTS = sorted((RAIZ / 'prompts').glob('[0-9]*.md'))
+PROTOCOLO = RAIZ / 'PROTOCOLO.md'
+READMES = (RAIZ / 'README.md', RAIZ / 'README.en.md')
+BLOCOS = re.compile(r'```\n(https://github\.com/TomasVSantos/genealogia-pt\n.*?)```', re.S)
+
+
+def bloco(caminho) -> str:
+    """O bloco que se manda, entre as crases do ficheiro."""
+    encontrado = BLOCOS.search(caminho.read_text(encoding='utf-8'))
+    assert encontrado, f'{caminho.name} já não tem o bloco de arranque'
+    return encontrado.group(1).strip('\n')
+
 
 RE_DATA_LONGA = r'em \d{1,2} de [a-zçãéíóúâêô]+ de \d{4}'
 RE_DATA_ISO = r'em \d{4}-\d{2}-\d{2}'
@@ -59,42 +71,41 @@ class TestesMetodo(unittest.TestCase):
         self.assertEqual([], sem_saida)
 
 
-class TestesPrompts(unittest.TestCase):
-    def test_existem_prompts(self):
-        self.assertGreaterEqual(len(PROMPTS), 6)
+class TestesBlocoDeArranque(unittest.TestCase):
+    """Um bloco, e o assistente vai buscar o resto ao repositório. Não há menu."""
 
-    def test_cada_prompt_tem_bloco_copiavel(self):
-        for ficheiro in PROMPTS:
-            with self.subTest(prompt=ficheiro.name):
-                self.assertIn('```', ficheiro.read_text(encoding='utf-8'))
+    ALVOS = ('AGENTS.md', 'PROTOCOLO.md', 'metodo/README.md', 'skills/genealogia-pt/SKILL.md')
 
-    def test_blocos_proibem_invencao(self):
-        for ficheiro in PROMPTS:
-            if ficheiro.name.startswith(('05', '07')):
-                continue
-            with self.subTest(prompt=ficheiro.name):
-                texto = ficheiro.read_text(encoding='utf-8').lower()
-                self.assertIn('invent', texto, 'o prompt deve proibir invenções')
+    def test_nao_ha_pasta_de_prompts(self):
+        self.assertFalse((RAIZ / 'prompts').exists(),
+                         'a pasta prompts/ era um menu; o bloco vive no README')
 
-    def test_arranque_completo_pede_uma_pergunta_de_cada_vez(self):
-        texto = (RAIZ / 'prompts' / '02-arranque-completo.md').read_text(encoding='utf-8').lower()
-        self.assertIn('uma pergunta de cada vez', texto)
+    def test_cada_readme_tem_um_bloco_so(self):
+        for caminho in READMES:
+            with self.subTest(readme=caminho.name):
+                self.assertEqual(1, len(BLOCOS.findall(caminho.read_text(encoding='utf-8'))))
 
-    def test_arranque_completo_referencia_fontes_portuguesas(self):
-        texto = (RAIZ / 'prompts' / '02-arranque-completo.md').read_text(encoding='utf-8')
-        for fonte in ('Tombo.pt', 'Digitarq', 'GeneaPT', 'FamilySearch', 'Arquivo.pt', 'CRAV'):
-            with self.subTest(fonte=fonte):
-                self.assertIn(fonte, texto)
-
-    def test_o_prompt_da_ligacao_encaminha_para_o_repositorio(self):
-        """Um endereço, e o assistente chega às regras, ao protocolo e à competência."""
-        texto = (RAIZ / 'prompts' / '08-colar-a-ligacao.md').read_text(encoding='utf-8')
-        for alvo in ('github.com/TomasVSantos/genealogia-pt',
-                     'raw.githubusercontent.com/TomasVSantos/genealogia-pt/main/',
-                     'prompts/09-protocolo.md', 'metodo/README.md',
-                     'skills/genealogia-pt/SKILL.md'):
+    def test_o_bloco_aponta_para_ficheiros_que_existem(self):
+        texto = bloco(RAIZ / 'README.md')
+        for alvo in self.ALVOS:
             with self.subTest(alvo=alvo):
                 self.assertIn(alvo, texto)
+                self.assertTrue((RAIZ / alvo).is_file(), f'{alvo} não existe')
+
+    def test_o_bloco_proibe_invencao_e_pede_uma_pergunta(self):
+        texto = bloco(RAIZ / 'README.md').lower()
+        self.assertIn('não inventes', texto)
+        self.assertIn('uma pergunta de cada vez', texto)
+        self.assertIn('a tua primeira resposta é uma pergunta', texto)
+
+    def test_o_bloco_do_readme_e_o_do_modulo_00_sao_o_mesmo(self):
+        """Quem cola o guia em vez do README tem de encontrar a mesma frase."""
+        self.assertEqual(bloco(RAIZ / 'README.md'),
+                         bloco(RAIZ / 'metodo' / '00-como-usar.md'))
+
+    def test_o_sitio_publica_o_bloco_a_partir_do_readme(self):
+        """A página Começar e o README não podem divergir: é o mesmo texto."""
+        self.assertEqual(bloco(RAIZ / 'README.md'), build.bloco_de_arranque())
 
 
 class TestesCasos(unittest.TestCase):
@@ -163,7 +174,7 @@ class TestesCompetencia(unittest.TestCase):
 class TestesProtocolo(unittest.TestCase):
     """O protocolo é o texto canónico; a competência aponta para ele e não o repete."""
 
-    PROTOCOLO = RAIZ / 'prompts' / '09-protocolo.md'
+    PROTOCOLO = RAIZ / 'PROTOCOLO.md'
     COMPETENCIA = RAIZ / 'skills' / 'genealogia-pt' / 'SKILL.md'
     PERGUNTAS = ('Onde está?', 'Quem leu?', 'O que é que isto prova')
     NIVEIS = ('imagem', 'registo', 'catálogo', 'informação', 'bloqueado')
@@ -189,7 +200,7 @@ class TestesProtocolo(unittest.TestCase):
                     self.assertIn('`' + nivel + '`', texto, 'as duas versões divergiram')
 
     def test_a_competencia_aponta_para_o_protocolo(self):
-        self.assertIn('09-protocolo.md', self.COMPETENCIA.read_text(encoding='utf-8'))
+        self.assertIn('../../PROTOCOLO.md', self.COMPETENCIA.read_text(encoding='utf-8'))
 
     def test_a_tabela_de_encaminhamento_tem_os_treze_modulos(self):
         competencia = self.COMPETENCIA.read_text(encoding='utf-8')
@@ -199,13 +210,13 @@ class TestesProtocolo(unittest.TestCase):
             with self.subTest(modulo=modulo.name):
                 self.assertIn(f'metodo/{modulo.name}', competencia)
 
-    def test_os_prompts_da_tabela_existem(self):
+    def test_a_tabela_de_encaminhamento_aponta_para_o_que_existe(self):
         competencia = self.COMPETENCIA.read_text(encoding='utf-8')
-        alvos = re.findall(r'\((\.\./\.\./prompts/[^)]+)\)', competencia)
-        self.assertTrue(alvos, 'a tabela deve apontar para os prompts')
+        alvos = re.findall(r'\]\(\.\./\.\./([^)#]+)\)', competencia)
+        self.assertTrue(alvos, 'a tabela deve encaminhar para o método')
         for alvo in alvos:
             with self.subTest(alvo=alvo):
-                self.assertTrue((RAIZ / 'skills' / 'genealogia-pt' / alvo).resolve().exists())
+                self.assertTrue((RAIZ / alvo).exists(), f'{alvo} não existe')
 
 
 class TestesAgentes(unittest.TestCase):
@@ -215,7 +226,7 @@ class TestesAgentes(unittest.TestCase):
 
     def test_agents_md_diz_onde_estao_as_regras(self):
         texto = (RAIZ / 'AGENTS.md').read_text(encoding='utf-8')
-        for alvo in ('metodo/README.md', 'prompts/09-protocolo.md'):
+        for alvo in ('metodo/README.md', 'PROTOCOLO.md'):
             with self.subTest(alvo=alvo):
                 self.assertIn(alvo, texto)
         self.assertIn('checked', texto)

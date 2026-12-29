@@ -31,7 +31,7 @@ Está tudo aberto:
 — 13 módulos de método (entrevista, território, nomes, paleografia, prova, diário, GEDCOM)
 — 49 fontes verificadas, com data e nível: `imagem`, `registo`, `catálogo`, `informação`, `bloqueado`
 — 6 casos reais, com as falhas incluídas
-— prompts prontos a colar
+— uma ligação para mandar ao assistente, que abre o resto sozinho
 — guia num ficheiro único, para ler sem rede
 
 ---
