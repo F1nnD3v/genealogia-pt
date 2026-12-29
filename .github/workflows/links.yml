@@ -1,0 +1,30 @@
+name: Endereços das fontes
+
+on:
+  schedule:
+    - cron: '0 7 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  enderecos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verificar os endereços das fontes
+        run: python tools/verificar_links.py --rede
+      - name: Publicar a tabela no resumo do trabalho
+        if: always()
+        run: |
+          relatorio=$(ls -1t relatorios/links-*.md 2>/dev/null | head -1)
+          if [ -n "$relatorio" ]; then
+            cat "$relatorio" >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "O verificador não chegou a gravar relatório." >> "$GITHUB_STEP_SUMMARY"
+          fi

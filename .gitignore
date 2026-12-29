@@ -15,3 +15,6 @@ private/
 *.ged
 !exemplos/*.ged
 !docs/exemplos/*.ged
+
+# Relatórios locais do verificador de endereços
+relatorios/
