@@ -29,26 +29,32 @@ Cada linha é verificável. Nenhuma é uma opinião.
 - [ ] Nenhum caso apresenta uma hipótese como facto.
 - [ ] Os anúncios não prometem resultados que o método não entrega.
 
-## Sítio
+## Sítio — feito em 2026-12-29
 
-- [ ] GitHub Pages configurado para o ramo `main`, pasta `/docs`.
-- [ ] `docs/index.html` abre e o menu funciona em ecrã de 390 px.
-- [ ] `og:image` aponta para `docs/assets/social.png` e a imagem existe.
-- [ ] `docs/guia/genealogia-pt-guia.md` descarrega e abre num editor de texto.
-- [ ] `hreflang` entre `pt-PT` e `en` aponta para páginas existentes.
-- [ ] Nenhuma ligação interna quebrada (teste automático).
+- [x] GitHub Pages configurado para o ramo `main`, pasta `/docs`, com HTTPS forçado.
+- [x] `docs/index.html` abre e o menu funciona em ecrã de 390 px.
+- [x] `og:image` em URL absoluto, a apontar para `assets/social.png` (1200 × 630).
+- [x] `docs/guia/genealogia-pt-guia.md` é servido como `text/markdown`, sem processamento do Jekyll
+      (graças ao `.nojekyll`).
+- [x] `hreflang` entre `pt-PT` e `en` a apontar para páginas existentes.
+- [x] Nenhuma ligação interna quebrada (teste automático e verificação por HTTP).
+- [x] Página 404 personalizada, a responder com estado 404.
 
 ## Repositório
 
-- [ ] Descrição, tópicos e imagem social carregados (ver [`metadados.md`](metadados.md)).
-- [ ] Licença MIT seleccionada na interface.
-- [ ] `CONTRIBUTING.md` referido no README.
-- [ ] Modelos de issue criados (`.github/ISSUE_TEMPLATE/`).
-- [ ] Acção de CI activa e verde no primeiro push.
+- [x] Descrição, `homepage` e doze tópicos aplicados.
+- [ ] Imagem de pré-visualização social carregada em Settings → Social preview (passo manual; não há
+      API para isto).
+- [ ] Licença MIT seleccionada na interface, para o badge aparecer.
+- [x] `CONTRIBUTING.md` referido no README.
+- [x] Modelos de issue criados (`.github/ISSUE_TEMPLATE/`).
+- [x] Acção de CI activa e verde. (A primeira execução falhou por um `.ged` ignorado; ver
+      [`../PROGRESS.md`](../PROGRESS.md).)
 
 ## Decisão
 
-- [ ] O autor aprovou a publicação.
+- [x] O autor aprovou a publicação do sítio e do repositório, em 2026-12-29.
+- [ ] Os anúncios foram aprovados. Pôr o sítio no ar não é anunciar.
 - [ ] A data de publicação foi escolhida, e não é a seguir a uma alteração grande sem revisão.
 
 A última linha é a mais importante. Publicar no mesmo dia em que se mexe em 80 ficheiros é a forma

@@ -33,7 +33,8 @@ Ordem de prioridade: `genealogia`, `portugal`, `genealogy`, `family-history`, `a
 [`../tools/assets/social.png`](../tools/assets/social.png) — 1200 × 630, fundo papel, faixa de
 azulejo, régua tipográfica e o selo «sem rasto». É a mesma imagem referida pelo `og:image` do sítio.
 
-Para o GitHub, carregue-a em Settings → Social preview.
+Para o GitHub, carregue-a em Settings → Social preview. É o único passo do lançamento que não tem
+API: tem de ser feito na interface.
 
 ## Texto da página inicial do repositório
 
@@ -43,9 +44,10 @@ Em português, o que já está no [`../README.md`](../README.md), primeiras trê
 > Sem chaves de API. Sem terminal. Sem instalar nada. Sem custos recorrentes.
 > *Nenhum nome entra na árvore sem rasto.*
 
-## GitHub Pages
+## GitHub Pages — configurado
 
-- Origem: ramo `main`, pasta `/docs`.
+- Origem: ramo `main`, pasta `/docs`. HTTPS forçado. Verificado em 2026-12-29.
+- `docs/.nojekyll` presente, para o Pages servir o guia `.md` como ficheiro em vez de o converter.
 - Domínio: o gratuito (`tomasvsantos.github.io/genealogia-pt`) é suficiente. Um domínio próprio é
   custo recorrente e contradiz a promessa do projeto.
 - `docs/` é gerado por `tools/build.py`. Não editar à mão.

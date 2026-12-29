@@ -1,7 +1,11 @@
 # Lançamento
 
-Materiais prontos a usar **depois de aprovação**. Nada aqui foi publicado: nem o sítio, nem um
-anúncio, nem uma mensagem.
+Materiais prontos a usar **depois de aprovação**.
+
+Estado em 29 de dezembro de 2026: o **sítio está publicado** em
+`https://tomasvsantos.github.io/genealogia-pt/`, com repositório público e CI verde. Os **anúncios
+não saíram** — nada foi publicado no X, no LinkedIn nem em comunidades. Pôr o sítio no ar e anunciá-lo
+são duas decisões diferentes, e a segunda continua em aberto.
 
 ## O que está pronto
 

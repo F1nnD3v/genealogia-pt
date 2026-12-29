@@ -27,6 +27,14 @@
 - A lista de locais do DRABL tem 67 entradas: 53 paróquias, 11 conservatórias, a Administração do Concelho do Funchal e duas igrejas não católicas. A presença da Igreja Inglesa e da Presbiteriana muda o que se procura num ramo protestante do Funchal.
 - **Bloqueios reais registados com data**: visualizadores do DigitArq em «A atualizar dados»; `arquivos.azores.gov.pt` e a BPARPD com desafio de segurança; `abm.madeira.gov.pt` sem DNS; `repositoriohistorico.pt` com certificado inválido; `purl.pt` com tempo esgotado; Hemeroteca Digital com 403.
 
+### Publicação
+
+- O sítio está no ar em `https://tomasvsantos.github.io/genealogia-pt/`, servido do ramo `main`, pasta `/docs`, com HTTPS forçado. Verificado por HTTP e num navegador: home, fontes, método, casos, inglês, guia e assets respondem 200; o 404 devolve a página personalizada com estado 404.
+- O guia é servido como `text/markdown` (172 565 bytes, o ficheiro inteiro) porque o `docs/.nojekyll` desliga o processamento do Jekyll. Sem isso, o Pages teria convertido o Markdown em HTML e a promessa de «descarregar o guia» seria falsa.
+- Descrição, `homepage` e doze tópicos aplicados ao repositório. A imagem de pré-visualização social continua a exigir um passo manual no GitHub (Settings → Social preview), porque não há API para isso.
+- O primeiro CI falhou depois do push, e por uma razão que só aparece fora do Windows: `.gitignore` com `*.ged` apanhava também `docs/exemplos/familia.ged`. No Linux, o clone não trazia o ficheiro, o build copiava menos um e dois testes caíram. Localmente passava porque o ficheiro existia em disco. Corrigido com regras explícitas de reabertura, e o gerador passou a falhar quando falta um asset ou um estático — melhor um erro na construção do que uma ligação morta publicada.
+- Anúncios continuam por publicar. Pôr o sítio no ar não é anunciar; a decisão de anunciar é outra.
+
 ### O que não foi feito
 
 - Os **arquivos diocesanos** continuam por verificar. São nove instituições e a mais importante lacuna do diretório, porque é lá que estão as dispensas de impedimento.
