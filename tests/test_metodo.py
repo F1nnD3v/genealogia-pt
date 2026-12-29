@@ -150,6 +150,68 @@ class TestesCompetencia(unittest.TestCase):
         self.assertEqual(set(), citados - ids, 'a competência cita fontes que não existem')
 
 
+class TestesProtocolo(unittest.TestCase):
+    """O protocolo é o texto canónico; a competência aponta para ele e não o repete."""
+
+    PROTOCOLO = RAIZ / 'prompts' / '09-protocolo.md'
+    COMPETENCIA = RAIZ / 'skills' / 'genealogia-pt' / 'SKILL.md'
+    PERGUNTAS = ('Onde está?', 'Quem leu?', 'O que é que isto prova')
+    NIVEIS = ('imagem', 'registo', 'catálogo', 'informação', 'bloqueado')
+
+    def test_colado_sozinho_abre_com_uma_pergunta(self):
+        texto = self.PROTOCOLO.read_text(encoding='utf-8').lower()
+        self.assertIn('a tua primeira resposta é uma pergunta', texto)
+        self.assertIn('uma pergunta de cada vez', texto)
+        self.assertIn('não resumas', texto)
+
+    def test_protocolo_e_competencia_concordam_nas_tres_perguntas(self):
+        for ficheiro in (self.PROTOCOLO, self.COMPETENCIA):
+            texto = ficheiro.read_text(encoding='utf-8')
+            for pergunta in self.PERGUNTAS:
+                with self.subTest(ficheiro=ficheiro.name, pergunta=pergunta):
+                    self.assertIn(pergunta, texto, 'as duas versões divergiram')
+
+    def test_protocolo_e_competencia_concordam_nos_cinco_niveis(self):
+        for ficheiro in (self.PROTOCOLO, self.COMPETENCIA):
+            texto = ficheiro.read_text(encoding='utf-8')
+            for nivel in self.NIVEIS:
+                with self.subTest(ficheiro=ficheiro.name, nivel=nivel):
+                    self.assertIn('`' + nivel + '`', texto, 'as duas versões divergiram')
+
+    def test_a_competencia_aponta_para_o_protocolo(self):
+        self.assertIn('09-protocolo.md', self.COMPETENCIA.read_text(encoding='utf-8'))
+
+    def test_a_tabela_de_encaminhamento_tem_os_treze_modulos(self):
+        competencia = self.COMPETENCIA.read_text(encoding='utf-8')
+        self.assertEqual([f'{numero:02d}' for numero in range(13)],
+                         re.findall(r'^\| (\d\d) \|', competencia, re.M))
+        for modulo in MODULOS:
+            with self.subTest(modulo=modulo.name):
+                self.assertIn(f'metodo/{modulo.name}', competencia)
+
+    def test_os_prompts_da_tabela_existem(self):
+        competencia = self.COMPETENCIA.read_text(encoding='utf-8')
+        alvos = re.findall(r'\((\.\./\.\./prompts/[^)]+)\)', competencia)
+        self.assertTrue(alvos, 'a tabela deve apontar para os prompts')
+        for alvo in alvos:
+            with self.subTest(alvo=alvo):
+                self.assertTrue((RAIZ / 'skills' / 'genealogia-pt' / alvo).resolve().exists())
+
+
+class TestesAgentes(unittest.TestCase):
+    def test_agents_md_e_curto(self):
+        texto = (RAIZ / 'AGENTS.md').read_text(encoding='utf-8')
+        self.assertLessEqual(len(texto.splitlines()), 15, 'AGENTS.md tem de caber em quinze linhas')
+
+    def test_agents_md_diz_onde_estao_as_regras(self):
+        texto = (RAIZ / 'AGENTS.md').read_text(encoding='utf-8')
+        for alvo in ('metodo/README.md', 'prompts/09-protocolo.md'):
+            with self.subTest(alvo=alvo):
+                self.assertIn(alvo, texto)
+        self.assertIn('checked', texto)
+        self.assertIn('inventado', texto)
+
+
 class TestesRepositorio(unittest.TestCase):
     def test_readme_credita_o_original(self):
         for nome in ('README.md', 'README.en.md'):
