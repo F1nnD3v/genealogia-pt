@@ -12,6 +12,7 @@ O objectivo é produzir um ficheiro honesto: onde falta o pai, não se cria um p
 from __future__ import annotations
 
 import argparse
+import calendar
 import json
 import re
 import sys
@@ -34,6 +35,16 @@ def _mes(numero: int) -> str:
     return MESES[numero - 1]
 
 
+def _dia_mes_ano(dia: int, mes: int, ano: int) -> str:
+    """Recusa dias que não existem. Até 1582 os anos bissextos são os do calendário juliano."""
+    nome_mes = _mes(mes)
+    bissexto = calendar.isleap(ano) or (ano <= 1582 and ano % 4 == 0)
+    ultimo = 29 if mes == 2 and bissexto else calendar.mdays[mes]
+    if not 1 <= dia <= ultimo:
+        raise ValueError(f'dia inválido: {dia:02d}/{mes:02d}/{ano}')
+    return f'{dia:02d} {nome_mes} {ano}'
+
+
 def data_gedcom(texto: str, qualificador: str = 'exata') -> str:
     """Converte 26/11/1899 ou 1875-03-27 numa data GEDCOM, com qualificador."""
     texto = (texto or '').strip()
@@ -44,12 +55,12 @@ def data_gedcom(texto: str, qualificador: str = 'exata') -> str:
     m = re.fullmatch(r'(\d{1,2})[/-](\d{1,2})[/-](\d{4})', texto)
     if m:
         dia, mes, ano = int(m.group(1)), int(m.group(2)), int(m.group(3))
-        return f'{prefixo}{dia:02d} {_mes(mes)} {ano}'
+        return prefixo + _dia_mes_ano(dia, mes, ano)
 
     m = re.fullmatch(r'(\d{4})-(\d{2})-(\d{2})', texto)
     if m:
         ano, mes, dia = int(m.group(1)), int(m.group(2)), int(m.group(3))
-        return f'{prefixo}{dia:02d} {_mes(mes)} {ano}'
+        return prefixo + _dia_mes_ano(dia, mes, ano)
 
     m = re.fullmatch(r'(\d{4})', texto)
     if m:

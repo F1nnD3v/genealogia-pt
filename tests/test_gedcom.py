@@ -38,6 +38,18 @@ class TestesDatas(unittest.TestCase):
         with self.assertRaises(ValueError):
             gedcom.data_gedcom('01/13/1900')
 
+    def test_dia_inexistente_falha(self):
+        for data in ('45/01/1900', '1900-02-31', '29/02/1900', '00/05/1880'):
+            with self.subTest(data), self.assertRaises(ValueError):
+                gedcom.data_gedcom(data)
+
+    def test_ano_bissexto(self):
+        self.assertEqual('29 FEB 1896', gedcom.data_gedcom('29/02/1896'))
+
+    def test_ano_bissexto_juliano(self):
+        """1500 foi bissexto no calendário juliano, em uso em Portugal até 1582."""
+        self.assertEqual('29 FEB 1500', gedcom.data_gedcom('29/02/1500'))
+
 
 class TestesValidacao(unittest.TestCase):
     def test_exemplo_e_valido(self):
