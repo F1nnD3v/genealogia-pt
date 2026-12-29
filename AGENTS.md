@@ -10,8 +10,9 @@ do que um.
   geração de código. A autoria é de quem revê e assina, não de quem escreveu o texto.
 - Autor e committer são `Tomás <96129424+TomasVSantos@users.noreply.github.com>`. Não introduza no
   histórico outra identidade nem outro endereço.
-- A mensagem diz o que mudou e o que foi medido ou verificado. Português europeu, Acordo Ortográfico
-  de 1990, sem emojis, como manda o [`CONTRIBUTING.md`](CONTRIBUTING.md).
+- A mensagem é em **inglês** e diz o que mudou e o que foi medido ou verificado. Sem emojis. O resto
+  do repositório — método, casos, sítio — continua em português europeu; os commits, não. Ver o
+  [`CONTRIBUTING.md`](CONTRIBUTING.md).
 - O `commit-msg` em `.githooks/` recusa esses rodapés e a CI verifica o histórico. Se o commit não
   passar, corrija a mensagem — não contorne o hook com `--no-verify`.
 
