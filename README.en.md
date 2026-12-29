@@ -32,7 +32,8 @@ when it does not know.
 
 1. **Open a new chat** in ChatGPT or Claude.
 2. **Paste a starter prompt:** [short](prompts/01-arranque-curto.md) ·
-   [full](prompts/02-arranque-completo.md) · [mobile](prompts/07-telemovel.md).
+   [full](prompts/02-arranque-completo.md) · [mobile](prompts/07-telemovel.md) · or
+   [paste the guide link](prompts/08-colar-a-ligacao.md).
 3. **Answer one question.** Only one.
 
 Then follow the [first hour](metodo/12-roteiro.md). At the end you have one documented name and one

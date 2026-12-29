@@ -2042,6 +2042,7 @@ API, sem conta paga. Funcionam também na aplicação do telemóvel.
 | Quero o diário e um ficheiro GEDCOM | [`05-diario-e-arvore.md`](https://github.com/TomasVSantos/genealogia-pt/blob/main/prompts/05-diario-e-arvore.md) |
 | O ramo emigrou | [`06-emigrantes.md`](https://github.com/TomasVSantos/genealogia-pt/blob/main/prompts/06-emigrantes.md) |
 | Estou no telemóvel e com pressa | [`07-telemovel.md`](https://github.com/TomasVSantos/genealogia-pt/blob/main/prompts/07-telemovel.md) |
+| Quero só colar uma ligação | [`08-colar-a-ligacao.md`](https://github.com/TomasVSantos/genealogia-pt/blob/main/prompts/08-colar-a-ligacao.md) |
 
 ## Como usar, em quatro passos
 
