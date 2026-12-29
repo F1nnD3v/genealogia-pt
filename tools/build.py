@@ -25,6 +25,7 @@ from markdown_it import MarkdownIt
 RAIZ = Path(__file__).resolve().parent.parent
 DOCS = RAIZ / 'docs'
 GITHUB = 'https://github.com/TomasVSantos/genealogia-pt'
+BASE_URL = 'https://tomasvsantos.github.io/genealogia-pt/'
 GITHUB_BLOB = GITHUB + '/blob/main/'
 
 # Páginas de método, por ordem, com o título curto usado nas listagens.
@@ -125,7 +126,8 @@ def pagina(shell: str, *, titulo: str, descricao: str, corpo: str, profundidade:
             .replace('{{raiz}}', raiz)
             .replace('{{lang}}', lang)
             .replace('{{locale}}', locale)
-            .replace('{{github}}', GITHUB))
+            .replace('{{github}}', GITHUB)
+            .replace('{{base}}', BASE_URL))
 
 
 def cartao(ficheiro: str, numero: str, titulo: str, texto: str, etiqueta: str = '') -> str:
@@ -669,7 +671,7 @@ def construir(destino: Path = DOCS) -> dict:
 
     def emit(rel: str, texto: str) -> None:
         caminho = destino / rel
-        escrever(caminho, texto)
+        escrever(caminho, texto.replace('{{absolute}}', BASE_URL + rel))
         gerados.append(caminho)
 
     if destino.exists():
@@ -742,6 +744,7 @@ def construir(destino: Path = DOCS) -> dict:
         *[(f, 'exemplos/' + f.name) for f in sorted((RAIZ / 'exemplos').glob('*.json'))],
         *[(f, 'exemplos/' + f.name) for f in sorted((RAIZ / 'exemplos').glob('*.ged'))],
         (RAIZ / 'LICENSE', 'LICENSE'),
+        (RAIZ / 'tools' / 'assets' / 'nojekyll', '.nojekyll'),
     ]
     for origem, rel in estaticos:
         if origem.exists():
@@ -749,6 +752,18 @@ def construir(destino: Path = DOCS) -> dict:
             destino_ficheiro.parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(origem, destino_ficheiro)
             gerados.append(destino_ficheiro)
+
+    emit('404.html', pagina(
+        shell,
+        titulo='Página não encontrada · Caderneta',
+        descricao='Esta página não existe. Volte ao início ou procure nas fontes verificadas.',
+        corpo='<section class="wrap doc narrow"><h1>Esta página não existe</h1>'
+              '<p>Pode ter mudado de endereço, ou nunca ter existido. Nada aqui é inventado, '
+              'incluindo esta página.</p>'
+              '<div class="acoes"><a class="btn" href="' + BASE_URL + '">Voltar ao início</a>'
+              '<a class="btn btn--ghost" href="' + BASE_URL + 'fontes/">Ver as fontes</a></div>'
+              '</section>',
+        profundidade=0))
 
     # guia de ficheiro único
     emit('guia/genealogia-pt-guia.md', guia)
