@@ -51,6 +51,15 @@
 - **Não redistribuir imagens de arquivo.** Citar e ligar, porque as condições de reprodução variam e algumas exigem autorização.
 - **Dizer o nível de leitura em cada entrada.** É a única forma de um leitor saber se está a ver um documento ou uma descrição de documento.
 
+### A página de entrada, refeita
+
+- A home tinha nove secções seguidas, cada uma com um título e uma grelha simétrica de cartões iguais. Catorze caixas com a mesma sombra e a mesma borda davam o mesmo peso a tudo, e a página lia-se como um modelo. A identidade estava certa — papel, azul de azulejo, lacre —; o que estava errado era a composição.
+- Troquei as grelhas por fios. Página de rosto com título, promessa e uma ficha de números; a oposição entre guias antigos e guias de IA em duas colunas com um fio de cor; os três passos em figuras de lacre; o método como índice de catálogo, com fio de pontos entre o título e a descrição; os casos como processos; os números das fontes numa linha de figuras; o que o projeto não faz em lista de definições. Um botão de acção, e o resto em texto.
+- A página interior ganhou medida de leitura de 40 rem, centrada, com tabelas e blocos de prompt a romper a coluna como estampas. Havia linhas com mais de 140 letras.
+- **Cada bloco de código passou a ter botão de copiar**, acrescentado por JavaScript. Havia dois blocos com botão escrito à mão e trinta e quatro sem ele no guia de ficheiro único — exactamente o documento que as pessoas colam numa conversa.
+- Medi o que se pode medir: nenhum estouro horizontal em oitenta e quatro páginas entre 320 e 1920 px. O cabeçalho estourava a 360 px por causa do lema ao lado da marca e passou a escondê-lo abaixo de 384. Duas páginas estouravam 22 px por causa de uma cota do DigitArq e de um endereço do Arquivo.pt sem pontos de quebra — anterior a esta sessão, corrigido com `overflow-wrap`.
+- Saíram os cartões, as grelhas, o selo rodado e o fundo de dois gradientes. O CSS ficou com menos regras do que tinha, e não entrou nenhuma dependência externa nem fonte descarregada.
+
 ## Próxima sessão
 
 1. Abrir os arquivos diocesanos, começando por Braga e Portalegre, com uma dispensa de impedimento citada como exemplo.

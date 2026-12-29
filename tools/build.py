@@ -130,11 +130,20 @@ def pagina(shell: str, *, titulo: str, descricao: str, corpo: str, profundidade:
             .replace('{{base}}', BASE_URL))
 
 
-def cartao(ficheiro: str, numero: str, titulo: str, texto: str, etiqueta: str = '') -> str:
-    selo = f'<span class="num">{html.escape(numero)}</span>' if numero else ''
-    meta = f'<p class="pequeno">{html.escape(etiqueta)}</p>' if etiqueta else ''
-    return (f'<a class="card card--link" href="{html.escape(ficheiro)}">{selo}'
-            f'<h3>{html.escape(titulo)}</h3><p>{html.escape(texto)}</p>{meta}</a>')
+def linha_indice(ficheiro: str, numero: str, titulo: str, texto: str) -> str:
+    """Uma entrada de índice: número, título, fio de pontos, descrição."""
+    return (f'<li><a href="{html.escape(ficheiro)}">'
+            f'<span class="indice__num">{html.escape(numero)}</span>'
+            f'<span class="indice__titulo">{html.escape(titulo)}</span>'
+            f'<span class="indice__guia" aria-hidden="true"></span>'
+            f'<span class="indice__desc">{html.escape(texto)}</span></a></li>')
+
+
+def ficha_caso(ficheiro: str, titulo: str, etiqueta: str) -> str:
+    """Uma entrada de processo: a pergunta em cima, a etiqueta em baixo."""
+    return (f'<a class="caso" href="{html.escape(ficheiro)}">'
+            f'<h3>{html.escape(titulo)}</h3>'
+            f'<p class="etiqueta">{html.escape(etiqueta)}</p></a>')
 
 
 # --------------------------------------------------------------------------- guia
@@ -261,102 +270,117 @@ def diretorio_fontes_markdown() -> str:
 
 def home(shell: str, fontes: list[dict]) -> str:
     total_mod = len(MODULOS)
+    lidas = sum(1 for f in fontes if f['level'] == 'imagem')
+    bloqueadas = sum(1 for f in fontes if f['level'] == 'bloqueado')
+    indice = ''.join(linha_indice(f'metodo/{slug}.html', slug.split('-')[0], titulo, descricao)
+                     for slug, titulo, descricao in MAPA_CARDS)
+    casos = ''.join(ficha_caso(f'casos/{slug}.html', titulo, etiqueta)
+                    for slug, titulo, etiqueta in CASOS)
     corpo = f'''
 <section class="wrap hero">
-  <p class="eyebrow">Genealogia portuguesa com ChatGPT ou Claude</p>
-  <h1>Descubra a sua ascendência<br>sem inventar um único nome.</h1>
-  <p class="lead">Um método de investigação para a genealogia portuguesa, escrito para ser usado numa
-  conversa normal com o ChatGPT ou o Claude — incluindo contas gratuitas e o telemóvel. Sem chaves de
-  API, sem terminal, sem custos.</p>
-  <p class="mote">Nenhum nome entra na árvore sem rasto.</p>
-  <div class="selo" aria-hidden="true">sem<br>rasto</div>
-  <div class="acoes">
-    <a class="btn" href="comecar/index.html">Começar em três minutos</a>
-    <a class="btn btn--ghost" href="prompts/01-arranque-curto.html">Copiar o prompt</a>
-    <a class="btn btn--ghost" href="guia/genealogia-pt-guia.md">Descarregar o guia</a>
+  <div class="hero__texto">
+    <p class="eyebrow">Genealogia portuguesa · com ChatGPT ou Claude</p>
+    <h1>Descubra a sua ascendência sem inventar um único nome.</h1>
+    <p class="lead">Um método de investigação escrito para ser usado numa conversa normal com o
+    ChatGPT ou o Claude. Conta gratuita, telemóvel serve. Sem chaves de API, sem terminal, sem
+    custos.</p>
+    <div class="acoes">
+      <a class="btn" href="comecar/index.html">Começar em três minutos</a>
+      <a class="btn-texto" href="prompts/01-arranque-curto.html">ou copiar o prompt</a>
+    </div>
+    <p class="mote">Nenhum nome entra na árvore sem rasto.</p>
   </div>
-  <p class="pequeno">{total_mod} módulos de método · {len(fontes)} fontes verificadas · 6 casos reais ·
-  GEDCOM · privacidade · emigrantes · ilhas</p>
+  <aside class="imprint" aria-label="O que está aqui dentro">
+    <p class="etiqueta">O que está aqui dentro</p>
+    <dl>
+      <div><dt>módulos de método</dt><dd>{total_mod}</dd></div>
+      <div><dt>fontes com data</dt><dd>{len(fontes)}</dd></div>
+      <div><dt>casos reais</dt><dd>{len(CASOS)}</dd></div>
+    </dl>
+  </aside>
 </section>
 
-<section class="wrap" aria-labelledby="problema">
+<section class="wrap seccao" aria-labelledby="problema">
   <h2 id="problema">O problema que isto resolve</h2>
-  <div class="grid grid--2">
-    <div class="card card--regra">
+  <div class="dual">
+    <div>
       <h3>Os guias antigos</h3>
       <p>Partem do princípio de que o leitor sabe o que é um fundo documental, tem cartão de
       investigador e paciência para visualizadores dos anos 2000.</p>
     </div>
-    <div class="card card--regra">
+    <div>
       <h3>Os guias de IA</h3>
       <p>Partem do princípio de que a IA sabe onde estão os documentos. Não sabe. E quando não sabe,
       inventa uma cota com muita segurança.</p>
     </div>
   </div>
-  <p>O resultado é sempre o mesmo: uma árvore com trinta nomes, nenhuma citação, e três pessoas que
-  nunca existiram. Este projeto faz o contrário — ensina o assistente a conduzir a investigação e a
-  parar quando não sabe.</p>
+  <p class="fecho">O resultado é sempre o mesmo: uma árvore com trinta nomes, nenhuma citação, e três
+  pessoas que nunca existiram. Este projeto faz o contrário — ensina o assistente a conduzir a
+  investigação e a parar quando não sabe.</p>
 </section>
 
-<section class="wrap" aria-labelledby="três">
-  <h2 id="três">Em três minutos</h2>
-  <div class="grid grid--3">
-    <div class="card"><span class="num">1</span><h3>Abra uma conversa</h3>
-      <p>No ChatGPT ou no Claude, conta gratuita, telemóvel serve.</p></div>
-    <div class="card"><span class="num">2</span><h3>Cole o prompt</h3>
-      <p>Um bloco curto que proíbe invenções e pede uma pergunta de cada vez.</p></div>
-    <div class="card"><span class="num">3</span><h3>Responda a uma pergunta</h3>
-      <p>Só a uma. Lugares e pessoas primeiro; as datas vêm depois, e vêm mal.</p></div>
-  </div>
+<section class="wrap seccao" aria-labelledby="tres">
+  <h2 id="tres">Em três minutos</h2>
+  <ol class="passos">
+    <li><h3>Abra uma conversa</h3>
+      <p>No ChatGPT ou no Claude. Uma conversa por ramo: juntos, os avós paternos e os maternos
+      começam a trocar pessoas.</p></li>
+    <li><h3>Cole o prompt</h3>
+      <p>Um bloco curto que proíbe invenções e pede uma pergunta de cada vez.</p></li>
+    <li><h3>Responda a uma pergunta</h3>
+      <p>Só a uma. Lugares e pessoas primeiro; as datas vêm depois, e vêm mal.</p></li>
+  </ol>
   <div class="acoes">
     <a class="btn btn--lacre" href="prompts/02-arranque-completo.html">Ver o prompt completo</a>
+    <a class="btn-texto" href="guia/genealogia-pt-guia.md">ou descarregar o guia em Markdown</a>
   </div>
 </section>
 
-<section class="wrap" aria-labelledby="metodo">
+<section class="wrap seccao" aria-labelledby="metodo">
   <h2 id="metodo">O método, módulo a módulo</h2>
-  <div class="grid grid--3">
-    {''.join(cartao(f'metodo/{slug}.html', slug.split("-")[0], titulo, descricao)
-             for slug, titulo, descricao in MAPA_CARDS[:9])}
-  </div>
-  <p class="pequeno"><a href="metodo/index.html">Ver os {total_mod} módulos</a></p>
+  <p class="sub">Treze módulos, na ordem em que se usam — do que perguntar em casa ao ficheiro que
+  não se perde.</p>
+  <ol class="indice">
+    {indice}
+  </ol>
+  <p class="mais"><a href="metodo/index.html">Índice dos módulos, com um exemplo em cada</a></p>
 </section>
 
-<section class="wrap" aria-labelledby="casos">
+<section class="wrap seccao" aria-labelledby="casos">
   <h2 id="casos">Seis investigações reais</h2>
-  <p>Não são exemplos ilustrativos: são o trabalho de campo que gerou o método, com as falhas
-  incluídas e as datas de consulta.</p>
-  <div class="grid grid--2">
-    {''.join(cartao(f'casos/{slug}.html', '', titulo, etiqueta) for slug, titulo, etiqueta in CASOS)}
+  <p class="sub">Não são exemplos ilustrativos: são o trabalho de campo que gerou o método, com as
+  falhas incluídas e as datas de consulta.</p>
+  <div class="casos">
+    {casos}
   </div>
 </section>
 
-<section class="wrap" aria-labelledby="fontes">
+<section class="wrap seccao" aria-labelledby="fontes">
   <h2 id="fontes">Fontes verificadas, com nível de leitura</h2>
-  <p>Cada entrada diz o que cobre, como se pesquisa, o que impede o acesso, e <strong>o que se
-  conseguiu ler</strong> — com data. Uma fonte bloqueada fica no diretório: um código 200 não prova
-  acesso.</p>
-  <div class="grid grid--3">
-    <div class="card"><h3>{len(fontes)}</h3><p>fontes registadas</p></div>
-    <div class="card"><h3>{sum(1 for f in fontes if f["level"] == "imagem")}</h3><p>com leitura da imagem</p></div>
-    <div class="card"><h3>{sum(1 for f in fontes if f["level"] == "bloqueado")}</h3><p>bloqueadas, registadas com data</p></div>
-  </div>
+  <p class="sub">São {len(fontes)} fontes registadas, e cada uma diz o que cobre, como se pesquisa, o
+  que impede o acesso, e <strong>o que se conseguiu ler</strong> — com data. Uma fonte bloqueada fica
+  no diretório: um código 200 não prova acesso.</p>
+  <dl class="numeros">
+    <div><dt>fontes registadas</dt><dd>{len(fontes)}</dd></div>
+    <div><dt>lidas na imagem</dt><dd>{lidas}</dd></div>
+    <div><dt>bloqueadas, com data</dt><dd>{bloqueadas}</dd></div>
+  </dl>
   <div class="acoes"><a class="btn btn--ghost" href="fontes/index.html">Explorar as fontes</a></div>
 </section>
 
-<section class="wrap" aria-labelledby="honesto">
+<section class="wrap seccao" aria-labelledby="honesto">
   <h2 id="honesto">O que este projeto não faz</h2>
-  <div class="grid grid--2">
-    <div class="card"><h3>Não promete registos</h3>
-      <p>«Não encontrei» é o que se escreve. «Não existe» exige provas que raramente existem.</p></div>
-    <div class="card"><h3>Não confia no nome</h3>
-      <p>Duas pessoas com o mesmo nome são duas pessoas até haver duas coincidências independentes,
-      uma delas não sendo o nome.</p></div>
-    <div class="card"><h3>Não substitui o arquivo</h3>
-      <p>Um email bem escrito resolve o que nenhum sítio resolve. Há modelo para copiar.</p></div>
-    <div class="card"><h3>Não redistribui imagens</h3>
-      <p>Cita e liga. As condições de reprodução variam, e algumas exigem autorização.</p></div>
-  </div>
+  <dl class="recusa">
+    <div><dt>Não promete registos</dt>
+      <dd>«Não encontrei» é o que se escreve. «Não existe» exige provas que raramente existem.</dd></div>
+    <div><dt>Não confia no nome</dt>
+      <dd>Duas pessoas com o mesmo nome são duas pessoas até haver duas coincidências independentes,
+      uma delas não sendo o nome.</dd></div>
+    <div><dt>Não substitui o arquivo</dt>
+      <dd>Um email bem escrito resolve o que nenhum sítio resolve. Há modelo para copiar.</dd></div>
+    <div><dt>Não redistribui imagens</dt>
+      <dd>Cita e liga. As condições de reprodução variam, e algumas exigem autorização.</dd></div>
+  </dl>
 </section>
 '''
     return pagina(shell, titulo='Caderneta · genealogia portuguesa sem inventar nomes',
@@ -375,6 +399,10 @@ MAPA_CARDS = [
     ('06-diario', 'Diário', 'Onde escrever o que falhou.'),
     ('07-arvore', 'Árvore e GEDCOM', 'Transformar isto num ficheiro que não se perde.'),
     ('08-privacidade', 'Privacidade', 'O que não se publica, e porquê.'),
+    ('09-bloqueios', 'Bloqueios', 'Porque o documento existe e o sítio não abre.'),
+    ('10-emigrantes', 'Emigrantes', 'Atravessar a fronteira quando o nome muda de forma.'),
+    ('11-ilhas', 'Ilhas', 'Madeira e Açores: índices por nome, menos arquivos.'),
+    ('12-roteiro', 'Roteiro', 'Dez passos, uma hora, um nome documentado.'),
 ]
 
 
@@ -414,7 +442,7 @@ def pagina_fontes(shell: str, fontes: list[dict]) -> str:
                       f'title="{html.escape(descricao)}">{nivel} ({contagem[nivel]})</button>')
 
     corpo = f'''
-<section class="wrap doc">
+<section class="wrap doc doc--largo">
   <p class="breadcrumb"><a href="../index.html">Início</a> › Fontes</p>
   <h1>Fontes</h1>
   <p>{len(fontes)} entradas verificadas. Nenhuma é apenas uma ligação: cada uma diz o que cobre, como se
@@ -615,33 +643,48 @@ def pagina_sobre(shell: str, fontes: list[dict]) -> str:
 def pagina_en_home(shell: str, fontes: list[dict]) -> str:
     corpo = f'''
 <section class="wrap hero">
-  <p class="eyebrow">Portuguese genealogy with ChatGPT or Claude</p>
-  <h1>Trace your Portuguese ancestry<br>without inventing a single name.</h1>
-  <p class="lead">A research method for Portuguese genealogy, written to be used inside an ordinary
-  chat with ChatGPT or Claude — free accounts and phones included. No API keys, no terminal, no
-  recurring cost.</p>
-  <p class="mote">No name enters the tree without a trail.</p>
-  <div class="acoes">
-    <a class="btn" href="../prompts/02-arranque-completo.html">The starter prompt</a>
-    <a class="btn btn--ghost" href="../index.html">Versão portuguesa</a>
+  <div class="hero__texto">
+    <p class="eyebrow">Portuguese genealogy · with ChatGPT or Claude</p>
+    <h1>Trace your Portuguese ancestry without inventing a single name.</h1>
+    <p class="lead">A research method written to be used inside an ordinary chat with ChatGPT or
+    Claude. Free accounts and phones included. No API keys, no terminal, no recurring cost.</p>
+    <div class="acoes">
+      <a class="btn" href="../prompts/02-arranque-completo.html">The starter prompt</a>
+      <a class="btn-texto" href="../index.html">Read it in Portuguese</a>
+    </div>
+    <p class="mote">No name enters the tree without a trail.</p>
   </div>
-  <p class="pequeno">{len(fontes)} verified sources · 13 method modules · 6 real cases · GEDCOM ·
-  privacy · emigrants · islands</p>
+  <aside class="imprint" aria-label="What is in here">
+    <p class="etiqueta">What is in here</p>
+    <dl>
+      <div><dt>method modules</dt><dd>{len(MODULOS)}</dd></div>
+      <div><dt>sources with a date</dt><dd>{len(fontes)}</dd></div>
+      <div><dt>real cases</dt><dd>{len(CASOS)}</dd></div>
+    </dl>
+  </aside>
 </section>
 
-<section class="wrap">
-  <h2>What this is</h2>
-  <p>Most Portuguese genealogy guides assume you have a reader's card and enjoy viewers built in 2007.
-  Most AI genealogy guides assume the model knows where the documents are. Neither is true. This
-  project teaches the assistant to run the investigation and to stop when it does not know.</p>
+<section class="wrap seccao" aria-labelledby="what">
+  <h2 id="what">What this is</h2>
+  <p class="sub">Most Portuguese genealogy guides assume you have a reader's card and enjoy viewers
+  built in 2007. Most AI genealogy guides assume the model knows where the documents are. Neither is
+  true. This project teaches the assistant to run the investigation and to stop when it does not
+  know.</p>
   <div class="aviso"><strong>English editions are working editions.</strong> The Portuguese pages are
   the source of truth. Where the two disagree, the Portuguese wins.</div>
-  <div class="grid grid--3">
-    <a class="card card--link" href="../metodo/en/01-entrevista.html"><h3>Interview</h3><p>What to ask at home before touching an archive.</p></a>
-    <a class="card card--link" href="../metodo/en/02-territorio.html"><h3>Territory</h3><p>From a hamlet name to the right book.</p></a>
-    <a class="card card--link" href="../metodo/en/05-prova.html"><h3>Evidence</h3><p>When two documents disagree.</p></a>
-  </div>
-  <p class="pequeno"><a href="../metodo/en/index.html">All thirteen modules</a></p>
+</section>
+
+<section class="wrap seccao" aria-labelledby="read">
+  <h2 id="read">Three modules to start with</h2>
+  <ol class="indice">
+    {linha_indice('../metodo/en/01-entrevista.html', '01', 'Interview',
+                  'What to ask at home before touching an archive.')}
+    {linha_indice('../metodo/en/02-territorio.html', '02', 'Territory',
+                  'From a hamlet name to the right book.')}
+    {linha_indice('../metodo/en/05-prova.html', '05', 'Evidence',
+                  'When two documents disagree.')}
+  </ol>
+  <p class="mais"><a href="../metodo/en/index.html">All thirteen modules</a></p>
 </section>
 '''
     return pagina(shell, titulo='Caderneta · Portuguese genealogy without invented names',
