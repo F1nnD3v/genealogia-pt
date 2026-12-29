@@ -1,11 +1,17 @@
+# Trabalho local, nunca versionado
 .scratch/
 .venv/
 __pycache__/
 *.pyc
-minha-familia/
-private/
-*.ged
-!exemplos/*.ged
 .env*
 .DS_Store
 Thumbs.db
+
+# Dados de famílias reais não entram no repositório
+minha-familia/
+private/
+
+# GEDCOM de utilizador fica de fora; os exemplos e o sítio gerado entram
+*.ged
+!exemplos/*.ged
+!docs/exemplos/*.ged

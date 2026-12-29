@@ -681,10 +681,11 @@ def construir(destino: Path = DOCS) -> dict:
     # assets
     for nome in ('style.css', 'app.js', 'marca.svg', 'social.png'):
         origem = RAIZ / 'tools' / 'assets' / nome
-        if origem.exists():
-            (destino / 'assets').mkdir(parents=True, exist_ok=True)
-            shutil.copy2(origem, destino / 'assets' / nome)
-            gerados.append(destino / 'assets' / nome)
+        if not origem.exists():
+            raise FileNotFoundError(f'falta o asset tools/assets/{nome}')
+        (destino / 'assets').mkdir(parents=True, exist_ok=True)
+        shutil.copy2(origem, destino / 'assets' / nome)
+        gerados.append(destino / 'assets' / nome)
 
     # páginas de markdown, mantendo a estrutura de directorias
     fontes_md = [
@@ -747,11 +748,14 @@ def construir(destino: Path = DOCS) -> dict:
         (RAIZ / 'tools' / 'assets' / 'nojekyll', '.nojekyll'),
     ]
     for origem, rel in estaticos:
-        if origem.exists():
-            destino_ficheiro = destino / rel
-            destino_ficheiro.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copy2(origem, destino_ficheiro)
-            gerados.append(destino_ficheiro)
+        if not origem.exists():
+            raise FileNotFoundError(
+                f'falta o ficheiro estático {origem.relative_to(RAIZ)}: o sítio publicado teria '
+                f'uma ligação morta para {rel}')
+        destino_ficheiro = destino / rel
+        destino_ficheiro.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(origem, destino_ficheiro)
+        gerados.append(destino_ficheiro)
 
     emit('404.html', pagina(
         shell,
