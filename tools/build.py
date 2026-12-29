@@ -787,6 +787,7 @@ def construir(destino: Path = DOCS) -> dict:
         *[(f, 'fontes/' + f.name) for f in sorted((RAIZ / 'fontes').glob('*.json'))],
         *[(f, 'exemplos/' + f.name) for f in sorted((RAIZ / 'exemplos').glob('*.json'))],
         *[(f, 'exemplos/' + f.name) for f in sorted((RAIZ / 'exemplos').glob('*.ged'))],
+        *[(f, 'exemplos/' + f.name) for f in sorted((RAIZ / 'exemplos').glob('*.html'))],
         (RAIZ / 'LICENSE', 'LICENSE'),
         (RAIZ / 'tools' / 'assets' / 'nojekyll', '.nojekyll'),
     ]

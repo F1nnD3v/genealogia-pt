@@ -215,6 +215,16 @@ ghost.</p>
 <p>Then validate. Free programs that open GEDCOM: <strong>Gramps</strong> (Windows, Mac, Linux) and the import of any
 commercial program. In this repository, <code>tools/gedcom.py</code> generates and validates GEDCOM from the example
 format in <a href="../../exemplos/familia.json"><code>../exemplos/familia.json</code></a>.</p>
+<h2>Seeing the tree without installing anything</h2>
+<p>GEDCOM stores; it does not show. To see the result — ancestors as a fan, each card with the citation
+behind every fact and the level reached, a timeline with the lives overlapped — there is a second
+file, generated from the same JSON:</p>
+<pre><code class="language-bash">python tools/arvore.py exemplos/familia.json -o exemplos/arvore.html
+</code></pre>
+<p>One HTML file comes out, CSS and JavaScript inside: two clicks, no internet, no account. Every bond
+line states what is known — solid for a document read in the image, dashed for probable, dotted for
+hypothesis — and the footer counts the living people left out. The example is in
+<a href="../../exemplos/arvore.html"><code>../exemplos/arvore.html</code></a>; open it before generating your own.</p>
 <h2>Tree versus family history</h2>
 <ul>
 <li><strong>The tree</strong> answers &quot;who&quot;. Structure, dates, links.</li>

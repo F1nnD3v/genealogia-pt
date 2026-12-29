@@ -210,6 +210,16 @@ pai porque o assento não o nomeia — e é assim que deve ser. <strong>Um GEDCO
 </code></pre>
 <p>É mais trabalho. É também a única forma de, dentro de dez anos, alguém poder verificar uma linha da
 sua árvore sem lhe telefonar.</p>
+<h2>Ver a árvore sem instalar nada</h2>
+<p>O GEDCOM guarda; não mostra. Para ver o resultado — os ascendentes num leque, cada ficha com a
+citação de cada facto e o nível alcançado, uma linha do tempo com as vidas sobrepostas — há um
+segundo ficheiro, gerado do mesmo JSON:</p>
+<pre><code class="language-bash">python tools/arvore.py exemplos/familia.json -o exemplos/arvore.html
+</code></pre>
+<p>Sai um HTML único, com o CSS e o JavaScript lá dentro: abre com dois cliques, sem internet e sem
+conta. A linha de cada ligação diz o que se sabe — cheia para documento lido na imagem, tracejada
+para provável, pontilhada para hipótese — e o rodapé diz quantas pessoas vivas ficaram de fora. O
+exemplo está em <a href="../exemplos/arvore.html"><code>../exemplos/arvore.html</code></a>; abra-o antes de gerar o seu.</p>
 <h2>Pedir a um assistente</h2>
 <p>O prompt que funciona:</p>
 <blockquote>

@@ -52,7 +52,7 @@ um próximo passo escrito — que é mais do que a maioria das árvores tem.
 | [`exemplos/`](exemplos/) | GEDCOM, transcrição, fichas e diário, para copiar. |
 | [`skills/`](skills/) | Competência para agentes (Claude, ChatGPT, Vibe, Cursor). |
 | [`integrations/`](integrations/) | MCP opcional, para quem quiser automatizar. |
-| [`tools/`](tools/) | Geração do guia único, do sítio e do GEDCOM. |
+| [`tools/`](tools/) | Geração do guia único, do sítio, do GEDCOM, da árvore de ficheiro único e a conferência dos textos e dos endereços. |
 | [`docs/`](docs/) | O sítio publicado no GitHub Pages (gerado). |
 | [`launch/`](launch/) | Metadados, imagem social e anúncios. Ainda não publicados. |
 

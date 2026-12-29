@@ -129,6 +129,21 @@ Cada facto documentado deve levar a sua fonte, com o local exacto:
 É mais trabalho. É também a única forma de, dentro de dez anos, alguém poder verificar uma linha da
 sua árvore sem lhe telefonar.
 
+## Ver a árvore sem instalar nada
+
+O GEDCOM guarda; não mostra. Para ver o resultado — os ascendentes num leque, cada ficha com a
+citação de cada facto e o nível alcançado, uma linha do tempo com as vidas sobrepostas — há um
+segundo ficheiro, gerado do mesmo JSON:
+
+```bash
+python tools/arvore.py exemplos/familia.json -o exemplos/arvore.html
+```
+
+Sai um HTML único, com o CSS e o JavaScript lá dentro: abre com dois cliques, sem internet e sem
+conta. A linha de cada ligação diz o que se sabe — cheia para documento lido na imagem, tracejada
+para provável, pontilhada para hipótese — e o rodapé diz quantas pessoas vivas ficaram de fora. O
+exemplo está em [`../exemplos/arvore.html`](../exemplos/arvore.html); abra-o antes de gerar o seu.
+
 ## Pedir a um assistente
 
 O prompt que funciona:
