@@ -1,11 +1,11 @@
 # Lançamento
 
-Materiais prontos a usar **depois de aprovação**.
+Materiais de lançamento, e o registo do que foi dito.
 
 Estado em 29 de dezembro de 2026: o **sítio está publicado** em
-`https://tomasvsantos.github.io/genealogia-pt/`, com repositório público e CI verde. Os **anúncios
-não saíram** — nada foi publicado no X, no LinkedIn nem em comunidades. Pôr o sítio no ar e anunciá-lo
-são duas decisões diferentes, e a segunda continua em aberto.
+`https://tomasvsantos.github.io/genealogia-pt/`, com repositório público e CI verde, e o **anúncio
+saiu**. Os textos deste diretório ficam como registo do que foi publicado, e não como material à
+espera de aprovação — se um deles for reaproveitado, é para copiar, não para reescrever.
 
 ## O que está pronto
 

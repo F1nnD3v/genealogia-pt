@@ -17,7 +17,7 @@
 - **Sítio estático** gerado em `docs/` por `tools/build.py`, com identidade portuguesa — papel, azulejo, lacre — e marca **Caderneta**. Inclui diretório de fontes filtrável, páginas de método, casos, protocolo e guia de ficheiro único com cerca de 167 mil caracteres.
 - **Competência para agentes** (`skills/genealogia-pt/`) e **servidor MCP de leitura** sem dependências (`integrations/mcp/`).
 - **Setenta e um testes**: esquemas, frescura de `docs/`, ligações internas, GEDCOM, paridade português/inglês, frontmatter da competência, servidor MCP e ausência de marcadores por preencher.
-- **Materiais de lançamento** (`launch/`), não publicados: metadados, anúncios em português e inglês, roteiro de contribuição a seis meses e checklist.
+- **Materiais de lançamento** (`launch/`), já publicados: metadados, anúncios em português e inglês, roteiro de contribuição a seis meses e checklist.
 
 ### O que a verificação encontrou
 
@@ -41,7 +41,7 @@
 - Os **destinos de emigração** além do Brasil e de São Tomé estão listados como «por verificar». Preferi a lacuna ao roteiro inventado.
 - A **imprensa local** fora de Lisboa e de Ponte de Lima, e os **fundos notariais** além do exemplo de Fermedo.
 - A **pesquisa no DRABL** não devolveu um resultado concreto em modo automatizado: o formulário exige interacção no navegador. O caso madeirense apresenta o instrumento e o percurso, e diz isso mesmo.
-- Nada foi **publicado**: nem Pages, nem anúncio. A decisão é do autor.
+- O **sítio e o anúncio** foram publicados, por decisão do autor. `launch/` fica como registo.
 
 ### Decisões de escrita que valem a pena registar
 
