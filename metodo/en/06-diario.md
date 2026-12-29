@@ -21,7 +21,7 @@ Seven fields, always the same order:
 | Field | What it is | Example |
 | --- | --- | --- |
 | `date` | Day of the consultation | `2026-12-29` |
-| `line` | Family branch | `oleiros`, `moncao`, `lisbon-paternal` |
+| `branch` | Family branch | `oleiros`, `moncao`, `lisbon-paternal` |
 | `question` | What you were looking for | `baptisms 1900` |
 | `where` | Reference code, cota, or site | `PT/ADCTB/PRQ/POLR08/001/00012` |
 | `level` | `imagem`, `registo`, `catálogo`, `informação`, `bloqueado`, `nada` | `imagem` |
@@ -34,7 +34,7 @@ contrast".
 ## A template to copy
 
 ```markdown
-| date | line | question | where | level | result | next |
+| date | branch | question | where | level | result | next |
 | --- | --- | --- | --- | --- | --- | --- |
 | 2026-12-29 | moncao | baptisms 1875 | geneapt /ato/aqa6v2wab0dsb | registo | Manuel Inácio, b.18/02, bapt.21/02, parents António Barreiro and Rita Inacia | view image in DigitArq |
 | 2026-12-29 | moncao | baptisms 1875 | geneapt /ato/ae2xqs1waqw6a | registo | Manuel Augusto, b.20/03, bapt.27/03, parents Luciano Crespo and Maria do Carmo | compare with the adult's marriage |

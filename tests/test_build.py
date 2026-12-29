@@ -1,4 +1,4 @@
-"""Testes da construção do sítio: frescura, ligações internas e guia de ficheiro único."""
+"""Tests of the site build: freshness, internal links and the single-file guide."""
 
 from __future__ import annotations
 
@@ -8,162 +8,162 @@ import unittest
 from html.parser import HTMLParser
 from pathlib import Path
 
-from comum import DOCS, RAIZ, carregar_json
+from common import DOCS, ROOT, load_json
 from jsonschema import Draft202012Validator
 
 import tools.build as build
 
 
-class RecolherLigacoes(HTMLParser):
+class CollectLinks(HTMLParser):
     def __init__(self) -> None:
         super().__init__()
-        self.ligacoes: list[str] = []
-        self.recursos: list[str] = []
+        self.links: list[str] = []
+        self.resources: list[str] = []
 
     def handle_starttag(self, tag, attrs):
-        dados = dict(attrs)
-        if tag == 'a' and 'href' in dados:
-            self.ligacoes.append(dados['href'])
-        if tag in ('link', 'script', 'img') and ('href' in dados or 'src' in dados):
-            self.recursos.append(dados.get('href') or dados.get('src'))
+        data = dict(attrs)
+        if tag == 'a' and 'href' in data:
+            self.links.append(data['href'])
+        if tag in ('link', 'script', 'img') and ('href' in data or 'src' in data):
+            self.resources.append(data.get('href') or data.get('src'))
 
 
-def paginas_html() -> list[Path]:
+def html_pages() -> list[Path]:
     return sorted(DOCS.rglob('*.html'))
 
 
-# A árvore de ficheiro único é um documento autónomo: abre de file:// e não pode
-# depender do domínio do sítio, por isso não leva cartão nem ligação canónica.
-AUTONOMAS = {'exemplos/arvore.html'}
+# The single-file tree is a standalone document: it opens from file:// and cannot
+# depend on the site's domain, so it has no card and no canonical link.
+STANDALONE = {'exemplos/arvore.html'}
 
 
-def paginas_do_sitio() -> list[Path]:
-    return [p for p in paginas_html() if p.relative_to(DOCS).as_posix() not in AUTONOMAS]
+def site_pages() -> list[Path]:
+    return [p for p in html_pages() if p.relative_to(DOCS).as_posix() not in STANDALONE]
 
 
-class TestesBuild(unittest.TestCase):
+class BuildTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.paginas = paginas_html()
+        cls.pages = html_pages()
 
-    def test_docs_esta_actualizado(self):
-        """docs/ tem de ser exactamente o que o gerador produz."""
+    def test_docs_is_up_to_date(self):
+        """docs/ must be exactly what the generator produces."""
         with tempfile.TemporaryDirectory() as tmp:
-            build.construir(Path(tmp))
-            gerado = {p.relative_to(tmp) for p in Path(tmp).rglob('*') if p.is_file()}
-            existente = {p.relative_to(DOCS) for p in DOCS.rglob('*') if p.is_file()}
-            self.assertEqual(gerado, existente,
-                             'ficheiros em docs/ diferentes do gerado; corra tools/build.py')
-            for rel in sorted(gerado):
-                with self.subTest(ficheiro=str(rel)):
+            build.build(Path(tmp))
+            generated = {p.relative_to(tmp) for p in Path(tmp).rglob('*') if p.is_file()}
+            existing = {p.relative_to(DOCS) for p in DOCS.rglob('*') if p.is_file()}
+            self.assertEqual(generated, existing,
+                             'files in docs/ differ from the generated output; run tools/build.py')
+            for rel in sorted(generated):
+                with self.subTest(file=str(rel)):
                     self.assertEqual((Path(tmp) / rel).read_bytes(), (DOCS / rel).read_bytes())
 
-    def test_existe_uma_pagina_por_modulo(self):
-        for ficheiro in sorted((RAIZ / 'metodo').glob('[0-9][0-9]-*.md')):
-            with self.subTest(modulo=ficheiro.name):
-                self.assertTrue((DOCS / 'metodo' / (ficheiro.stem + '.html')).exists())
+    def test_there_is_one_page_per_module(self):
+        for file in sorted((ROOT / 'metodo').glob('[0-9][0-9]-*.md')):
+            with self.subTest(module=file.name):
+                self.assertTrue((DOCS / 'metodo' / (file.stem + '.html')).exists())
 
-    def test_existe_uma_pagina_por_caso(self):
-        for ficheiro in sorted((RAIZ / 'casos').glob('[a-z]*.md')):
-            if ficheiro.name in ('README.md',):
+    def test_there_is_one_page_per_case(self):
+        for file in sorted((ROOT / 'casos').glob('[a-z]*.md')):
+            if file.name in ('README.md',):
                 continue
-            with self.subTest(caso=ficheiro.name):
-                self.assertTrue((DOCS / 'casos' / (ficheiro.stem + '.html')).exists())
+            with self.subTest(case=file.name):
+                self.assertTrue((DOCS / 'casos' / (file.stem + '.html')).exists())
 
-    def test_ligacoes_e_recursos_internos_resolvem(self):
-        """Nenhuma ligação relativa pode apontar para o vazio."""
-        problemas: list[str] = []
-        for pagina in self.paginas:
-            parser = RecolherLigacoes()
-            parser.feed(pagina.read_text(encoding='utf-8'))
-            for alvo in parser.ligacoes + parser.recursos:
-                if not alvo or alvo.startswith(('http://', 'https://', 'mailto:', '#', 'data:')):
+    def test_internal_links_and_resources_resolve(self):
+        """No relative link may point to nothing."""
+        problems: list[str] = []
+        for page in self.pages:
+            parser = CollectLinks()
+            parser.feed(page.read_text(encoding='utf-8'))
+            for target in parser.links + parser.resources:
+                if not target or target.startswith(('http://', 'https://', 'mailto:', '#', 'data:')):
                     continue
-                caminho = alvo.split('#')[0].split('?')[0]
-                if not caminho:
+                path = target.split('#')[0].split('?')[0]
+                if not path:
                     continue
-                resolvido = (pagina.parent / caminho).resolve()
-                if not resolvido.exists():
-                    problemas.append(f'{pagina.relative_to(DOCS)} → {alvo}')
-        self.assertEqual([], problemas[:15], '\n'.join(problemas[:15]))
+                resolved = (page.parent / path).resolve()
+                if not resolved.exists():
+                    problems.append(f'{page.relative_to(DOCS)} → {target}')
+        self.assertEqual([], problems[:15], '\n'.join(problems[:15]))
 
-    def test_ligacoes_markdown_so_para_ficheiros_existentes(self):
-        """Só é aceitável uma ligação .md quando é um download real."""
-        problemas = []
-        for pagina in self.paginas:
-            for alvo in re.findall(r'href="([^"]+\.md)"', pagina.read_text(encoding='utf-8')):
-                if alvo.startswith('http'):
+    def test_markdown_links_only_to_existing_files(self):
+        """A .md link is only acceptable when it is a real download."""
+        problems = []
+        for page in self.pages:
+            for target in re.findall(r'href="([^"]+\.md)"', page.read_text(encoding='utf-8')):
+                if target.startswith('http'):
                     continue
-                if not (pagina.parent / alvo).exists():
-                    problemas.append(f'{pagina.relative_to(DOCS)} → {alvo}')
-        self.assertEqual([], problemas)
+                if not (page.parent / target).exists():
+                    problems.append(f'{page.relative_to(DOCS)} → {target}')
+        self.assertEqual([], problems)
 
-    def test_guia_tem_todas_as_partes(self):
-        guia = (DOCS / 'guia' / 'genealogia-pt-guia.md').read_text(encoding='utf-8')
-        for parte in ['Parte I', 'Parte II', 'Parte III', 'Parte IV', 'Parte V']:
-            with self.subTest(parte=parte):
-                self.assertIn(parte, guia)
-        self.assertGreater(len(guia), 100_000, 'o guia deve ser substancial')
+    def test_guide_has_every_part(self):
+        guide = (DOCS / 'guia' / 'genealogia-pt-guia.md').read_text(encoding='utf-8')
+        for part in ['Parte I', 'Parte II', 'Parte III', 'Parte IV', 'Parte V']:
+            with self.subTest(part=part):
+                self.assertIn(part, guide)
+        self.assertGreater(len(guide), 100_000, 'the guide should be substantial')
 
-    def test_guia_tem_todas_as_fontes(self):
-        guia = (DOCS / 'guia' / 'genealogia-pt-guia.md').read_text(encoding='utf-8')
-        fontes = []
-        for ficheiro in sorted((RAIZ / 'fontes').glob('*.json')):
-            fontes.extend(carregar_json(ficheiro))
-        for entrada in fontes:
-            with self.subTest(fonte=entrada['id']):
-                self.assertIn(f'`{entrada["id"]}`', guia)
+    def test_guide_has_every_source(self):
+        guide = (DOCS / 'guia' / 'genealogia-pt-guia.md').read_text(encoding='utf-8')
+        sources = []
+        for file in sorted((ROOT / 'fontes').glob('*.json')):
+            sources.extend(load_json(file))
+        for entry in sources:
+            with self.subTest(source=entry['id']):
+                self.assertIn(f'`{entry["id"]}`', guide)
 
-    def test_home_lista_os_numeros_certos(self):
+    def test_home_lists_the_right_numbers(self):
         home = (DOCS / 'index.html').read_text(encoding='utf-8')
-        fontes = []
-        for ficheiro in sorted((RAIZ / 'fontes').glob('*.json')):
-            fontes.extend(carregar_json(ficheiro))
-        self.assertIn(f'{len(fontes)} fontes', home)
+        sources = []
+        for file in sorted((ROOT / 'fontes').glob('*.json')):
+            sources.extend(load_json(file))
+        self.assertIn(f'{len(sources)} fontes', home)
         self.assertIn('Nenhum nome entra na árvore sem rasto', home)
 
-    def test_paginas_tem_meta_e_idioma(self):
-        for pagina in self.paginas:
-            texto = pagina.read_text(encoding='utf-8')
-            with self.subTest(pagina=str(pagina.relative_to(DOCS))):
-                self.assertIn('<meta name="viewport"', texto)
-                self.assertIn('<meta name="description"', texto)
-                self.assertRegex(texto, r'<html lang="(pt-PT|en)"')
+    def test_pages_have_meta_and_language(self):
+        for page in self.pages:
+            text = page.read_text(encoding='utf-8')
+            with self.subTest(page=str(page.relative_to(DOCS))):
+                self.assertIn('<meta name="viewport"', text)
+                self.assertIn('<meta name="description"', text)
+                self.assertRegex(text, r'<html lang="(pt-PT|en)"')
 
-    def test_a_versao_canonica_de_um_indice_e_a_pasta(self):
-        """Uma página, um endereço: é por ele que um cartão de partilha se identifica."""
-        for pagina in paginas_do_sitio():
-            with self.subTest(pagina=str(pagina.relative_to(DOCS))):
-                texto = pagina.read_text(encoding='utf-8')
-                canonica = re.search(r'<link rel="canonical" href="([^"]+)">', texto)
-                self.assertIsNotNone(canonica, 'falta a ligação canónica')
-                self.assertNotIn('index.html', canonica.group(1),
-                                 'a canónica de um índice é a pasta, não o ficheiro')
-                og_url = re.search(r'<meta property="og:url" content="([^"]+)">', texto)
-                self.assertIsNotNone(og_url, 'falta o og:url')
-                self.assertEqual(canonica.group(1), og_url.group(1), 'og:url e canonical divergem')
+    def test_canonical_version_of_an_index_is_the_folder(self):
+        """One page, one address: it is what a share card identifies itself by."""
+        for page in site_pages():
+            with self.subTest(page=str(page.relative_to(DOCS))):
+                text = page.read_text(encoding='utf-8')
+                canonical = re.search(r'<link rel="canonical" href="([^"]+)">', text)
+                self.assertIsNotNone(canonical, 'missing canonical link')
+                self.assertNotIn('index.html', canonical.group(1),
+                                 'the canonical of an index is the folder, not the file')
+                og_url = re.search(r'<meta property="og:url" content="([^"]+)">', text)
+                self.assertIsNotNone(og_url, 'missing og:url')
+                self.assertEqual(canonical.group(1), og_url.group(1), 'og:url and canonical differ')
 
-    def test_cada_pagina_tem_cartao_para_partilha(self):
-        for pagina in paginas_do_sitio():
-            with self.subTest(pagina=str(pagina.relative_to(DOCS))):
-                texto = pagina.read_text(encoding='utf-8')
-                self.assertIn('<meta name="twitter:card" content="summary_large_image">', texto)
-                for nome, padrao in (('og:image', r'<meta property="og:image" content="([^"]+)">'),
+    def test_every_page_has_a_share_card(self):
+        for page in site_pages():
+            with self.subTest(page=str(page.relative_to(DOCS))):
+                text = page.read_text(encoding='utf-8')
+                self.assertIn('<meta name="twitter:card" content="summary_large_image">', text)
+                for name, pattern in (('og:image', r'<meta property="og:image" content="([^"]+)">'),
                                      ('twitter:image', r'<meta name="twitter:image" content="([^"]+)">')):
-                    imagem = re.search(padrao, texto)
-                    self.assertIsNotNone(imagem, f'falta o {nome}')
-                    self.assertTrue(imagem.group(1).startswith('https://'),
-                                    f'{nome} tem de ser absoluto')
+                    image = re.search(pattern, text)
+                    self.assertIsNotNone(image, f'missing {name}')
+                    self.assertTrue(image.group(1).startswith('https://'),
+                                    f'{name} must be absolute')
 
 
-    def test_sem_marcadores_por_preencher(self):
-        problemas: list[str] = []
-        for pagina in self.paginas:
-            texto = pagina.read_text(encoding='utf-8')
-            for marcador in ('TODO', 'TBD', 'FIXME', 'XXX', 'Lorem ipsum'):
-                if re.search(r'' + marcador + r'', texto):
-                    problemas.append(f'{pagina.relative_to(DOCS)}: {marcador}')
-        self.assertEqual([], problemas)
+    def test_no_unfilled_placeholders(self):
+        problems: list[str] = []
+        for page in self.pages:
+            text = page.read_text(encoding='utf-8')
+            for marker in ('TODO', 'TBD', 'FIXME', 'XXX', 'Lorem ipsum'):
+                if re.search(r'' + marker + r'', text):
+                    problems.append(f'{page.relative_to(DOCS)}: {marker}')
+        self.assertEqual([], problems)
 
 
 if __name__ == '__main__':

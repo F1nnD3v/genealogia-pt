@@ -7,23 +7,23 @@
   "additionalProperties": false,
   "required": [
     "id",
-    "nome_registo",
-    "sexo",
-    "estado"
+    "record_name",
+    "sex",
+    "status"
   ],
   "properties": {
     "id": {
       "type": "string",
       "pattern": "^P-[0-9]{4}$"
     },
-    "nome_registo": {
+    "record_name": {
       "type": "string",
       "minLength": 1
     },
-    "nome_uso": {
+    "used_name": {
       "type": "string"
     },
-    "sexo": {
+    "sex": {
       "type": "string",
       "enum": [
         "M",
@@ -31,70 +31,70 @@
         "U"
       ]
     },
-    "estado": {
+    "status": {
       "type": "string",
       "enum": [
-        "documentado",
-        "provável",
-        "hipótese",
-        "descartado"
+        "documented",
+        "probable",
+        "hypothesis",
+        "discarded"
       ]
     },
-    "eventos": {
+    "events": {
       "type": "array",
       "items": {
         "type": "object",
         "additionalProperties": false,
         "required": [
-          "tipo"
+          "type"
         ],
         "properties": {
-          "tipo": {
+          "type": {
             "type": "string",
             "enum": [
-              "nascimento",
-              "batismo",
-              "casamento",
-              "óbito",
-              "sepultura",
-              "exposição",
-              "outro"
+              "birth",
+              "baptism",
+              "marriage",
+              "death",
+              "burial",
+              "exposure",
+              "other"
             ]
           },
-          "data": {
+          "date": {
             "type": "string"
           },
-          "qualificador": {
+          "qualifier": {
             "type": "string",
             "enum": [
-              "exata",
-              "aproximada",
-              "antes",
-              "depois",
-              "intervalo"
+              "exact",
+              "approximate",
+              "before",
+              "after",
+              "range"
             ]
           },
-          "lugar": {
+          "place": {
             "type": "string"
           },
-          "fonte_id": {
+          "source_id": {
             "type": "string"
           },
-          "citacao": {
+          "citation": {
             "$ref": "citacao.schema.json"
           }
         }
       }
     },
-    "pai_id": {
+    "father_id": {
       "type": "string",
       "pattern": "^P-[0-9]{4}$"
     },
-    "mae_id": {
+    "mother_id": {
       "type": "string",
       "pattern": "^P-[0-9]{4}$"
     },
-    "notas": {
+    "notes": {
       "type": "string"
     }
   }

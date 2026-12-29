@@ -111,7 +111,7 @@ frescura falhe até correr `tools/build.py`.
 
 - Python sem dependências para além de `markdown-it-py`, `jsonschema` e, opcional, `Pillow`.
 - Sem `print` de depuração em código entregue.
-- Funções pequenas, nomes em português no que é do domínio (`fonte`, `assento`, `diario`).
+- Funções pequenas, com nomes em inglês.
 - Os identificadores de dados seguem o esquema: `P-0001`, `F-0001`, e `id` de fonte em
   `minusculas-com-hifens`.
 

@@ -136,7 +136,7 @@ citação de cada facto e o nível alcançado, uma linha do tempo com as vidas s
 segundo ficheiro, gerado do mesmo JSON:
 
 ```bash
-python tools/arvore.py exemplos/familia.json -o exemplos/arvore.html
+python tools/tree.py exemplos/familia.json -o exemplos/arvore.html
 ```
 
 Sai um HTML único, com o CSS e o JavaScript lá dentro: abre com dois cliques, sem internet e sem

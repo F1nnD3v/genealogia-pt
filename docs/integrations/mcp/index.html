@@ -29,11 +29,11 @@
 <link rel="icon" href="../../assets/marca.svg" type="image/svg+xml">
 </head>
 <body>
-<a class="salta" href="#conteudo">Saltar para o conteúdo</a>
-<div class="azulejo" aria-hidden="true"></div>
+<a class="skip" href="#content">Saltar para o conteúdo</a>
+<div class="tile" aria-hidden="true"></div>
 <header class="site">
   <div class="wrap bar">
-    <a class="marca" href="../../index.html"><b>Caderneta</b><span>genealogia portuguesa</span></a>
+    <a class="brand" href="../../index.html"><b>Caderneta</b><span>genealogia portuguesa</span></a>
     <button class="menu-toggle" aria-expanded="false" aria-controls="menu">Menu</button>
     <nav class="menu" id="menu" aria-label="Principal">
       <a href="../../comecar/index.html">Começar</a>
@@ -46,7 +46,7 @@
     </nav>
   </div>
 </header>
-<main id="conteudo">
+<main id="content">
 <section class="wrap doc"><h1>Servidor MCP</h1>
 <p>Um servidor MCP de leitura, em Python, sem dependências. Expõe as fontes verificadas, os módulos do
 método e os casos como ferramentas e recursos.</p>
@@ -83,37 +83,37 @@ localização.</p>
 </thead>
 <tbody>
 <tr>
-<td><code>listar_fontes</code></td>
-<td><code>regiao?</code>, <code>nivel?</code></td>
+<td><code>list_sources</code></td>
+<td><code>region?</code>, <code>level?</code></td>
 <td>Lista com identificador, região, nível e data.</td>
 </tr>
 <tr>
-<td><code>obter_fonte</code></td>
+<td><code>get_source</code></td>
 <td><code>id</code></td>
 <td>Ficha completa: cobertura, pesquisa, acesso, alternativa, evidência.</td>
 </tr>
 <tr>
-<td><code>pesquisar_fontes</code></td>
-<td><code>termo</code></td>
+<td><code>search_sources</code></td>
+<td><code>term</code></td>
 <td>Fontes cujo texto contém o termo.</td>
 </tr>
 <tr>
-<td><code>listar_modulos</code></td>
+<td><code>list_modules</code></td>
 <td>—</td>
 <td>Os treze módulos.</td>
 </tr>
 <tr>
-<td><code>obter_modulo</code></td>
+<td><code>get_module</code></td>
 <td><code>slug</code></td>
 <td>Texto completo do módulo.</td>
 </tr>
 <tr>
-<td><code>listar_casos</code></td>
+<td><code>list_cases</code></td>
 <td>—</td>
 <td>Os seis casos.</td>
 </tr>
 <tr>
-<td><code>obter_caso</code></td>
+<td><code>get_case</code></td>
 <td><code>slug</code></td>
 <td>Texto completo do caso.</td>
 </tr>
@@ -129,11 +129,11 @@ localização.</p>
 </thead>
 <tbody>
 <tr>
-<td><code>genealogia://fontes</code></td>
+<td><code>genealogia://sources</code></td>
 <td>Diretório completo, em JSON.</td>
 </tr>
 <tr>
-<td><code>genealogia://guia</code></td>
+<td><code>genealogia://guide</code></td>
 <td>Guia de ficheiro único, em Markdown (requer <code>tools/build.py</code>).</td>
 </tr>
 <tr>
@@ -150,7 +150,7 @@ localização.</p>
 <pre><code class="language-bash">printf '%s\n' \
   '{&quot;jsonrpc&quot;:&quot;2.0&quot;,&quot;id&quot;:1,&quot;method&quot;:&quot;initialize&quot;,&quot;params&quot;:{}}' \
   '{&quot;jsonrpc&quot;:&quot;2.0&quot;,&quot;id&quot;:2,&quot;method&quot;:&quot;tools/list&quot;}' \
-  '{&quot;jsonrpc&quot;:&quot;2.0&quot;,&quot;id&quot;:3,&quot;method&quot;:&quot;tools/call&quot;,&quot;params&quot;:{&quot;name&quot;:&quot;listar_fontes&quot;,&quot;arguments&quot;:{&quot;regiao&quot;:&quot;Madeira&quot;}}}' \
+  '{&quot;jsonrpc&quot;:&quot;2.0&quot;,&quot;id&quot;:3,&quot;method&quot;:&quot;tools/call&quot;,&quot;params&quot;:{&quot;name&quot;:&quot;list_sources&quot;,&quot;arguments&quot;:{&quot;region&quot;:&quot;Madeira&quot;}}}' \
   | python integrations/mcp/genealogia_pt_mcp.py
 </code></pre>
 <h2>Limites</h2>
@@ -164,10 +164,10 @@ ser o utilizador abrir a página e colar o texto.</li>
 </ul>
 </section>
 </main>
-<div class="azulejo" aria-hidden="true"></div>
+<div class="tile" aria-hidden="true"></div>
 <footer class="site">
   <div class="wrap">
-    <div class="colunas">
+    <div class="columns">
       <div>
         <h4>Caderneta</h4>
         <p>Nenhum nome entra na árvore sem rasto. Um método para descobrir a ascendência portuguesa com

@@ -37,19 +37,19 @@
     "category": {
       "type": "string",
       "enum": [
-        "Catálogos",
-        "Índices",
-        "Arquivos",
-        "Paroquiais",
+        "Catalogs",
+        "Indexes",
+        "Archives",
+        "Parish",
         "Civil",
-        "Imprensa",
-        "Emigração",
-        "Serviços",
-        "Bloqueio",
-        "Território",
-        "Militares",
-        "Notariais",
-        "Comunidade"
+        "Press",
+        "Emigration",
+        "Services",
+        "Blocked",
+        "Territory",
+        "Military",
+        "Notarial",
+        "Community"
       ]
     },
     "url": {
@@ -83,12 +83,12 @@
     "level": {
       "type": "string",
       "enum": [
-        "imagem",
-        "registo",
-        "catálogo",
-        "informação",
-        "bloqueado",
-        "nada"
+        "image",
+        "record",
+        "catalog",
+        "information",
+        "blocked",
+        "nothing"
       ]
     },
     "evidence": {

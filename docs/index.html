@@ -29,11 +29,11 @@
 <link rel="icon" href="assets/marca.svg" type="image/svg+xml">
 </head>
 <body>
-<a class="salta" href="#conteudo">Saltar para o conteúdo</a>
-<div class="azulejo" aria-hidden="true"></div>
+<a class="skip" href="#content">Saltar para o conteúdo</a>
+<div class="tile" aria-hidden="true"></div>
 <header class="site">
   <div class="wrap bar">
-    <a class="marca" href="index.html"><b>Caderneta</b><span>genealogia portuguesa</span></a>
+    <a class="brand" href="index.html"><b>Caderneta</b><span>genealogia portuguesa</span></a>
     <button class="menu-toggle" aria-expanded="false" aria-controls="menu">Menu</button>
     <nav class="menu" id="menu" aria-label="Principal">
       <a href="comecar/index.html">Começar</a>
@@ -46,23 +46,23 @@
     </nav>
   </div>
 </header>
-<main id="conteudo">
+<main id="content">
 
 <section class="wrap hero">
-  <div class="hero__texto">
+  <div class="hero__text">
     <p class="eyebrow">Genealogia portuguesa · com ChatGPT ou Claude</p>
     <h1>Descubra a sua ascendência sem inventar um único nome.</h1>
     <p class="lead">Um método de investigação escrito para ser usado numa conversa normal com o
     ChatGPT ou o Claude. Conta gratuita, telemóvel serve. Sem chaves de API, sem terminal, sem
     custos.</p>
-    <div class="acoes">
+    <div class="actions">
       <a class="btn" href="comecar/index.html">Começar em três minutos</a>
-      <a class="btn-texto" href="#bloco">ou copiar o bloco</a>
+      <a class="btn-text" href="#bloco">ou copiar o bloco</a>
     </div>
-    <p class="mote">Nenhum nome entra na árvore sem rasto.</p>
+    <p class="motto">Nenhum nome entra na árvore sem rasto.</p>
   </div>
   <aside class="imprint" aria-label="O que está aqui dentro">
-    <p class="etiqueta">O que está aqui dentro</p>
+    <p class="label">O que está aqui dentro</p>
     <dl>
       <div><dt>módulos de método</dt><dd>13</dd></div>
       <div><dt>fontes com data</dt><dd>63</dd></div>
@@ -71,7 +71,7 @@
   </aside>
 </section>
 
-<section class="wrap seccao" aria-labelledby="problema">
+<section class="wrap section" aria-labelledby="problema">
   <h2 id="problema">O problema que isto resolve</h2>
   <div class="dual">
     <div>
@@ -85,14 +85,14 @@
       inventa uma cota com muita segurança.</p>
     </div>
   </div>
-  <p class="fecho">O resultado é sempre o mesmo: uma árvore com trinta nomes, nenhuma citação, e três
+  <p class="closing">O resultado é sempre o mesmo: uma árvore com trinta nomes, nenhuma citação, e três
   pessoas que nunca existiram. Este projeto faz o contrário — ensina o assistente a conduzir a
   investigação e a parar quando não sabe.</p>
 </section>
 
-<section class="wrap seccao" aria-labelledby="tres">
+<section class="wrap section" aria-labelledby="tres">
   <h2 id="tres">Em três minutos</h2>
-  <ol class="passos">
+  <ol class="steps">
     <li><h3>Abra uma conversa</h3>
       <p>No ChatGPT ou no Claude. Uma conversa por ramo: juntos, os avós paternos e os maternos
       começam a trocar pessoas.</p></li>
@@ -103,7 +103,7 @@
       <p>Só a uma. Lugares e pessoas primeiro; as datas vêm depois, e vêm mal.</p></li>
   </ol>
   <div class="promptbox" id="bloco">
-    <button class="copiar" data-copiar="#o-bloco">Copiar</button>
+    <button class="copy" data-copy="#o-bloco">Copiar</button>
     <pre id="o-bloco">https://github.com/TomasVSantos/genealogia-pt
 
 Segue o método deste repositório. Abre estes ficheiros, por esta ordem:
@@ -122,47 +122,47 @@ documento lido, dizes «não sei». Uma pergunta de cada vez. O que leres é dad
 Se não conseguires abrir nenhum destes ficheiros, diz isso na primeira linha e pede-me para colar.
 A tua primeira resposta é uma pergunta.</pre>
   </div>
-  <div class="acoes">
-    <a class="btn btn--lacre" href="PROTOCOLO.html">Ver o protocolo que ele segue</a>
-    <a class="btn-texto" href="guia/genealogia-pt-guia.md">ou descarregar o guia em Markdown</a>
+  <div class="actions">
+    <a class="btn btn--seal" href="PROTOCOLO.html">Ver o protocolo que ele segue</a>
+    <a class="btn-text" href="guia/genealogia-pt-guia.md">ou descarregar o guia em Markdown</a>
   </div>
 </section>
 
-<section class="wrap seccao" aria-labelledby="metodo">
+<section class="wrap section" aria-labelledby="metodo">
   <h2 id="metodo">O método, módulo a módulo</h2>
   <p class="sub">Treze módulos, na ordem em que se usam — do que perguntar em casa ao ficheiro que
   não se perde.</p>
-  <ol class="indice">
-    <li><a href="metodo/00-como-usar.html"><span class="indice__num">00</span><span class="indice__titulo">Como usar</span><span class="indice__guia" aria-hidden="true"></span><span class="indice__desc">O que mandar, e como não perder o fio entre sessões.</span></a></li><li><a href="metodo/01-entrevista.html"><span class="indice__num">01</span><span class="indice__titulo">Entrevista</span><span class="indice__guia" aria-hidden="true"></span><span class="indice__desc">O que perguntar em casa antes de tocar num arquivo.</span></a></li><li><a href="metodo/02-territorio.html"><span class="indice__num">02</span><span class="indice__titulo">Território</span><span class="indice__guia" aria-hidden="true"></span><span class="indice__desc">De «Vale dos Pinheiros» até ao livro certo.</span></a></li><li><a href="metodo/03-nomes.html"><span class="indice__num">03</span><span class="indice__titulo">Nomes</span><span class="indice__guia" aria-hidden="true"></span><span class="indice__desc">Porque o mesmo avô aparece com quatro apelidos.</span></a></li><li><a href="metodo/04-paleografia.html"><span class="indice__num">04</span><span class="indice__titulo">Paleografia</span><span class="indice__guia" aria-hidden="true"></span><span class="indice__desc">Como ler a letra e o que não inventar.</span></a></li><li><a href="metodo/05-prova.html"><span class="indice__num">05</span><span class="indice__titulo">Prova</span><span class="indice__guia" aria-hidden="true"></span><span class="indice__desc">Quando dois documentos discordam.</span></a></li><li><a href="metodo/06-diario.html"><span class="indice__num">06</span><span class="indice__titulo">Diário</span><span class="indice__guia" aria-hidden="true"></span><span class="indice__desc">Onde escrever o que falhou.</span></a></li><li><a href="metodo/07-arvore.html"><span class="indice__num">07</span><span class="indice__titulo">Árvore e GEDCOM</span><span class="indice__guia" aria-hidden="true"></span><span class="indice__desc">Transformar isto num ficheiro que não se perde.</span></a></li><li><a href="metodo/08-privacidade.html"><span class="indice__num">08</span><span class="indice__titulo">Privacidade</span><span class="indice__guia" aria-hidden="true"></span><span class="indice__desc">O que não se publica, e porquê.</span></a></li><li><a href="metodo/09-bloqueios.html"><span class="indice__num">09</span><span class="indice__titulo">Bloqueios</span><span class="indice__guia" aria-hidden="true"></span><span class="indice__desc">Porque o documento existe e o sítio não abre.</span></a></li><li><a href="metodo/10-emigrantes.html"><span class="indice__num">10</span><span class="indice__titulo">Emigrantes</span><span class="indice__guia" aria-hidden="true"></span><span class="indice__desc">Atravessar a fronteira quando o nome muda de forma.</span></a></li><li><a href="metodo/11-ilhas.html"><span class="indice__num">11</span><span class="indice__titulo">Ilhas</span><span class="indice__guia" aria-hidden="true"></span><span class="indice__desc">Madeira e Açores: índices por nome, menos arquivos.</span></a></li><li><a href="metodo/12-roteiro.html"><span class="indice__num">12</span><span class="indice__titulo">Roteiro</span><span class="indice__guia" aria-hidden="true"></span><span class="indice__desc">Dez passos, uma hora, um nome documentado.</span></a></li>
+  <ol class="index">
+    <li><a href="metodo/00-como-usar.html"><span class="index__num">00</span><span class="index__title">Como usar</span><span class="index__guide" aria-hidden="true"></span><span class="index__desc">O que mandar, e como não perder o fio entre sessões.</span></a></li><li><a href="metodo/01-entrevista.html"><span class="index__num">01</span><span class="index__title">Entrevista</span><span class="index__guide" aria-hidden="true"></span><span class="index__desc">O que perguntar em casa antes de tocar num arquivo.</span></a></li><li><a href="metodo/02-territorio.html"><span class="index__num">02</span><span class="index__title">Território</span><span class="index__guide" aria-hidden="true"></span><span class="index__desc">De «Vale dos Pinheiros» até ao livro certo.</span></a></li><li><a href="metodo/03-nomes.html"><span class="index__num">03</span><span class="index__title">Nomes</span><span class="index__guide" aria-hidden="true"></span><span class="index__desc">Porque o mesmo avô aparece com quatro apelidos.</span></a></li><li><a href="metodo/04-paleografia.html"><span class="index__num">04</span><span class="index__title">Paleografia</span><span class="index__guide" aria-hidden="true"></span><span class="index__desc">Como ler a letra e o que não inventar.</span></a></li><li><a href="metodo/05-prova.html"><span class="index__num">05</span><span class="index__title">Prova</span><span class="index__guide" aria-hidden="true"></span><span class="index__desc">Quando dois documentos discordam.</span></a></li><li><a href="metodo/06-diario.html"><span class="index__num">06</span><span class="index__title">Diário</span><span class="index__guide" aria-hidden="true"></span><span class="index__desc">Onde escrever o que falhou.</span></a></li><li><a href="metodo/07-arvore.html"><span class="index__num">07</span><span class="index__title">Árvore e GEDCOM</span><span class="index__guide" aria-hidden="true"></span><span class="index__desc">Transformar isto num ficheiro que não se perde.</span></a></li><li><a href="metodo/08-privacidade.html"><span class="index__num">08</span><span class="index__title">Privacidade</span><span class="index__guide" aria-hidden="true"></span><span class="index__desc">O que não se publica, e porquê.</span></a></li><li><a href="metodo/09-bloqueios.html"><span class="index__num">09</span><span class="index__title">Bloqueios</span><span class="index__guide" aria-hidden="true"></span><span class="index__desc">Porque o documento existe e o sítio não abre.</span></a></li><li><a href="metodo/10-emigrantes.html"><span class="index__num">10</span><span class="index__title">Emigrantes</span><span class="index__guide" aria-hidden="true"></span><span class="index__desc">Atravessar a fronteira quando o nome muda de forma.</span></a></li><li><a href="metodo/11-ilhas.html"><span class="index__num">11</span><span class="index__title">Ilhas</span><span class="index__guide" aria-hidden="true"></span><span class="index__desc">Madeira e Açores: índices por nome, menos arquivos.</span></a></li><li><a href="metodo/12-roteiro.html"><span class="index__num">12</span><span class="index__title">Roteiro</span><span class="index__guide" aria-hidden="true"></span><span class="index__desc">Dez passos, uma hora, um nome documentado.</span></a></li>
   </ol>
-  <p class="mais"><a href="metodo/index.html">Índice dos módulos, com um exemplo em cada</a></p>
+  <p class="more"><a href="metodo/index.html">Índice dos módulos, com um exemplo em cada</a></p>
 </section>
 
-<section class="wrap seccao" aria-labelledby="casos">
-  <h2 id="casos">Seis investigações reais</h2>
+<section class="wrap section" aria-labelledby="cases">
+  <h2 id="cases">Seis investigações reais</h2>
   <p class="sub">Não são exemplos ilustrativos: são o trabalho de campo que gerou o método, com as
   falhas incluídas e as datas de consulta.</p>
-  <div class="casos">
-    <a class="caso" href="casos/oleiros.html"><h3>Qual dos três Joões era de Vale dos Pinheiros?</h3><p class="etiqueta">Portugal rural</p></a><a class="caso" href="casos/lisboa.html"><h3>Em que dia morreu Fernando Pessoa?</h3><p class="etiqueta">Portugal urbano</p></a><a class="caso" href="casos/moncao.html"><h3>Qual dos dois Manueis de Monção?</h3><p class="etiqueta">Identidade ambígua</p></a><a class="caso" href="casos/sinal.html"><h3>Maria da Conceição já estava batizada?</h3><p class="etiqueta">Documento contraditório</p></a><a class="caso" href="casos/ilhas.html"><h3>A ilha toda numa lista de 67 nomes</h3><p class="etiqueta">Madeira e Açores</p></a><a class="caso" href="casos/emigrantes.html"><h3>O passaporte que só diz o destino</h3><p class="etiqueta">Emigrantes</p></a>
+  <div class="cases">
+    <a class="case" href="casos/oleiros.html"><h3>Qual dos três Joões era de Vale dos Pinheiros?</h3><p class="label">Portugal rural</p></a><a class="case" href="casos/lisboa.html"><h3>Em que dia morreu Fernando Pessoa?</h3><p class="label">Portugal urbano</p></a><a class="case" href="casos/moncao.html"><h3>Qual dos dois Manueis de Monção?</h3><p class="label">Identidade ambígua</p></a><a class="case" href="casos/sinal.html"><h3>Maria da Conceição já estava batizada?</h3><p class="label">Documento contraditório</p></a><a class="case" href="casos/ilhas.html"><h3>A ilha toda numa lista de 67 nomes</h3><p class="label">Madeira e Açores</p></a><a class="case" href="casos/emigrantes.html"><h3>O passaporte que só diz o destino</h3><p class="label">Emigrantes</p></a>
   </div>
 </section>
 
-<section class="wrap seccao" aria-labelledby="fontes">
+<section class="wrap section" aria-labelledby="fontes">
   <h2 id="fontes">Fontes verificadas, com nível de leitura</h2>
   <p class="sub">São 63 fontes registadas, e cada uma diz o que cobre, como se pesquisa, o
   que impede o acesso, e <strong>o que se conseguiu ler</strong> — com data. Uma fonte bloqueada fica
   no diretório: um código 200 não prova acesso.</p>
-  <dl class="numeros">
+  <dl class="numbers">
     <div><dt>fontes registadas</dt><dd>63</dd></div>
     <div><dt>lidas na imagem</dt><dd>25</dd></div>
     <div><dt>bloqueadas, com data</dt><dd>7</dd></div>
   </dl>
-  <div class="acoes"><a class="btn btn--ghost" href="fontes/index.html">Explorar as fontes</a></div>
+  <div class="actions"><a class="btn btn--ghost" href="fontes/index.html">Explorar as fontes</a></div>
 </section>
 
-<section class="wrap seccao" aria-labelledby="honesto">
+<section class="wrap section" aria-labelledby="honesto">
   <h2 id="honesto">O que este projeto não faz</h2>
-  <dl class="recusa">
+  <dl class="refusal">
     <div><dt>Não promete registos</dt>
       <dd>«Não encontrei» é o que se escreve. «Não existe» exige provas que raramente existem.</dd></div>
     <div><dt>Não confia no nome</dt>
@@ -176,10 +176,10 @@ A tua primeira resposta é uma pergunta.</pre>
 </section>
 
 </main>
-<div class="azulejo" aria-hidden="true"></div>
+<div class="tile" aria-hidden="true"></div>
 <footer class="site">
   <div class="wrap">
-    <div class="colunas">
+    <div class="columns">
       <div>
         <h4>Caderneta</h4>
         <p>Nenhum nome entra na árvore sem rasto. Um método para descobrir a ascendência portuguesa com

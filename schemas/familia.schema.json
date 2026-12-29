@@ -6,14 +6,14 @@
   "type": "object",
   "additionalProperties": false,
   "required": [
-    "pessoas",
-    "familias"
+    "people",
+    "families"
   ],
   "properties": {
-    "titulo": {
+    "title": {
       "type": "string"
     },
-    "pessoas": {
+    "people": {
       "type": "array",
       "minItems": 1,
       "items": {
@@ -21,21 +21,21 @@
         "additionalProperties": false,
         "required": [
           "id",
-          "nome"
+          "name"
         ],
         "properties": {
           "id": {
             "type": "string",
             "pattern": "^P-[0-9]{4}$"
           },
-          "nome": {
+          "name": {
             "type": "string",
             "minLength": 1
           },
-          "apelido": {
+          "surname": {
             "type": "string"
           },
-          "sexo": {
+          "sex": {
             "type": "string",
             "enum": [
               "M",
@@ -43,26 +43,26 @@
               "U"
             ]
           },
-          "eventos": {
+          "events": {
             "type": "array",
             "items": {
               "type": "object",
               "additionalProperties": false,
               "required": [
-                "tipo",
+                "type",
                 "gedcom"
               ],
               "properties": {
-                "tipo": {
+                "type": {
                   "type": "string",
                   "enum": [
-                    "nascimento",
-                    "batismo",
-                    "casamento",
-                    "óbito",
-                    "sepultura",
-                    "exposição",
-                    "outro"
+                    "birth",
+                    "baptism",
+                    "marriage",
+                    "death",
+                    "burial",
+                    "exposure",
+                    "other"
                   ]
                 },
                 "gedcom": {
@@ -76,26 +76,26 @@
                     "EVEN"
                   ]
                 },
-                "data": {
+                "date": {
                   "type": "string"
                 },
-                "qualificador": {
+                "qualifier": {
                   "type": "string",
                   "enum": [
-                    "exata",
-                    "aproximada",
-                    "antes",
-                    "depois",
-                    "intervalo"
+                    "exact",
+                    "approximate",
+                    "before",
+                    "after",
+                    "range"
                   ]
                 },
-                "lugar": {
+                "place": {
                   "type": "string"
                 },
-                "fonte": {
+                "source": {
                   "type": "string"
                 },
-                "pagina": {
+                "page": {
                   "type": "string"
                 }
               }
@@ -104,7 +104,7 @@
         }
       }
     },
-    "familias": {
+    "families": {
       "type": "array",
       "items": {
         "type": "object",
@@ -117,32 +117,32 @@
             "type": "string",
             "pattern": "^F-[0-9]{4}$"
           },
-          "marido_id": {
+          "husband_id": {
             "type": "string",
             "pattern": "^P-[0-9]{4}$"
           },
-          "mulher_id": {
+          "wife_id": {
             "type": "string",
             "pattern": "^P-[0-9]{4}$"
           },
-          "filhos": {
+          "children": {
             "type": "array",
             "items": {
               "type": "string",
               "pattern": "^P-[0-9]{4}$"
             }
           },
-          "casamento": {
+          "marriage": {
             "type": "object",
             "additionalProperties": false,
             "properties": {
-              "data": {
+              "date": {
                 "type": "string"
               },
-              "lugar": {
+              "place": {
                 "type": "string"
               },
-              "fonte": {
+              "source": {
                 "type": "string"
               }
             }
@@ -150,7 +150,7 @@
         }
       }
     },
-    "fontes": {
+    "sources": {
       "type": "array",
       "items": {
         "type": "object",
@@ -162,16 +162,16 @@
           "id": {
             "type": "string"
           },
-          "titulo": {
+          "title": {
             "type": "string"
           },
-          "autor": {
+          "author": {
             "type": "string"
           },
-          "publicacao": {
+          "publication": {
             "type": "string"
           },
-          "nota": {
+          "note": {
             "type": "string"
           }
         }

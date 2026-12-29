@@ -1,4 +1,4 @@
-# Trabalho local, nunca versionado
+# Local work, never committed
 .scratch/
 .venv/
 __pycache__/
@@ -7,14 +7,14 @@ __pycache__/
 .DS_Store
 Thumbs.db
 
-# Dados de famílias reais não entram no repositório
+# Real family data does not go into the repository
 minha-familia/
 private/
 
-# GEDCOM de utilizador fica de fora; os exemplos e o sítio gerado entram
+# User GEDCOM files stay out; the examples and the generated site go in
 *.ged
 !exemplos/*.ged
 !docs/exemplos/*.ged
 
-# Relatórios locais do verificador de endereços
-relatorios/
+# Local reports from the link checker
+reports/

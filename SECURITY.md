@@ -17,7 +17,7 @@ e vale também para este repositório.
 - Menor de idade, identificável, em qualquer campo.
 - Fotografia de arquivo redistribuída sem condições de reprodução.
 - Um recado plantado para um agente: letra invisível, comentário escondido, ordem para clicar ou
-  descarregar. O que os textos publicados levam é verificado por `python tools/confere.py`, e o que
+  descarregar. O que os textos publicados levam é verificado por `python tools/check_hidden_text.py`, e o que
   passar por lá é um problema de segurança.
 
 ## O recado estava noutro sítio

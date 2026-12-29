@@ -6,61 +6,61 @@
   "type": "object",
   "additionalProperties": false,
   "required": [
-    "arquivo",
-    "nivel",
-    "consulta"
+    "archive",
+    "level",
+    "accessed"
   ],
   "properties": {
-    "arquivo": {
+    "archive": {
       "type": "string",
       "minLength": 3
     },
-    "fundo": {
+    "fonds": {
       "type": "string"
     },
-    "serie": {
+    "series": {
       "type": "string"
     },
-    "livro": {
+    "book": {
       "type": "string"
     },
-    "codigo": {
+    "reference_code": {
       "type": "string",
       "description": "Código de referência, ex. PT/ADCTB/PRQ/POLR08/001/00012."
     },
-    "cota": {
+    "shelf_mark": {
       "type": "string"
     },
     "folio": {
       "type": "string",
       "description": "Fólio e face, ex. fl. 12v."
     },
-    "assento": {
+    "entry": {
       "type": "string"
     },
-    "data_documento": {
+    "document_date": {
       "type": "string"
     },
     "url": {
       "type": "string",
       "pattern": "^https?://"
     },
-    "nivel": {
+    "level": {
       "type": "string",
       "enum": [
-        "imagem",
-        "registo",
-        "catálogo",
-        "informação",
-        "bloqueado",
-        "nada"
+        "image",
+        "record",
+        "catalog",
+        "information",
+        "blocked",
+        "nothing"
       ]
     },
-    "consulta": {
+    "accessed": {
       "type": "string",
       "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
     },
-    "nota": {
+    "note": {
       "type": "string"
     }
   }

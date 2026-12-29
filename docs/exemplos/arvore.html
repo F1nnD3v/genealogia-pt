@@ -3,178 +3,178 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Duas famílias de exemplo, sem ligação entre si: árvore de ficheiro único, gerada por tools/arvore.py, que abre sem internet.">
+<meta name="description" content="Duas famílias de exemplo, sem ligação entre si: árvore de ficheiro único, gerada por tools/tree.py, que abre sem internet.">
 <title>Duas famílias de exemplo, sem ligação entre si</title>
 <style>
-:root{--papel:#f8f3e8;--papel-alto:#fffdf8;--tinta:#1f1913;--tinta-fraca:#6f6252;
---azul:#1c3f6e;--lacre:#96271c;--ocre:#8a6122;--verde:#46543a;--linha:#d8cbb2;
+:root{--paper:#f8f3e8;--paper-high:#fffdf8;--ink:#1f1913;--ink-faint:#6f6252;
+--blue:#1c3f6e;--seal:#96271c;--ochre:#8a6122;--green:#46543a;--line:#d8cbb2;
 --serif:"Iowan Old Style","Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;
 --sans:ui-sans-serif,system-ui,"Segoe UI",Roboto,Arial,sans-serif;
 --mono:ui-monospace,Consolas,"Liberation Mono",monospace}
 *{box-sizing:border-box}
-body{margin:0;background:var(--papel);color:var(--tinta);font:1rem/1.55 var(--serif)}
-header.cabeca{padding:1.5rem 1.2rem .9rem;border-bottom:1px solid var(--linha)}
-header.cabeca h1{margin:0 0 .3rem;font-size:1.45rem}
-header.cabeca p{margin:.15rem 0 0;color:var(--tinta-fraca);font-family:var(--sans);font-size:.82rem}
-nav.vistas{display:flex;flex-wrap:wrap;gap:.4rem;padding:.9rem 1.2rem}
-nav.vistas button{font:inherit;font-family:var(--sans);font-size:.85rem;cursor:pointer;
-background:var(--papel-alto);color:var(--azul);border:1px solid var(--linha);
+body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.55 var(--serif)}
+header.header-bar{padding:1.5rem 1.2rem .9rem;border-bottom:1px solid var(--line)}
+header.header-bar h1{margin:0 0 .3rem;font-size:1.45rem}
+header.header-bar p{margin:.15rem 0 0;color:var(--ink-faint);font-family:var(--sans);font-size:.82rem}
+nav.views{display:flex;flex-wrap:wrap;gap:.4rem;padding:.9rem 1.2rem}
+nav.views button{font:inherit;font-family:var(--sans);font-size:.85rem;cursor:pointer;
+background:var(--paper-high);color:var(--blue);border:1px solid var(--line);
 border-radius:2px;padding:.4rem .8rem}
-nav.vistas button[aria-selected=true]{background:var(--azul);color:var(--papel-alto);border-color:var(--azul)}
+nav.views button[aria-selected=true]{background:var(--blue);color:var(--paper-high);border-color:var(--blue)}
 main{padding:0 1.2rem 2.5rem;max-width:64rem}
 section[hidden]{display:none}
 h2{font-size:1.1rem;margin:1.6rem 0 .6rem}
 h3{font-size:1rem;margin:0 0 .2rem}
 h4{margin:0 0 .1rem;font-size:.78rem;text-transform:uppercase;letter-spacing:.04em;
-color:var(--tinta-fraca);font-family:var(--sans)}
-a{color:var(--azul)}
-.pequeno{font-family:var(--sans);font-size:.78rem;color:var(--tinta-fraca)}
-.vazio{font-family:var(--sans);font-size:.85rem;color:var(--tinta-fraca);font-style:italic}
-/* leque */
-.leque{width:100%;height:auto;max-width:46rem;display:block}
-.fatia,.raiz{stroke:var(--tinta);stroke-width:1.4;fill-opacity:.9;stroke-linejoin:round}
-.fatia.provável,.raiz.provável{stroke-dasharray:7 4}
-.fatia.hipótese,.raiz.hipótese{stroke-dasharray:2 3;fill-opacity:.55}
-.nome-no-leque{font:600 11px var(--sans);fill:var(--papel-alto);text-anchor:middle;
+color:var(--ink-faint);font-family:var(--sans)}
+a{color:var(--blue)}
+.small{font-family:var(--sans);font-size:.78rem;color:var(--ink-faint)}
+.empty{font-family:var(--sans);font-size:.85rem;color:var(--ink-faint);font-style:italic}
+/* fan */
+.fan{width:100%;height:auto;max-width:46rem;display:block}
+.slice,.root{stroke:var(--ink);stroke-width:1.4;fill-opacity:.9;stroke-linejoin:round}
+.slice.probable,.root.probable{stroke-dasharray:7 4}
+.slice.hypothesis,.root.hypothesis{stroke-dasharray:2 3;fill-opacity:.55}
+.name-in-fan{font:600 11px var(--sans);fill:var(--paper-high);text-anchor:middle;
 dominant-baseline:middle;pointer-events:none}
-.nome-na-raiz{font:600 11px var(--sans);fill:var(--papel-alto);text-anchor:middle;
+.name-in-root{font:600 11px var(--sans);fill:var(--paper-high);text-anchor:middle;
 dominant-baseline:middle;pointer-events:none}
-.rama-0{fill:#1c3f6e}.rama-1{fill:#96271c}
-.legenda{margin-top:1rem;border-top:1px solid var(--linha);padding-top:.8rem}
-.legenda ul{list-style:none;margin:0 0 .8rem;padding:0;display:flex;flex-wrap:wrap;gap:.2rem 1.4rem;
+.branch-0{fill:#1c3f6e}.branch-1{fill:#96271c}
+.legend{margin-top:1rem;border-top:1px solid var(--line);padding-top:.8rem}
+.legend ul{list-style:none;margin:0 0 .8rem;padding:0;display:flex;flex-wrap:wrap;gap:.2rem 1.4rem;
 font-family:var(--sans);font-size:.82rem}
-.legenda .amostra{display:inline-block;width:2.2rem;height:0;border-top:2.5px solid var(--tinta);
+.legend .sample{display:inline-block;width:2.2rem;height:0;border-top:2.5px solid var(--ink);
 vertical-align:middle;margin-right:.4rem}
-.legenda .amostra.provável{border-top-style:dashed}
-.legenda .amostra.hipótese{border-top-style:dotted}
-.legenda .amostra.rama-0,.legenda .amostra.rama-1{height:11px;border:0;border-radius:2px}
-/* fichas */
-.ficha{background:var(--papel-alto);border:1px solid var(--linha);border-radius:2px;
+.legend .sample.probable{border-top-style:dashed}
+.legend .sample.hypothesis{border-top-style:dotted}
+.legend .sample.branch-0,.legend .sample.branch-1{height:11px;border:0;border-radius:2px}
+/* cards */
+.card{background:var(--paper-high);border:1px solid var(--line);border-radius:2px;
 padding:.9rem 1rem;margin:0 0 .9rem}
-.estado{font-family:var(--sans);font-size:.7rem;text-transform:uppercase;letter-spacing:.05em;
+.status{font-family:var(--sans);font-size:.7rem;text-transform:uppercase;letter-spacing:.05em;
 padding:.12rem .45rem;border-radius:2px;border:1px solid;vertical-align:middle}
-.estado--documentado{color:var(--azul);border-color:var(--azul)}
-.estado--provavel{color:var(--lacre);border-color:var(--lacre)}
-.estado--hipotese{color:var(--ocre);border-color:var(--ocre)}
-table.factos{width:100%;border-collapse:collapse;margin:.6rem 0;font-family:var(--sans);font-size:.82rem}
-table.factos caption{text-align:left;font-size:.78rem;color:var(--tinta-fraca);padding-bottom:.2rem}
-table.factos th,table.factos td{text-align:left;vertical-align:top;padding:.35rem .5rem;
-border-top:1px solid var(--linha)}
-table.factos th{font-weight:600;white-space:nowrap}
-.citacao{max-width:22rem}
-.citacao .nivel{font-family:var(--mono);font-size:.72rem;color:var(--tinta-fraca)}
-.parentes-linha{display:flex;flex-wrap:wrap;gap:.4rem 1.6rem}
-.parentes ul{list-style:none;margin:0;padding:0;font-family:var(--sans);font-size:.84rem}
-/* linha do tempo */
-.controlo{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem;font-family:var(--sans);
+.status--documented{color:var(--blue);border-color:var(--blue)}
+.status--probable{color:var(--seal);border-color:var(--seal)}
+.status--hypothesis{color:var(--ochre);border-color:var(--ochre)}
+table.facts{width:100%;border-collapse:collapse;margin:.6rem 0;font-family:var(--sans);font-size:.82rem}
+table.facts caption{text-align:left;font-size:.78rem;color:var(--ink-faint);padding-bottom:.2rem}
+table.facts th,table.facts td{text-align:left;vertical-align:top;padding:.35rem .5rem;
+border-top:1px solid var(--line)}
+table.facts th{font-weight:600;white-space:nowrap}
+.citation{max-width:22rem}
+.citation .level{font-family:var(--mono);font-size:.72rem;color:var(--ink-faint)}
+.relatives-row{display:flex;flex-wrap:wrap;gap:.4rem 1.6rem}
+.relatives ul{list-style:none;margin:0;padding:0;font-family:var(--sans);font-size:.84rem}
+/* timeline */
+.control{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem;font-family:var(--sans);
 font-size:.85rem;margin:.4rem 0 1rem}
-.controlo input[type=range]{flex:1 1 18rem;accent-color:var(--azul)}
-.controlo output{font-family:var(--mono);font-weight:700;min-width:3.4rem}
-.controlo p{flex:1 0 100%;margin:0}
-.vidas{list-style:none;margin:0;padding:0}
-.vida{display:flex;align-items:center;gap:.6rem;padding:.18rem 0;font-family:var(--sans);font-size:.84rem}
-.vida .quem{flex:0 0 12rem;color:var(--tinta);text-decoration:none;white-space:nowrap;
+.control input[type=range]{flex:1 1 18rem;accent-color:var(--blue)}
+.control output{font-family:var(--mono);font-weight:700;min-width:3.4rem}
+.control p{flex:1 0 100%;margin:0}
+.lives{list-style:none;margin:0;padding:0}
+.life{display:flex;align-items:center;gap:.6rem;padding:.18rem 0;font-family:var(--sans);font-size:.84rem}
+.life .who{flex:0 0 12rem;color:var(--ink);text-decoration:none;white-space:nowrap;
 overflow:hidden;text-overflow:ellipsis}
-.vida .barra{position:relative;flex:1 1 auto;height:.7rem;background:var(--linha);
+.life .bar{position:relative;flex:1 1 auto;height:.7rem;background:var(--line);
 border-radius:2px;min-width:6rem}
-.vida .barra span{position:absolute;top:0;bottom:0;border-radius:2px}
-.barra--documentado span{background:var(--azul)}
-.barra--provavel span{background:var(--lacre);opacity:.55}
-.barra--hipotese span{background:var(--ocre);opacity:.45}
-.vida .datas{flex:0 0 5.5rem;text-align:right;color:var(--tinta-fraca);font-family:var(--mono);font-size:.76rem}
-.vida.vivo .quem{font-weight:700;color:var(--lacre)}
-footer{border-top:1px solid var(--linha);padding:1.2rem;font-family:var(--sans);
-font-size:.78rem;color:var(--tinta-fraca)}
+.life .bar span{position:absolute;top:0;bottom:0;border-radius:2px}
+.bar--documented span{background:var(--blue)}
+.bar--probable span{background:var(--seal);opacity:.55}
+.bar--hypothesis span{background:var(--ochre);opacity:.45}
+.life .dates{flex:0 0 5.5rem;text-align:right;color:var(--ink-faint);font-family:var(--mono);font-size:.76rem}
+.life.living .who{font-weight:700;color:var(--seal)}
+footer{border-top:1px solid var(--line);padding:1.2rem;font-family:var(--sans);
+font-size:.78rem;color:var(--ink-faint)}
 footer p{margin:.2rem 0}
-@media print{nav.vistas{display:none}section[hidden]{display:block}body{background:#fff}}
+@media print{nav.views{display:none}section[hidden]{display:block}body{background:#fff}}
 </style>
 </head>
 <body>
-<header class="cabeca">
+<header class="header-bar">
 <h1>Duas famílias de exemplo, sem ligação entre si</h1>
 <p>Um ficheiro só. Abre sem internet, sem instalar nada e sem conta. O que não está provado, diz que não está.</p>
 </header>
-<nav class="vistas" role="tablist" aria-label="Vistas da árvore">
-<button role="tab" aria-selected="true" data-vista="leque">Leque</button>
-<button role="tab" aria-selected="false" data-vista="fichas">Fichas</button>
-<button role="tab" aria-selected="false" data-vista="linha">Linha do tempo</button>
+<nav class="views" role="tablist" aria-label="Vistas da árvore">
+<button role="tab" aria-selected="true" data-view="fan">Leque</button>
+<button role="tab" aria-selected="false" data-view="cards">Fichas</button>
+<button role="tab" aria-selected="false" data-view="timeline">Linha do tempo</button>
 </nav>
 <main>
-<section id="leque">
+<section id="fan">
 <h2>Leque dos ascendentes de Manuel Augusto Crespo</h2>
-<svg class="leque" viewBox="0 0 780 380" role="img" aria-label="Leque dos ascendentes">
-<path class="fatia provável rama-0" d="M 336.0 356.0 L 272.0 356.0 A 118.0 118.0 0 0 1 390.0 238.0 L 390.0 302.0 A 54.0 54.0 0 0 0 336.0 356.0 Z"><title>Luciano António Crespo — ligação provável</title></path>
-<text class="nome-no-leque" x="329.2" y="295.2">Luciano António Crespo</text>
-<path class="fatia provável rama-1" d="M 390.0 302.0 L 390.0 238.0 A 118.0 118.0 0 0 1 508.0 356.0 L 444.0 356.0 A 54.0 54.0 0 0 0 390.0 302.0 Z"><title>Maria do Carmo da Cruz — ligação provável</title></path>
-<text class="nome-no-leque" x="450.8" y="295.2">Maria do Carmo da Cruz</text>
-<circle class="raiz rama-0 provável" cx="390.0" cy="356.0" r="54.0"><title>Manuel Augusto Crespo — ficha provável</title></circle>
-<text class="nome-na-raiz" x="390.0" y="356.0">Manuel Augusto Crespo</text>
+<svg class="fan" viewBox="0 0 780 380" role="img" aria-label="Leque dos ascendentes">
+<path class="slice probable branch-0" d="M 336.0 356.0 L 272.0 356.0 A 118.0 118.0 0 0 1 390.0 238.0 L 390.0 302.0 A 54.0 54.0 0 0 0 336.0 356.0 Z"><title>Luciano António Crespo — ligação provável</title></path>
+<text class="name-in-fan" x="329.2" y="295.2">Luciano António Crespo</text>
+<path class="slice probable branch-1" d="M 390.0 302.0 L 390.0 238.0 A 118.0 118.0 0 0 1 508.0 356.0 L 444.0 356.0 A 54.0 54.0 0 0 0 390.0 302.0 Z"><title>Maria do Carmo da Cruz — ligação provável</title></path>
+<text class="name-in-fan" x="450.8" y="295.2">Maria do Carmo da Cruz</text>
+<circle class="root branch-0 probable" cx="390.0" cy="356.0" r="54.0"><title>Manuel Augusto Crespo — ficha provável</title></circle>
+<text class="name-in-root" x="390.0" y="356.0">Manuel Augusto Crespo</text>
 </svg>
-<div class="legenda"><h3>Como ler as linhas</h3><ul><li><span class="amostra documentado"></span><b>documentado</b>: linha cheia — o assento foi lido na imagem.</li><li><span class="amostra provável"></span><b>provável</b>: linha tracejada — só um índice ou uma transcrição o diz.</li><li><span class="amostra hipótese"></span><b>hipótese</b>: linha pontilhada — só a descrição do livro, ou nada.</li></ul><h3>Como ler as cores</h3><ul class="ramos"><li><span class="amostra rama-0"></span>lado do pai</li><li><span class="amostra rama-1"></span>lado da mãe</li></ul><p class="pequeno">Uma cor por ramo; a linha diz o que se sabe. Um leque bonito que esconda a diferença entre um batismo e um boato de família é um defeito.</p></div>
+<div class="legend"><h3>Como ler as linhas</h3><ul><li><span class="sample documented"></span><b>documentado</b>: linha cheia — o assento foi lido na imagem.</li><li><span class="sample probable"></span><b>provável</b>: linha tracejada — só um índice ou uma transcrição o diz.</li><li><span class="sample hypothesis"></span><b>hipótese</b>: linha pontilhada — só a descrição do livro, ou nada.</li></ul><h3>Como ler as cores</h3><ul class="branches"><li><span class="sample branch-0"></span>lado do pai</li><li><span class="sample branch-1"></span>lado da mãe</li></ul><p class="small">Uma cor por ramo; a linha diz o que se sabe. Um leque bonito que esconda a diferença entre um batismo e um boato de família é um defeito.</p></div>
 </section>
-<section id="fichas" hidden>
+<section id="cards" hidden>
 <h2>Fichas</h2>
-<p class="pequeno">Cada facto com a sua citação e o nível que se alcançou. Um parentesco sem
+<p class="small">Cada facto com a sua citação e o nível que se alcançou. Um parentesco sem
 documento não entra na árvore; fica na lista de pistas.</p>
-<article class="ficha" id="P-0001"><h3>Manuel Augusto Crespo <span class="estado estado--provavel">provável</span></h3><p class="pequeno">P-0001 · homem</p><table class="factos"><caption>Factos</caption><thead><tr><th>Acto</th><th>Data</th><th>Lugar</th><th>Citação e nível</th></tr></thead><tbody><tr><th>Nascimento</th><td>20/03/1875</td><td>Monção, Viana do Castelo, Portugal</td><td class="citacao">Assentos de baptismos de 1875, Paróquia de Monção (Santa Maria dos Anjos)<br><a class="ligacao-fonte" href="https://paroquiais.genea.pt/pt/ato/ae2xqs1waqw6a/">paroquiais.genea.pt/pt/ato/ae2xqs1waqw6a/</a><br><span class="nivel">registo</span></td></tr><tr><th>Batismo</th><td>27/03/1875</td><td>Santa Maria dos Anjos, Monção, Viana do Castelo, Portugal</td><td class="citacao">Assentos de baptismos de 1875, Paróquia de Monção (Santa Maria dos Anjos)<br>assento n.º 18/1875<br><a class="ligacao-fonte" href="https://paroquiais.genea.pt/pt/ato/ae2xqs1waqw6a/">paroquiais.genea.pt/pt/ato/ae2xqs1waqw6a/</a><br><span class="nivel">registo</span></td></tr></tbody></table><div class="parentes-linha"><div class="parentes"><h4>Pai</h4><ul><li><a href="#P-0002">Luciano António Crespo</a></li></ul></div><div class="parentes"><h4>Mãe</h4><ul><li><a href="#P-0003">Maria do Carmo da Cruz</a></li></ul></div></div></article>
-<article class="ficha" id="P-0002"><h3>Luciano António Crespo <span class="estado estado--hipotese">hipótese</span></h3><p class="pequeno">P-0002 · homem</p><p class="vazio">Sem factos documentados. É uma ficha sem prova.</p><div class="parentes-linha"><div class="parentes"><h4>Cônjuge</h4><ul><li><a href="#P-0003">Maria do Carmo da Cruz</a></li></ul></div><div class="parentes"><h4>Filhos</h4><ul><li><a href="#P-0001">Manuel Augusto Crespo</a></li></ul></div></div></article>
-<article class="ficha" id="P-0003"><h3>Maria do Carmo da Cruz <span class="estado estado--hipotese">hipótese</span></h3><p class="pequeno">P-0003 · mulher</p><p class="vazio">Sem factos documentados. É uma ficha sem prova.</p><div class="parentes-linha"><div class="parentes"><h4>Cônjuge</h4><ul><li><a href="#P-0002">Luciano António Crespo</a></li></ul></div><div class="parentes"><h4>Filhos</h4><ul><li><a href="#P-0001">Manuel Augusto Crespo</a></li></ul></div></div></article>
-<article class="ficha" id="P-0004"><h3>João <span class="estado estado--documentado">documentado</span></h3><p class="pequeno">P-0004 · homem</p><table class="factos"><caption>Factos</caption><thead><tr><th>Acto</th><th>Data</th><th>Lugar</th><th>Citação e nível</th></tr></thead><tbody><tr><th>Nascimento</th><td>26/11/1899</td><td>Vale dos Pinheiros, Oleiros, Castelo Branco, Portugal</td><td class="citacao">Livro de registo de baptismos de 1900, Paróquia de Oleiros<br>fl. 1v, assento n.º 2<br><a class="ligacao-fonte" href="https://digitarq.arquivos.pt/api/rdigital/dissemination?fileId=39126217">digitarq.arquivos.pt/api/rdigital/disseminatio</a><br><span class="nivel">imagem</span></td></tr><tr><th>Batismo</th><td>15/01/1900</td><td>Oleiros, Castelo Branco, Portugal</td><td class="citacao">Livro de registo de baptismos de 1900, Paróquia de Oleiros<br>fl. 1v, assento n.º 2<br><a class="ligacao-fonte" href="https://digitarq.arquivos.pt/api/rdigital/dissemination?fileId=39126217">digitarq.arquivos.pt/api/rdigital/disseminatio</a><br><span class="nivel">imagem</span></td></tr></tbody></table><div class="parentes-linha"><div class="parentes"><h4>Mãe</h4><ul><li><a href="#P-0005">Ana de Jesus</a></li></ul></div></div></article>
-<article class="ficha" id="P-0005"><h3>Ana de Jesus <span class="estado estado--hipotese">hipótese</span></h3><p class="pequeno">P-0005 · mulher</p><p class="vazio">Sem factos documentados. É uma ficha sem prova.</p><div class="parentes-linha"><div class="parentes"><h4>Filhos</h4><ul><li><a href="#P-0004">João</a></li></ul></div></div></article>
+<article class="card" id="P-0001"><h3>Manuel Augusto Crespo <span class="status status--probable">provável</span></h3><p class="small">P-0001 · homem</p><table class="facts"><caption>Factos</caption><thead><tr><th>Acto</th><th>Data</th><th>Lugar</th><th>Citação e nível</th></tr></thead><tbody><tr><th>Nascimento</th><td>20/03/1875</td><td>Monção, Viana do Castelo, Portugal</td><td class="citation">Assentos de baptismos de 1875, Paróquia de Monção (Santa Maria dos Anjos)<br><a class="source-link" href="https://paroquiais.genea.pt/pt/ato/ae2xqs1waqw6a/">paroquiais.genea.pt/pt/ato/ae2xqs1waqw6a/</a><br><span class="level">registo</span></td></tr><tr><th>Batismo</th><td>27/03/1875</td><td>Santa Maria dos Anjos, Monção, Viana do Castelo, Portugal</td><td class="citation">Assentos de baptismos de 1875, Paróquia de Monção (Santa Maria dos Anjos)<br>assento n.º 18/1875<br><a class="source-link" href="https://paroquiais.genea.pt/pt/ato/ae2xqs1waqw6a/">paroquiais.genea.pt/pt/ato/ae2xqs1waqw6a/</a><br><span class="level">registo</span></td></tr></tbody></table><div class="relatives-row"><div class="relatives"><h4>Pai</h4><ul><li><a href="#P-0002">Luciano António Crespo</a></li></ul></div><div class="relatives"><h4>Mãe</h4><ul><li><a href="#P-0003">Maria do Carmo da Cruz</a></li></ul></div></div></article>
+<article class="card" id="P-0002"><h3>Luciano António Crespo <span class="status status--hypothesis">hipótese</span></h3><p class="small">P-0002 · homem</p><p class="empty">Sem factos documentados. É uma ficha sem prova.</p><div class="relatives-row"><div class="relatives"><h4>Cônjuge</h4><ul><li><a href="#P-0003">Maria do Carmo da Cruz</a></li></ul></div><div class="relatives"><h4>Filhos</h4><ul><li><a href="#P-0001">Manuel Augusto Crespo</a></li></ul></div></div></article>
+<article class="card" id="P-0003"><h3>Maria do Carmo da Cruz <span class="status status--hypothesis">hipótese</span></h3><p class="small">P-0003 · mulher</p><p class="empty">Sem factos documentados. É uma ficha sem prova.</p><div class="relatives-row"><div class="relatives"><h4>Cônjuge</h4><ul><li><a href="#P-0002">Luciano António Crespo</a></li></ul></div><div class="relatives"><h4>Filhos</h4><ul><li><a href="#P-0001">Manuel Augusto Crespo</a></li></ul></div></div></article>
+<article class="card" id="P-0004"><h3>João <span class="status status--documented">documentado</span></h3><p class="small">P-0004 · homem</p><table class="facts"><caption>Factos</caption><thead><tr><th>Acto</th><th>Data</th><th>Lugar</th><th>Citação e nível</th></tr></thead><tbody><tr><th>Nascimento</th><td>26/11/1899</td><td>Vale dos Pinheiros, Oleiros, Castelo Branco, Portugal</td><td class="citation">Livro de registo de baptismos de 1900, Paróquia de Oleiros<br>fl. 1v, assento n.º 2<br><a class="source-link" href="https://digitarq.arquivos.pt/api/rdigital/dissemination?fileId=39126217">digitarq.arquivos.pt/api/rdigital/disseminatio</a><br><span class="level">imagem</span></td></tr><tr><th>Batismo</th><td>15/01/1900</td><td>Oleiros, Castelo Branco, Portugal</td><td class="citation">Livro de registo de baptismos de 1900, Paróquia de Oleiros<br>fl. 1v, assento n.º 2<br><a class="source-link" href="https://digitarq.arquivos.pt/api/rdigital/dissemination?fileId=39126217">digitarq.arquivos.pt/api/rdigital/disseminatio</a><br><span class="level">imagem</span></td></tr></tbody></table><div class="relatives-row"><div class="relatives"><h4>Mãe</h4><ul><li><a href="#P-0005">Ana de Jesus</a></li></ul></div></div></article>
+<article class="card" id="P-0005"><h3>Ana de Jesus <span class="status status--hypothesis">hipótese</span></h3><p class="small">P-0005 · mulher</p><p class="empty">Sem factos documentados. É uma ficha sem prova.</p><div class="relatives-row"><div class="relatives"><h4>Filhos</h4><ul><li><a href="#P-0004">João</a></li></ul></div></div></article>
 </section>
-<section id="linha" hidden>
+<section id="timeline" hidden>
 <h2>Linha do tempo</h2>
-<div class="controlo"><label for="ano">Ano</label><input type="range" id="ano" min="1873" max="1901" value="1899" step="1"><output id="ano-saida">1899</output><p id="quem-vivia" class="pequeno"></p></div>
-<ol class="vidas"><li class="vida provável" data-nasc="1875" data-morte="" data-nome="Manuel Augusto Crespo"><a class="quem" href="#P-0001">Manuel Augusto Crespo</a><span class="barra barra--provável" style="left:7.14%;width:0.60%"><span></span></span><span class="datas">1875–?</span></li><li class="vida documentado" data-nasc="1899" data-morte="" data-nome="João"><a class="quem" href="#P-0004">João</a><span class="barra barra--documentado" style="left:92.86%;width:3.57%"><span></span></span><span class="datas">1899–?</span></li></ol><h3>Sem datas conhecidas</h3><p class="pequeno">Não aparecem no controlo do ano porque não se sabe quando viveram.</p><ul><li><a href="#P-0002">Luciano António Crespo</a></li><li><a href="#P-0003">Maria do Carmo da Cruz</a></li><li><a href="#P-0005">Ana de Jesus</a></li></ul>
+<div class="control"><label for="year">Ano</label><input type="range" id="year" min="1873" max="1901" value="1899" step="1"><output id="year-output">1899</output><p id="who-lived" class="small"></p></div>
+<ol class="lives"><li class="life probable" data-birth="1875" data-death="" data-name="Manuel Augusto Crespo"><a class="who" href="#P-0001">Manuel Augusto Crespo</a><span class="bar bar--probable" style="left:7.14%;width:0.60%"><span></span></span><span class="dates">1875–?</span></li><li class="life documented" data-birth="1899" data-death="" data-name="João"><a class="who" href="#P-0004">João</a><span class="bar bar--documented" style="left:92.86%;width:3.57%"><span></span></span><span class="dates">1899–?</span></li></ol><h3>Sem datas conhecidas</h3><p class="small">Não aparecem no controlo do ano porque não se sabe quando viveram.</p><ul><li><a href="#P-0002">Luciano António Crespo</a></li><li><a href="#P-0003">Maria do Carmo da Cruz</a></li><li><a href="#P-0005">Ana de Jesus</a></li></ul>
 </section>
 </main>
 <footer>
-<p>Nenhuma pessoa ficou de fora por estar viva. Limite aplicado em 2026-12-29: quem não tem óbito, nasceu há menos de 110 anos, ou não é pai nem mãe de quem nasceu há mais de 110 anos.</p><p>Gerado por <code>tools/arvore.py</code> a partir do JSON da família, sem geocodificação e sem dados inventados. Nenhum pedido externo: o CSS e o JavaScript estão neste ficheiro.</p><p>Um leque não é uma prova. Abra a ficha, leia a citação, e vá à imagem.</p>
+<p>Nenhuma pessoa ficou de fora por estar viva. Limite aplicado em 2026-12-29: quem não tem óbito, nasceu há menos de 110 anos, ou não é pai nem mãe de quem nasceu há mais de 110 anos.</p><p>Gerado por <code>tools/tree.py</code> a partir do JSON da família, sem geocodificação e sem dados inventados. Nenhum pedido externo: o CSS e o JavaScript estão neste ficheiro.</p><p>Um leque não é uma prova. Abra a ficha, leia a citação, e vá à imagem.</p>
 </footer>
 <script>
-const botoes = [...document.querySelectorAll('nav.vistas button')];
-const vistas = [...document.querySelectorAll('main section')];
-botoes.forEach(botao => botao.addEventListener('click', () => {
-  botoes.forEach(outro => outro.setAttribute('aria-selected', String(outro === botao)));
-  vistas.forEach(vista => { vista.hidden = vista.id !== botao.dataset.vista; });
+const buttons = [...document.querySelectorAll('nav.views button')];
+const views = [...document.querySelectorAll('main section')];
+buttons.forEach(button => button.addEventListener('click', () => {
+  buttons.forEach(other => other.setAttribute('aria-selected', String(other === button)));
+  views.forEach(view => { view.hidden = view.id !== button.dataset.view; });
 }));
-const ano = document.getElementById('ano');
-if (ano) {
-  const vidas = [...document.querySelectorAll('.vida')];
-  const saida = document.getElementById('ano-saida');
-  const quem = document.getElementById('quem-vivia');
-  const lista = (nomes) => nomes.join(', ');
-  const actualiza = () => {
-    const valor = Number(ano.value);
-    const certos = [];
-    const semObito = [];
-    vidas.forEach(linha => {
-      const nasceu = Number(linha.dataset.nasc);
-      const morreu = Number(linha.dataset.morte) || 0;
-      const nascido = nasceu <= valor;
-      linha.classList.toggle('vivo', nascido && (!morreu || valor <= morreu));
-      if (!nascido) return;
-      if (morreu && valor <= morreu) certos.push(linha.dataset.nome);
-      if (!morreu) semObito.push(linha.dataset.nome);
+const year = document.getElementById('year');
+if (year) {
+  const lives = [...document.querySelectorAll('.life')];
+  const output = document.getElementById('year-output');
+  const who = document.getElementById('who-lived');
+  const joinNames = (names) => names.join(', ');
+  const update = () => {
+    const value = Number(year.value);
+    const certain = [];
+    const noDeath = [];
+    lives.forEach(row => {
+      const bornYear = Number(row.dataset.birth);
+      const diedYear = Number(row.dataset.death) || 0;
+      const born = bornYear <= value;
+      row.classList.toggle('living', born && (!diedYear || value <= diedYear));
+      if (!born) return;
+      if (diedYear && value <= diedYear) certain.push(row.dataset.name);
+      if (!diedYear) noDeath.push(row.dataset.name);
     });
-    saida.textContent = String(valor);
-    const partes = [];
-    if (certos.length) partes.push(`vivia${certos.length > 1 ? 'm' : ''} ${lista(certos)}`);
-    if (semObito.length) {
-      partes.push(`já tinha${semObito.length > 1 ? 'm' : ''} nascido, sem óbito conhecido, `
-        + lista(semObito));
+    output.textContent = String(value);
+    const parts = [];
+    if (certain.length) parts.push(`vivia${certain.length > 1 ? 'm' : ''} ${joinNames(certain)}`);
+    if (noDeath.length) {
+      parts.push(`já tinha${noDeath.length > 1 ? 'm' : ''} nascido, sem óbito conhecido, `
+        + joinNames(noDeath));
     }
-    quem.textContent = partes.length
-      ? `Em ${valor}: ${partes.join('. ')}.`
-      : `Em ${valor} nenhuma das pessoas com data conhecida tinha nascido.`;
+    who.textContent = parts.length
+      ? `Em ${value}: ${parts.join('. ')}.`
+      : `Em ${value} nenhuma das pessoas com data conhecida tinha nascido.`;
   };
-  ano.addEventListener('input', actualiza);
-  actualiza();
+  year.addEventListener('input', update);
+  update();
 }
-document.querySelectorAll('a[href^="#P-"]').forEach(ligacao => {
-  ligacao.addEventListener('click', () => {
-    const botao = botoes.find(b => b.dataset.vista === 'fichas');
-    if (botao) botao.click();
+document.querySelectorAll('a[href^="#P-"]').forEach(link => {
+  link.addEventListener('click', () => {
+    const button = buttons.find(b => b.dataset.view === 'cards');
+    if (button) button.click();
   });
 });
 </script>

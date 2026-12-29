@@ -1,4 +1,4 @@
-name: Endereços das fontes
+name: Source addresses
 
 on:
   schedule:
@@ -9,7 +9,7 @@ permissions:
   contents: read
 
 jobs:
-  enderecos:
+  addresses:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -17,14 +17,14 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Verificar os endereços das fontes
-        run: python tools/verificar_links.py --rede
-      - name: Publicar a tabela no resumo do trabalho
+      - name: Check the source addresses
+        run: python tools/check_links.py --network
+      - name: Publish the table in the job summary
         if: always()
         run: |
-          relatorio=$(ls -1t relatorios/links-*.md 2>/dev/null | head -1)
-          if [ -n "$relatorio" ]; then
-            cat "$relatorio" >> "$GITHUB_STEP_SUMMARY"
+          report=$(ls -1t reports/links-*.md 2>/dev/null | head -1)
+          if [ -n "$report" ]; then
+            cat "$report" >> "$GITHUB_STEP_SUMMARY"
           else
-            echo "O verificador não chegou a gravar relatório." >> "$GITHUB_STEP_SUMMARY"
+            echo "The checker did not write a report." >> "$GITHUB_STEP_SUMMARY"
           fi

@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Gera o sítio estático em docs/ e o guia de ficheiro único.
+"""Generate the static site in docs/ and the single-file guide.
 
-Uso:
-    python tools/build.py            # gera
-    python tools/build.py --check    # verifica se docs/ está actualizado (usado nos testes)
+Usage:
+    python tools/build.py            # generate
+    python tools/build.py --check    # check that docs/ is up to date (used by the tests)
 
-O sítio é determinístico: correr duas vezes seguidas produz o mesmo resultado. É isso que permite ao
-teste de frescura comparar o que está em docs/ com o que o gerador produz.
+The site is deterministic: running it twice in a row gives the same result. That is what lets the
+freshness test compare what is in docs/ with what the generator produces.
 """
 
 from __future__ import annotations
@@ -22,14 +22,14 @@ from pathlib import Path
 
 from markdown_it import MarkdownIt
 
-RAIZ = Path(__file__).resolve().parent.parent
-DOCS = RAIZ / 'docs'
+ROOT = Path(__file__).resolve().parent.parent
+DOCS = ROOT / 'docs'
 GITHUB = 'https://github.com/TomasVSantos/genealogia-pt'
 BASE_URL = 'https://tomasvsantos.github.io/genealogia-pt/'
 GITHUB_BLOB = GITHUB + '/blob/main/'
 
-# Páginas de método, por ordem, com o título curto usado nas listagens.
-MODULOS = [
+# Method pages, in order, with the short title used in listings.
+MODULES = [
     ('00-como-usar', 'Como usar isto com um assistente'),
     ('01-entrevista', 'Entrevista'),
     ('02-territorio', 'Território'),
@@ -45,7 +45,7 @@ MODULOS = [
     ('12-roteiro', 'O primeiro passo, hoje'),
 ]
 
-CASOS = [
+CASES = [
     ('oleiros', 'Qual dos três Joões era de Vale dos Pinheiros?', 'Portugal rural'),
     ('lisboa', 'Em que dia morreu Fernando Pessoa?', 'Portugal urbano'),
     ('moncao', 'Qual dos dois Manueis de Monção?', 'Identidade ambígua'),
@@ -54,20 +54,39 @@ CASOS = [
     ('emigrantes', 'O passaporte que só diz o destino', 'Emigrantes'),
 ]
 
-NIVEIS = {
-    'imagem': ('imagem', 'Abriu-se a página digitalizada e leu-se o texto.'),
-    'registo': ('registo', 'Leu-se uma transcrição ou ficha de índice.'),
-    'catálogo': ('catálogo', 'Leu-se apenas a descrição arquivística.'),
-    'informação': ('informação', 'Leu-se informação institucional.'),
-    'bloqueado': ('bloqueado', 'Tentou-se e não foi possível. Fica registado.'),
+# Keys are the level values stored in fontes/*.json; the first item of each pair is the
+# Portuguese label shown on the site, the second is the tooltip.
+LEVELS = {
+    'image': ('imagem', 'Abriu-se a página digitalizada e leu-se o texto.'),
+    'record': ('registo', 'Leu-se uma transcrição ou ficha de índice.'),
+    'catalog': ('catálogo', 'Leu-se apenas a descrição arquivística.'),
+    'information': ('informação', 'Leu-se informação institucional.'),
+    'blocked': ('bloqueado', 'Tentou-se e não foi possível. Fica registado.'),
 }
 
-CATEGORIA_NIVEL = {
-    'imagem': 'imagem',
-    'registo': 'registo',
-    'catálogo': 'catálogo',
-    'informação': 'informação',
-    'bloqueado': 'bloqueado',
+LEVEL_CLASS = {
+    'image': 'image',
+    'record': 'record',
+    'catalog': 'catalog',
+    'information': 'information',
+    'blocked': 'blocked',
+}
+
+# Category values stored in fontes/*.json, with the Portuguese label shown on the site.
+CATEGORY_LABELS = {
+    'Catalogs': 'Catálogos',
+    'Indexes': 'Índices',
+    'Archives': 'Arquivos',
+    'Parish': 'Paroquiais',
+    'Civil': 'Civil',
+    'Press': 'Imprensa',
+    'Emigration': 'Emigração',
+    'Services': 'Serviços',
+    'Blocked': 'Bloqueio',
+    'Territory': 'Território',
+    'Military': 'Militares',
+    'Notarial': 'Notariais',
+    'Community': 'Comunidade',
 }
 
 
@@ -79,100 +98,100 @@ def md_renderer() -> MarkdownIt:
     return md
 
 
-def titulo_de(texto: str, fallback: str) -> str:
-    for linha in texto.splitlines():
-        if linha.startswith('# '):
-            return linha[2:].strip()
+def title_of(text: str, fallback: str) -> str:
+    for line in text.splitlines():
+        if line.startswith('# '):
+            return line[2:].strip()
     return fallback
 
 
-def reescrever_links(html_texto: str, origem_rel: str) -> str:
-    """Converte .md em .html, README.md em index.html e mantém o resto."""
-    def troca(m: re.Match[str]) -> str:
+def rewrite_links(html_text: str, source_rel: str) -> str:
+    """Convert .md to .html, README.md to index.html and keep the rest."""
+    def replace_link(m: re.Match[str]) -> str:
         href = m.group(1)
         if href.startswith(('http://', 'https://', 'mailto:', '#')):
             return m.group(0)
-        caminho, _, ancora = href.partition('#')
-        if not caminho:
+        path, _, anchor = href.partition('#')
+        if not path:
             return m.group(0)
-        if caminho.endswith('.md'):
-            base, _, ficheiro = caminho.rpartition('/')
-            if ficheiro == 'README.md':
-                ficheiro = 'index.html'
+        if path.endswith('.md'):
+            base, _, file = path.rpartition('/')
+            if file == 'README.md':
+                file = 'index.html'
             else:
-                ficheiro = ficheiro[:-3] + '.html'
-            caminho = f"{base}/{ficheiro}" if base else ficheiro
-        elif caminho.endswith('/'):
-            caminho = caminho + 'index.html'
-        novo = caminho + ('#' + ancora if ancora else '')
-        return 'href="' + novo + '"'
-    return re.sub(r'href="([^"]+)"', troca, html_texto)
+                file = file[:-3] + '.html'
+            path = f"{base}/{file}" if base else file
+        elif path.endswith('/'):
+            path = path + 'index.html'
+        new = path + ('#' + anchor if anchor else '')
+        return 'href="' + new + '"'
+    return re.sub(r'href="([^"]+)"', replace_link, html_text)
 
 
-def render(texto: str, origem_rel: str) -> str:
-    corpo = md_renderer().render(texto)
-    return reescrever_links(corpo, origem_rel)
+def render(text: str, source_rel: str) -> str:
+    body = md_renderer().render(text)
+    return rewrite_links(body, source_rel)
 
 
-# --------------------------------------------------------------------------- páginas
+# --------------------------------------------------------------------------- pages
 
-def pagina(shell: str, *, titulo: str, descricao: str, corpo: str, profundidade: int,
+def page(shell: str, *, title: str, description: str, body: str, depth: int,
            lang: str = 'pt-PT', locale: str = 'pt_PT') -> str:
-    raiz = '../' * profundidade
+    root = '../' * depth
     return (shell
-            .replace('{{title}}', html.escape(titulo))
-            .replace('{{description}}', html.escape(descricao))
-            .replace('{{body}}', corpo)
-            .replace('{{raiz}}', raiz)
+            .replace('{{title}}', html.escape(title))
+            .replace('{{description}}', html.escape(description))
+            .replace('{{body}}', body)
+            .replace('{{root}}', root)
             .replace('{{lang}}', lang)
             .replace('{{locale}}', locale)
             .replace('{{github}}', GITHUB)
             .replace('{{base}}', BASE_URL))
 
 
-def linha_indice(ficheiro: str, numero: str, titulo: str, texto: str) -> str:
-    """Uma entrada de índice: número, título, fio de pontos, descrição."""
-    return (f'<li><a href="{html.escape(ficheiro)}">'
-            f'<span class="indice__num">{html.escape(numero)}</span>'
-            f'<span class="indice__titulo">{html.escape(titulo)}</span>'
-            f'<span class="indice__guia" aria-hidden="true"></span>'
-            f'<span class="indice__desc">{html.escape(texto)}</span></a></li>')
+def index_row(file: str, number: str, title: str, text: str) -> str:
+    """An index entry: number, title, dotted rule, description."""
+    return (f'<li><a href="{html.escape(file)}">'
+            f'<span class="index__num">{html.escape(number)}</span>'
+            f'<span class="index__title">{html.escape(title)}</span>'
+            f'<span class="index__guide" aria-hidden="true"></span>'
+            f'<span class="index__desc">{html.escape(text)}</span></a></li>')
 
 
-def ficha_caso(ficheiro: str, titulo: str, etiqueta: str) -> str:
-    """Uma entrada de processo: a pergunta em cima, a etiqueta em baixo."""
-    return (f'<a class="caso" href="{html.escape(ficheiro)}">'
-            f'<h3>{html.escape(titulo)}</h3>'
-            f'<p class="etiqueta">{html.escape(etiqueta)}</p></a>')
+def case_card(file: str, title: str, label: str) -> str:
+    """A case entry: the question on top, the label below."""
+    return (f'<a class="case" href="{html.escape(file)}">'
+            f'<h3>{html.escape(title)}</h3>'
+            f'<p class="label">{html.escape(label)}</p></a>')
 
 
-# --------------------------------------------------------------------------- guia
+# --------------------------------------------------------------------------- guide
 
-def absolutizar_links(texto: str, origem_rel: str) -> str:
-    """Num guia de ficheiro único, as ligações relativas passam a apontar para o repositório."""
-    def troca(m: re.Match[str]) -> str:
-        alvo = m.group(1)
-        if alvo.startswith(('http://', 'https://', 'mailto:', '#')):
+def absolutize_links(text: str, source_rel: str) -> str:
+    """In a single-file guide, relative links are made to point to the repository."""
+    def replace_link(m: re.Match[str]) -> str:
+        target = m.group(1)
+        if target.startswith(('http://', 'https://', 'mailto:', '#')):
             return m.group(0)
-        caminho, _, ancora = alvo.partition('#')
-        base = posixpath.dirname(origem_rel)
-        resolvido = posixpath.normpath(posixpath.join(base, caminho))
-        if resolvido.startswith('..'):
+        path, _, anchor = target.partition('#')
+        base = posixpath.dirname(source_rel)
+        resolved = posixpath.normpath(posixpath.join(base, path))
+        if resolved.startswith('..'):
             return m.group(0)
-        if caminho.endswith('/'):
-            url = GITHUB + '/tree/main/' + resolvido.rstrip('/')
+        if path.endswith('/'):
+            url = GITHUB + '/tree/main/' + resolved.rstrip('/')
         else:
-            url = GITHUB_BLOB + resolvido
-        if ancora:
-            url = url + '#' + ancora
+            url = GITHUB_BLOB + resolved
+        if anchor:
+            url = url + '#' + anchor
         return '](' + url + ')'
-    return re.sub(r']\(([^)]+)\)', troca, texto)
+    return re.sub(r']\(([^)]+)\)', replace_link, text)
 
 
-def guia_markdown() -> str:
-    """Concatena o essencial num ficheiro único, com ligações absolutas."""
-    partes: list[str] = []
-    cabecalho = [
+def guide_markdown() -> str:
+    """Concatenate the essentials into a single file, with absolute links."""
+    parts: list[str] = []
+    header = [
         '# Genealogia PT — guia completo',
         '',
         'Versão portátil de ficheiro único. Pode ser lida num editor de texto, impressa, ou colada numa',
@@ -186,9 +205,9 @@ def guia_markdown() -> str:
         '---',
         '',
     ]
-    partes.append('\n'.join(cabecalho))
+    parts.append('\n'.join(header))
 
-    ordem = [
+    order = [
         ('metodo/README.md', 'Parte I — O método'),
         ('metodo/00-como-usar.md', ''),
         ('metodo/01-entrevista.md', ''),
@@ -216,29 +235,29 @@ def guia_markdown() -> str:
         ('exemplos/citacao.md', ''),
     ]
 
-    for caminho, titulo in ordem:
-        ficheiro = RAIZ / caminho
-        if not ficheiro.exists():
+    for path, title in order:
+        file = ROOT / path
+        if not file.exists():
             continue
-        if titulo:
-            partes.append(f'\n# {titulo}\n')
-        texto = ficheiro.read_text(encoding='utf-8')
-        texto = texto.lstrip('\ufeff')
-        texto = absolutizar_links(texto, caminho)
-        # O primeiro título já está no cabeçalho de parte; mantém-se para referência.
-        partes.append(texto.rstrip() + '\n')
-        partes.append('\n---\n')
+        if title:
+            parts.append(f'\n# {title}\n')
+        text = file.read_text(encoding='utf-8')
+        text = text.lstrip('\ufeff')
+        text = absolutize_links(text, path)
+        # The first heading is already in the part header; it is kept for reference.
+        parts.append(text.rstrip() + '\n')
+        parts.append('\n---\n')
 
-    partes.append('\n# Parte V — Fontes verificadas\n')
-    partes.append(diretorio_fontes_markdown())
+    parts.append('\n# Parte V — Fontes verificadas\n')
+    parts.append(sources_directory_markdown())
 
-    partes.append('\n---\n\nEste guia foi gerado por `tools/build.py` a partir dos ficheiros do '
+    parts.append('\n---\n\nEste guia foi gerado por `tools/build.py` a partir dos ficheiros do '
                   'repositório. Se encontrar um erro, a correcção faz-se no ficheiro original.\n')
-    return '\n'.join(partes)
+    return '\n'.join(parts)
 
 
-def diretorio_fontes_markdown() -> str:
-    linhas = [
+def sources_directory_markdown() -> str:
+    lines = [
         'Nível de leitura: `imagem` (leu-se a digitalização), `registo` (índice ou transcrição),',
         '`catálogo` (descrição arquivística), `informação` (página institucional), `bloqueado`',
         '(tentou-se e não foi possível).',
@@ -246,74 +265,74 @@ def diretorio_fontes_markdown() -> str:
         '| id | Fonte | Região | Nível | Verificada |',
         '| --- | --- | --- | --- | --- |',
     ]
-    for ficheiro in sorted((RAIZ / 'fontes').glob('*.json')):
-        for entrada in json.loads(ficheiro.read_text(encoding='utf-8')):
-            linhas.append('| `{id}` | [{name}]({url}) | {region} | `{level}` | {checked} |'.format(
-                id=entrada['id'],
-                name=entrada['name'].replace('|', '/'),
-                url=entrada['url'],
-                region=entrada['region'],
-                level=entrada['level'],
-                checked=entrada['checked'],
+    for file in sorted((ROOT / 'fontes').glob('*.json')):
+        for entry in json.loads(file.read_text(encoding='utf-8')):
+            lines.append('| `{id}` | [{name}]({url}) | {region} | `{level}` | {checked} |'.format(
+                id=entry['id'],
+                name=entry['name'].replace('|', '/'),
+                url=entry['url'],
+                region=entry['region'],
+                level=LEVELS.get(entry['level'], (entry['level'],))[0],
+                checked=entry['checked'],
             ))
-    return '\n'.join(linhas) + '\n'
+    return '\n'.join(lines) + '\n'
 
 
 # --------------------------------------------------------------------------- home
 
-def bloco_de_arranque() -> str:
-    """O bloco que se manda, lido do README.
+def start_block() -> str:
+    """The block that gets sent, read from the README.
 
-    O site e o README dizem a mesma coisa porque é o mesmo texto. Um bloco copiado à mão para dentro
-    do gerador divergia à primeira alteração, e o leitor ficava com duas versões de confiança
-    diferente.
+    The site and the README say the same thing because it is the same text. A block copied by hand into
+    the generator drifted at the first change, and the reader was left with two versions of different
+    reliability.
     """
-    texto = (RAIZ / 'README.md').read_text(encoding='utf-8')
-    padrao = r'```\n(https://github\.com/TomasVSantos/genealogia-pt\n.*?)```'
-    encontrado = re.search(padrao, texto, re.S)
-    if not encontrado:
-        raise ValueError('o README.md já não tem o bloco de arranque entre crases')
-    return encontrado.group(1).rstrip('\n')
+    text = (ROOT / 'README.md').read_text(encoding='utf-8')
+    pattern = r'```\n(https://github\.com/TomasVSantos/genealogia-pt\n.*?)```'
+    found = re.search(pattern, text, re.S)
+    if not found:
+        raise ValueError('README.md no longer has the fenced getting-started block')
+    return found.group(1).rstrip('\n')
 
 
-def milhares(caracteres: int) -> str:
-    return f'{caracteres // 1000:.0f} mil'
+def thousands(characters: int) -> str:
+    return f'{characters // 1000:.0f} mil'
 
 
-def home(shell: str, fontes: list[dict]) -> str:
-    o_bloco = bloco_de_arranque()
-    total_mod = len(MODULOS)
-    lidas = sum(1 for f in fontes if f['level'] == 'imagem')
-    bloqueadas = sum(1 for f in fontes if f['level'] == 'bloqueado')
-    indice = ''.join(linha_indice(f'metodo/{slug}.html', slug.split('-')[0], titulo, descricao)
-                     for slug, titulo, descricao in MAPA_CARDS)
-    casos = ''.join(ficha_caso(f'casos/{slug}.html', titulo, etiqueta)
-                    for slug, titulo, etiqueta in CASOS)
-    corpo = f'''
+def home(shell: str, sources: list[dict]) -> str:
+    the_block = start_block()
+    total_mod = len(MODULES)
+    read_count = sum(1 for f in sources if f['level'] == 'image')
+    blocked = sum(1 for f in sources if f['level'] == 'blocked')
+    index = ''.join(index_row(f'metodo/{slug}.html', slug.split('-')[0], title, description)
+                     for slug, title, description in CARD_MAP)
+    cases = ''.join(case_card(f'casos/{slug}.html', title, label)
+                    for slug, title, label in CASES)
+    body = f'''
 <section class="wrap hero">
-  <div class="hero__texto">
+  <div class="hero__text">
     <p class="eyebrow">Genealogia portuguesa · com ChatGPT ou Claude</p>
     <h1>Descubra a sua ascendência sem inventar um único nome.</h1>
     <p class="lead">Um método de investigação escrito para ser usado numa conversa normal com o
     ChatGPT ou o Claude. Conta gratuita, telemóvel serve. Sem chaves de API, sem terminal, sem
     custos.</p>
-    <div class="acoes">
+    <div class="actions">
       <a class="btn" href="comecar/index.html">Começar em três minutos</a>
-      <a class="btn-texto" href="#bloco">ou copiar o bloco</a>
+      <a class="btn-text" href="#bloco">ou copiar o bloco</a>
     </div>
-    <p class="mote">Nenhum nome entra na árvore sem rasto.</p>
+    <p class="motto">Nenhum nome entra na árvore sem rasto.</p>
   </div>
   <aside class="imprint" aria-label="O que está aqui dentro">
-    <p class="etiqueta">O que está aqui dentro</p>
+    <p class="label">O que está aqui dentro</p>
     <dl>
       <div><dt>módulos de método</dt><dd>{total_mod}</dd></div>
-      <div><dt>fontes com data</dt><dd>{len(fontes)}</dd></div>
-      <div><dt>casos reais</dt><dd>{len(CASOS)}</dd></div>
+      <div><dt>fontes com data</dt><dd>{len(sources)}</dd></div>
+      <div><dt>casos reais</dt><dd>{len(CASES)}</dd></div>
     </dl>
   </aside>
 </section>
 
-<section class="wrap seccao" aria-labelledby="problema">
+<section class="wrap section" aria-labelledby="problema">
   <h2 id="problema">O problema que isto resolve</h2>
   <div class="dual">
     <div>
@@ -327,14 +346,14 @@ def home(shell: str, fontes: list[dict]) -> str:
       inventa uma cota com muita segurança.</p>
     </div>
   </div>
-  <p class="fecho">O resultado é sempre o mesmo: uma árvore com trinta nomes, nenhuma citação, e três
+  <p class="closing">O resultado é sempre o mesmo: uma árvore com trinta nomes, nenhuma citação, e três
   pessoas que nunca existiram. Este projeto faz o contrário — ensina o assistente a conduzir a
   investigação e a parar quando não sabe.</p>
 </section>
 
-<section class="wrap seccao" aria-labelledby="tres">
+<section class="wrap section" aria-labelledby="tres">
   <h2 id="tres">Em três minutos</h2>
-  <ol class="passos">
+  <ol class="steps">
     <li><h3>Abra uma conversa</h3>
       <p>No ChatGPT ou no Claude. Uma conversa por ramo: juntos, os avós paternos e os maternos
       começam a trocar pessoas.</p></li>
@@ -345,50 +364,50 @@ def home(shell: str, fontes: list[dict]) -> str:
       <p>Só a uma. Lugares e pessoas primeiro; as datas vêm depois, e vêm mal.</p></li>
   </ol>
   <div class="promptbox" id="bloco">
-    <button class="copiar" data-copiar="#o-bloco">Copiar</button>
-    <pre id="o-bloco">{html.escape(o_bloco, quote=False)}</pre>
+    <button class="copy" data-copy="#o-bloco">Copiar</button>
+    <pre id="o-bloco">{html.escape(the_block, quote=False)}</pre>
   </div>
-  <div class="acoes">
-    <a class="btn btn--lacre" href="PROTOCOLO.html">Ver o protocolo que ele segue</a>
-    <a class="btn-texto" href="guia/genealogia-pt-guia.md">ou descarregar o guia em Markdown</a>
+  <div class="actions">
+    <a class="btn btn--seal" href="PROTOCOLO.html">Ver o protocolo que ele segue</a>
+    <a class="btn-text" href="guia/genealogia-pt-guia.md">ou descarregar o guia em Markdown</a>
   </div>
 </section>
 
-<section class="wrap seccao" aria-labelledby="metodo">
+<section class="wrap section" aria-labelledby="metodo">
   <h2 id="metodo">O método, módulo a módulo</h2>
   <p class="sub">Treze módulos, na ordem em que se usam — do que perguntar em casa ao ficheiro que
   não se perde.</p>
-  <ol class="indice">
-    {indice}
+  <ol class="index">
+    {index}
   </ol>
-  <p class="mais"><a href="metodo/index.html">Índice dos módulos, com um exemplo em cada</a></p>
+  <p class="more"><a href="metodo/index.html">Índice dos módulos, com um exemplo em cada</a></p>
 </section>
 
-<section class="wrap seccao" aria-labelledby="casos">
-  <h2 id="casos">Seis investigações reais</h2>
+<section class="wrap section" aria-labelledby="cases">
+  <h2 id="cases">Seis investigações reais</h2>
   <p class="sub">Não são exemplos ilustrativos: são o trabalho de campo que gerou o método, com as
   falhas incluídas e as datas de consulta.</p>
-  <div class="casos">
-    {casos}
+  <div class="cases">
+    {cases}
   </div>
 </section>
 
-<section class="wrap seccao" aria-labelledby="fontes">
+<section class="wrap section" aria-labelledby="fontes">
   <h2 id="fontes">Fontes verificadas, com nível de leitura</h2>
-  <p class="sub">São {len(fontes)} fontes registadas, e cada uma diz o que cobre, como se pesquisa, o
+  <p class="sub">São {len(sources)} fontes registadas, e cada uma diz o que cobre, como se pesquisa, o
   que impede o acesso, e <strong>o que se conseguiu ler</strong> — com data. Uma fonte bloqueada fica
   no diretório: um código 200 não prova acesso.</p>
-  <dl class="numeros">
-    <div><dt>fontes registadas</dt><dd>{len(fontes)}</dd></div>
-    <div><dt>lidas na imagem</dt><dd>{lidas}</dd></div>
-    <div><dt>bloqueadas, com data</dt><dd>{bloqueadas}</dd></div>
+  <dl class="numbers">
+    <div><dt>fontes registadas</dt><dd>{len(sources)}</dd></div>
+    <div><dt>lidas na imagem</dt><dd>{read_count}</dd></div>
+    <div><dt>bloqueadas, com data</dt><dd>{blocked}</dd></div>
   </dl>
-  <div class="acoes"><a class="btn btn--ghost" href="fontes/index.html">Explorar as fontes</a></div>
+  <div class="actions"><a class="btn btn--ghost" href="fontes/index.html">Explorar as fontes</a></div>
 </section>
 
-<section class="wrap seccao" aria-labelledby="honesto">
+<section class="wrap section" aria-labelledby="honesto">
   <h2 id="honesto">O que este projeto não faz</h2>
-  <dl class="recusa">
+  <dl class="refusal">
     <div><dt>Não promete registos</dt>
       <dd>«Não encontrei» é o que se escreve. «Não existe» exige provas que raramente existem.</dd></div>
     <div><dt>Não confia no nome</dt>
@@ -401,13 +420,13 @@ def home(shell: str, fontes: list[dict]) -> str:
   </dl>
 </section>
 '''
-    return pagina(shell, titulo='Caderneta · genealogia portuguesa sem inventar nomes',
-                  descricao='Método de investigação para descobrir a ascendência portuguesa com '
+    return page(shell, title='Caderneta · genealogia portuguesa sem inventar nomes',
+                  description='Método de investigação para descobrir a ascendência portuguesa com '
                             'ChatGPT ou Claude. Fontes verificadas, casos reais, GEDCOM, privacidade.',
-                  corpo=corpo, profundidade=0)
+                  body=body, depth=0)
 
 
-MAPA_CARDS = [
+CARD_MAP = [
     ('00-como-usar', 'Como usar', 'O que mandar, e como não perder o fio entre sessões.'),
     ('01-entrevista', 'Entrevista', 'O que perguntar em casa antes de tocar num arquivo.'),
     ('02-territorio', 'Território', 'De «Vale dos Pinheiros» até ao livro certo.'),
@@ -424,77 +443,77 @@ MAPA_CARDS = [
 ]
 
 
-# --------------------------------------------------------------------------- fontes
+# --------------------------------------------------------------------------- sources
 
-def pagina_fontes(shell: str, fontes: list[dict]) -> str:
-    blocos = []
-    ordem_nivel = {'imagem': 0, 'registo': 1, 'catálogo': 2, 'informação': 3, 'bloqueado': 4}
-    for entrada in sorted(fontes, key=lambda e: (ordem_nivel.get(e['level'], 9), e['name'].lower())):
-        nivel = entrada['level']
-        ligacoes = ''.join(
+def sources_page(shell: str, sources: list[dict]) -> str:
+    blocks = []
+    level_order = {'image': 0, 'record': 1, 'catalog': 2, 'information': 3, 'blocked': 4}
+    for entry in sorted(sources, key=lambda e: (level_order.get(e['level'], 9), e['name'].lower())):
+        level = entry['level']
+        links = ''.join(
             f'<li><a href="{html.escape(u)}" rel="noopener">{html.escape(u)}</a></li>'
-            for u in entrada.get('links', [])
+            for u in entry.get('links', [])
         )
-        blocos.append(f'''
-<article class="fonte" data-nivel="{nivel}" data-regiao="{html.escape(entrada['region'])}">
-  <h3>{html.escape(entrada['name'])}</h3>
-  <p class="meta"><span class="badge badge--{CATEGORIA_NIVEL[nivel]}">{nivel}</span>
-  · {html.escape(entrada['region'])} · {html.escape(entrada['category'])}
-  · verificada em {entrada['checked']} · <code>{entrada['id']}</code></p>
+        blocks.append(f'''
+<article class="source" data-level="{level}" data-region="{html.escape(entry['region'])}">
+  <h3>{html.escape(entry['name'])}</h3>
+  <p class="meta"><span class="badge badge--{LEVEL_CLASS[level]}">{LEVELS[level][0]}</span>
+  · {html.escape(entry['region'])} · {html.escape(CATEGORY_LABELS[entry['category']])}
+  · verificada em {entry['checked']} · <code>{entry['id']}</code></p>
   <dl>
-    <dt>Cobertura</dt><dd>{html.escape(entrada['coverage'])}</dd>
-    <dt>Como pesquisar</dt><dd>{html.escape(entrada['search'])}</dd>
-    <dt>Acesso</dt><dd>{html.escape(entrada['access'])}</dd>
-    <dt>API</dt><dd>{html.escape(entrada['api'])}</dd>
-    <dt>Se falhar</dt><dd>{html.escape(entrada['fallback'])}</dd>
-    <dt>O que se verificou</dt><dd>{html.escape(entrada['evidence'])}</dd>
+    <dt>Cobertura</dt><dd>{html.escape(entry['coverage'])}</dd>
+    <dt>Como pesquisar</dt><dd>{html.escape(entry['search'])}</dd>
+    <dt>Acesso</dt><dd>{html.escape(entry['access'])}</dd>
+    <dt>API</dt><dd>{html.escape(entry['api'])}</dd>
+    <dt>Se falhar</dt><dd>{html.escape(entry['fallback'])}</dd>
+    <dt>O que se verificou</dt><dd>{html.escape(entry['evidence'])}</dd>
   </dl>
-  <p class="pequeno"><a href="{html.escape(entrada['url'])}" rel="noopener">{html.escape(entrada['url'])}</a></p>
-  {f'<ul class="pequeno">{ligacoes}</ul>' if ligacoes else ''}
+  <p class="small"><a href="{html.escape(entry['url'])}" rel="noopener">{html.escape(entry['url'])}</a></p>
+  {f'<ul class="small">{links}</ul>' if links else ''}
 </article>''')
 
-    contagem = {n: sum(1 for f in fontes if f['level'] == n) for n in NIVEIS}
-    botoes = [f'<button data-filtro="todas" aria-pressed="true">Todas ({len(fontes)})</button>']
-    for nivel, (_, descricao) in NIVEIS.items():
-        botoes.append(f'<button data-filtro="{nivel}" aria-pressed="false" '
-                      f'title="{html.escape(descricao)}">{nivel} ({contagem[nivel]})</button>')
+    counts = {n: sum(1 for f in sources if f['level'] == n) for n in LEVELS}
+    buttons = [f'<button data-filter="all" aria-pressed="true">Todas ({len(sources)})</button>']
+    for level, (_, description) in LEVELS.items():
+        buttons.append(f'<button data-filter="{level}" aria-pressed="false" '
+                      f'title="{html.escape(description)}">{LEVELS[level][0]} ({counts[level]})</button>')
 
-    corpo = f'''
-<section class="wrap doc doc--largo">
+    body = f'''
+<section class="wrap doc doc--wide">
   <p class="breadcrumb"><a href="../index.html">Início</a> › Fontes</p>
   <h1>Fontes</h1>
-  <p>{len(fontes)} entradas verificadas. Nenhuma é apenas uma ligação: cada uma diz o que cobre, como se
+  <p>{len(sources)} entradas verificadas. Nenhuma é apenas uma ligação: cada uma diz o que cobre, como se
   pesquisa, o que impede o acesso, o que fazer quando falha, e o que se conseguiu ler na data da
   verificação.</p>
 
-  <div class="aviso"><strong>Um código 200 não prova acesso.</strong> Em Dezembro de 2026, várias
+  <div class="notice"><strong>Um código 200 não prova acesso.</strong> Em Dezembro de 2026, várias
   fichas do DigitArq devolveram apenas «A atualizar dados». Isso está registado como
   <code>bloqueado</code>, com data, em vez de ser escondido.</div>
 
-  <div class="filtros" role="group" aria-label="Filtrar fontes por nível de leitura">
-    {''.join(botoes)}
+  <div class="filters" role="group" aria-label="Filtrar fontes por nível de leitura">
+    {''.join(buttons)}
   </div>
-  <p class="pequeno">A mostrar <span id="contador-fontes">{len(fontes)}</span> fontes.</p>
+  <p class="small">A mostrar <span id="source-count">{len(sources)}</span> fontes.</p>
 
-  {''.join(blocos)}
+  {''.join(blocks)}
 
   <h2>Como acrescentar uma fonte</h2>
   <p>Escolha o ficheiro em <code>fontes/</code>, preencha todos os campos do esquema
   <code>fontes/../schemas/fonte.schema.json</code>, verifique de facto, e descreva em
   <code>evidence</code> o que viu, com nomes e datas. Se não conseguiu entrar, use
-  <code>level: "bloqueado"</code> e o erro exacto. Corra os testes antes de propor a alteração.</p>
+  <code>level: "blocked"</code> e o erro exacto. Corra os testes antes de propor a alteração.</p>
 </section>
 '''
-    return pagina(shell, titulo='Fontes verificadas · Caderneta',
-                  descricao='49 fontes portuguesas verificadas com nível de leitura: Torre do Tombo, '
+    return page(shell, title='Fontes verificadas · Caderneta',
+                  description='49 fontes portuguesas verificadas com nível de leitura: Torre do Tombo, '
                             'DigitArq, GeneaPT, Tombo.pt, arquivos distritais, ilhas, emigração.',
-                  corpo=corpo, profundidade=1)
+                  body=body, depth=1)
 
 
-# --------------------------------------------------------------------------- outras páginas
+# --------------------------------------------------------------------------- other pages
 
-def pagina_comecar(shell: str, caracteres: int) -> str:
-    corpo = f'''
+def start_page(shell: str, characters: int) -> str:
+    body = f'''
 <section class="wrap doc narrow">
   <p class="breadcrumb"><a href="../index.html">Início</a> › Começar</p>
   <h1>Começar em três minutos</h1>
@@ -510,8 +529,8 @@ def pagina_comecar(shell: str, caracteres: int) -> str:
   que abrir lá dentro — as regras, o protocolo, o índice dos treze módulos e a competência para
   agentes. Não há um bloco por situação, e não há nada para escolher.</p>
   <div class="promptbox">
-    <button class="copiar" data-copiar="#bloco-arranque">Copiar</button>
-    <pre id="bloco-arranque">{html.escape(bloco_de_arranque(), quote=False)}</pre>
+    <button class="copy" data-copy="#bloco-arranque">Copiar</button>
+    <pre id="bloco-arranque">{html.escape(start_block(), quote=False)}</pre>
   </div>
 
   <h2>3. Responda a uma pergunta</h2>
@@ -528,7 +547,7 @@ def pagina_comecar(shell: str, caracteres: int) -> str:
   <h2>Se a conta não abrir ligações</h2>
   <p>As aplicações de telemóvel e algumas contas gratuitas não abrem endereços. Nesse caso o
   assistente di-lo-á na primeira linha, e resta o <a href="../guia/index.html">guia num ficheiro
-  só</a>: descarregue o Markdown, que tem cerca de {milhares(caracteres)} caracteres, e cole-o por
+  só</a>: descarregue o Markdown, que tem cerca de {thousands(characters)} caracteres, e cole-o por
   partes, dizendo sempre o que está a colar.</p>
   <blockquote><p>Vou colar-te a parte I do método, em três mensagens. Lê-as e responde apenas
   «lido» entre elas.</p></blockquote>
@@ -546,21 +565,21 @@ def pagina_comecar(shell: str, caracteres: int) -> str:
   <a href="../PROTOCOLO.html">protocolo</a> é o que o assistente segue.</p>
 </section>
 '''
-    return pagina(shell, titulo='Começar · Caderneta',
-                  descricao='Comece a investigar a sua família portuguesa em três minutos: mande o '
+    return page(shell, title='Começar · Caderneta',
+                  description='Comece a investigar a sua família portuguesa em três minutos: mande o '
                             'endereço do repositório e o bloco que o acompanha.',
-                  corpo=corpo, profundidade=1)
+                  body=body, depth=1)
 
 
-def pagina_guia(shell: str, caracteres: int) -> str:
-    corpo = f'''
+def guide_page(shell: str, characters: int) -> str:
+    body = f'''
 <section class="wrap doc narrow">
   <p class="breadcrumb"><a href="../index.html">Início</a> › Guia</p>
   <h1>Guia completo, num ficheiro</h1>
   <p>Todo o método, o protocolo, os casos, os exemplos e o diretório de fontes num único ficheiro
   Markdown. Serve para ler sem rede, imprimir, guardar, ou colar numa conversa em partes.</p>
 
-  <div class="acoes">
+  <div class="actions">
     <a class="btn" href="genealogia-pt-guia.md" download>Descarregar o Markdown</a>
     <a class="btn btn--ghost" href="genealogia-pt-guia.html">Ler no navegador</a>
   </div>
@@ -574,7 +593,7 @@ def pagina_guia(shell: str, caracteres: int) -> str:
   </ul>
 
   <h2>Como colar numa conversa</h2>
-  <p>O ficheiro tem cerca de {milhares(caracteres)} caracteres. Cole por partes, nesta ordem, dizendo sempre o que
+  <p>O ficheiro tem cerca de {thousands(characters)} caracteres. Cole por partes, nesta ordem, dizendo sempre o que
   está a colar:</p>
   <ol>
     <li>«Vou colar-te a parte I do método. Lê-a e confirma em duas linhas.»</li>
@@ -582,7 +601,7 @@ def pagina_guia(shell: str, caracteres: int) -> str:
     <li>«Agora a parte V, as fontes. Usa só estas quando citares arquivos.»</li>
   </ol>
 
-  <div class="aviso"><strong>Um aviso honesto.</strong> Colar um guia não torna um assistente capaz de
+  <div class="notice"><strong>Um aviso honesto.</strong> Colar um guia não torna um assistente capaz de
   abrir arquivos que exigem JavaScript ou sessão. O que o guia faz é impedi-lo de inventar quando não
   consegue abrir. Essa é a parte que interessa.</div>
 
@@ -596,14 +615,14 @@ def pagina_guia(shell: str, caracteres: int) -> str:
   </ul>
 </section>
 '''
-    return pagina(shell, titulo='Guia completo · Caderneta',
-                  descricao='Descarregue todo o método, protocolo, casos e fontes num único '
+    return page(shell, title='Guia completo · Caderneta',
+                  description='Descarregue todo o método, protocolo, casos e fontes num único '
                             'ficheiro Markdown autónomo.',
-                  corpo=corpo, profundidade=1)
+                  body=body, depth=1)
 
 
-def pagina_sobre(shell: str, fontes: list[dict]) -> str:
-    corpo = f'''
+def about_page(shell: str, sources: list[dict]) -> str:
+    body = f'''
 <section class="wrap doc narrow">
   <p class="breadcrumb"><a href="../index.html">Início</a> › Sobre</p>
   <h1>Sobre, crédito e licença</h1>
@@ -625,8 +644,8 @@ def pagina_sobre(shell: str, fontes: list[dict]) -> str:
   citadas e ligadas, porque as condições de reprodução variam e algumas exigem autorização.</p>
 
   <h2>Estado</h2>
-  <p>O que está verificado tem data. O que não está, está dito. Em {fontes[0]["checked"] if fontes else "2026"},
-  o diretório tem {len(fontes)} entradas, e falta verificar os arquivos diocesanos, os destinos de
+  <p>O que está verificado tem data. O que não está, está dito. Em {sources[0]["checked"] if sources else "2026"},
+  o diretório tem {len(sources)} entradas, e falta verificar os arquivos diocesanos, os destinos de
   emigração, os fundos notariais e a imprensa local — a lista de pistas está em
   <code>fontes/a-verificar.md</code>.</p>
 
@@ -639,107 +658,107 @@ def pagina_sobre(shell: str, fontes: list[dict]) -> str:
   genealogia que não tem forma de ser corrigido não é um projeto comunitário.</p>
 </section>
 '''
-    return pagina(shell, titulo='Sobre · Caderneta',
-                  descricao='Crédito, licença e estado do projeto Genealogia PT.',
-                  corpo=corpo, profundidade=1)
+    return page(shell, title='Sobre · Caderneta',
+                  description='Crédito, licença e estado do projeto Genealogia PT.',
+                  body=body, depth=1)
 
 
-def pagina_en_home(shell: str, fontes: list[dict]) -> str:
-    corpo = f'''
+def english_home_page(shell: str, sources: list[dict]) -> str:
+    body = f'''
 <section class="wrap hero">
-  <div class="hero__texto">
+  <div class="hero__text">
     <p class="eyebrow">Portuguese genealogy · with ChatGPT or Claude</p>
     <h1>Trace your Portuguese ancestry without inventing a single name.</h1>
     <p class="lead">A research method written to be used inside an ordinary chat with ChatGPT or
     Claude. Free accounts and phones included. No API keys, no terminal, no recurring cost.</p>
-    <div class="acoes">
+    <div class="actions">
       <a class="btn" href="../index.html#bloco">The block to send</a>
-      <a class="btn-texto" href="../index.html">Read it in Portuguese</a>
+      <a class="btn-text" href="../index.html">Read it in Portuguese</a>
     </div>
-    <p class="mote">No name enters the tree without a trail.</p>
+    <p class="motto">No name enters the tree without a trail.</p>
   </div>
   <aside class="imprint" aria-label="What is in here">
-    <p class="etiqueta">What is in here</p>
+    <p class="label">What is in here</p>
     <dl>
-      <div><dt>method modules</dt><dd>{len(MODULOS)}</dd></div>
-      <div><dt>sources with a date</dt><dd>{len(fontes)}</dd></div>
-      <div><dt>real cases</dt><dd>{len(CASOS)}</dd></div>
+      <div><dt>method modules</dt><dd>{len(MODULES)}</dd></div>
+      <div><dt>sources with a date</dt><dd>{len(sources)}</dd></div>
+      <div><dt>real cases</dt><dd>{len(CASES)}</dd></div>
     </dl>
   </aside>
 </section>
 
-<section class="wrap seccao" aria-labelledby="what">
+<section class="wrap section" aria-labelledby="what">
   <h2 id="what">What this is</h2>
   <p class="sub">Most Portuguese genealogy guides assume you have a reader's card and enjoy viewers
   built in 2007. Most AI genealogy guides assume the model knows where the documents are. Neither is
   true. This project teaches the assistant to run the investigation and to stop when it does not
   know.</p>
-  <div class="aviso"><strong>English editions are working editions.</strong> The Portuguese pages are
+  <div class="notice"><strong>English editions are working editions.</strong> The Portuguese pages are
   the source of truth. Where the two disagree, the Portuguese wins.</div>
 </section>
 
-<section class="wrap seccao" aria-labelledby="read">
+<section class="wrap section" aria-labelledby="read">
   <h2 id="read">Three modules to start with</h2>
-  <ol class="indice">
-    {linha_indice('../metodo/en/01-entrevista.html', '01', 'Interview',
+  <ol class="index">
+    {index_row('../metodo/en/01-entrevista.html', '01', 'Interview',
                   'What to ask at home before touching an archive.')}
-    {linha_indice('../metodo/en/02-territorio.html', '02', 'Territory',
+    {index_row('../metodo/en/02-territorio.html', '02', 'Territory',
                   'From a hamlet name to the right book.')}
-    {linha_indice('../metodo/en/05-prova.html', '05', 'Evidence',
+    {index_row('../metodo/en/05-prova.html', '05', 'Evidence',
                   'When two documents disagree.')}
   </ol>
-  <p class="mais"><a href="../metodo/en/index.html">All thirteen modules</a></p>
+  <p class="more"><a href="../metodo/en/index.html">All thirteen modules</a></p>
 </section>
 '''
-    return pagina(shell, titulo='Caderneta · Portuguese genealogy without invented names',
-                  descricao='A method for tracing Portuguese ancestry with ChatGPT or Claude. '
+    return page(shell, title='Caderneta · Portuguese genealogy without invented names',
+                  description='A method for tracing Portuguese ancestry with ChatGPT or Claude. '
                             'Verified sources, real cases, GEDCOM, privacy.',
-                  corpo=corpo, profundidade=1, lang='en', locale='en_GB')
+                  body=body, depth=1, lang='en', locale='en_GB')
 
 
 # --------------------------------------------------------------------------- build
 
-def escrever(caminho: Path, texto: str) -> None:
-    caminho.parent.mkdir(parents=True, exist_ok=True)
-    caminho.write_text(texto, encoding='utf-8', newline='\n')
+def write(path: Path, text: str) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(text, encoding='utf-8', newline='\n')
 
 
-def recolher_fontes() -> list[dict]:
-    fontes: list[dict] = []
-    for ficheiro in sorted((RAIZ / 'fontes').glob('*.json')):
-        fontes.extend(json.loads(ficheiro.read_text(encoding='utf-8')))
-    return fontes
+def collect_sources() -> list[dict]:
+    sources: list[dict] = []
+    for file in sorted((ROOT / 'fontes').glob('*.json')):
+        sources.extend(json.loads(file.read_text(encoding='utf-8')))
+    return sources
 
 
-def construir(destino: Path = DOCS) -> dict:
-    shell = (RAIZ / 'tools' / 'templates' / 'base.html').read_text(encoding='utf-8')
-    fontes = recolher_fontes()
-    gerados: list[Path] = []
+def build(destination: Path = DOCS) -> dict:
+    shell = (ROOT / 'tools' / 'templates' / 'base.html').read_text(encoding='utf-8')
+    sources = collect_sources()
+    generated: list[Path] = []
 
-    def emit(rel: str, texto: str) -> None:
-        caminho = destino / rel
-        # A versão canónica de uma página de índice é a pasta, com barra. É essa
-        # que se partilha, e é por essa que um cartão de rede social se identifica:
-        # apontar para index.html dá três endereços à mesma página.
-        absoluto = BASE_URL + (rel[:-len('index.html')] if rel.endswith('index.html') else rel)
-        escrever(caminho, texto.replace('{{absolute}}', absoluto))
-        gerados.append(caminho)
+    def emit(rel: str, text: str) -> None:
+        path = destination / rel
+        # The canonical version of an index page is the folder, with a trailing slash. That is the one
+        # that gets shared, and the one a social network card identifies itself by:
+        # pointing at index.html gives the same page three addresses.
+        absolute = BASE_URL + (rel[:-len('index.html')] if rel.endswith('index.html') else rel)
+        write(path, text.replace('{{absolute}}', absolute))
+        generated.append(path)
 
-    if destino.exists():
-        shutil.rmtree(destino)
-    destino.mkdir(parents=True)
+    if destination.exists():
+        shutil.rmtree(destination)
+    destination.mkdir(parents=True)
 
     # assets
-    for nome in ('style.css', 'app.js', 'marca.svg', 'social.png'):
-        origem = RAIZ / 'tools' / 'assets' / nome
-        if not origem.exists():
-            raise FileNotFoundError(f'falta o asset tools/assets/{nome}')
-        (destino / 'assets').mkdir(parents=True, exist_ok=True)
-        shutil.copy2(origem, destino / 'assets' / nome)
-        gerados.append(destino / 'assets' / nome)
+    for name in ('style.css', 'app.js', 'marca.svg', 'social.png'):
+        source_path = ROOT / 'tools' / 'assets' / name
+        if not source_path.exists():
+            raise FileNotFoundError(f'missing asset tools/assets/{name}')
+        (destination / 'assets').mkdir(parents=True, exist_ok=True)
+        shutil.copy2(source_path, destination / 'assets' / name)
+        generated.append(destination / 'assets' / name)
 
-    # páginas de markdown, mantendo a estrutura de directorias
-    fontes_md = [
+    # markdown pages, keeping the directory structure
+    markdown_sources = [
         'metodo/README.md', 'metodo/en/README.md',
         'PROTOCOLO.md', 'casos/README.md', 'exemplos/README.md', 'fontes/README.md',
         'fontes/a-verificar.md', 'CONTRIBUTING.md',
@@ -749,124 +768,124 @@ def construir(destino: Path = DOCS) -> dict:
         'metodo/en/09-bloqueios.md', 'metodo/en/10-emigrantes.md', 'metodo/en/11-ilhas.md',
         'metodo/en/12-roteiro.md',
     ]
-    fontes_md += [f'metodo/{slug}.md' for slug, _ in MODULOS]
-    fontes_md += [f'casos/{slug}.md' for slug, _, _ in CASOS]
-    fontes_md += ['exemplos/transcricao.md', 'exemplos/diario.md', 'exemplos/citacao.md']
-    fontes_md += ['integrations/README.md', 'integrations/mcp/README.md', 'skills/README.md',
+    markdown_sources += [f'metodo/{slug}.md' for slug, _ in MODULES]
+    markdown_sources += [f'casos/{slug}.md' for slug, _, _ in CASES]
+    markdown_sources += ['exemplos/transcricao.md', 'exemplos/diario.md', 'exemplos/citacao.md']
+    markdown_sources += ['integrations/README.md', 'integrations/mcp/README.md', 'skills/README.md',
                   'skills/genealogia-pt/SKILL.md',
                   'skills/genealogia-pt/referencias/fontes.md',
                   'skills/genealogia-pt/referencias/paleografia.md']
 
-    for rel in dict.fromkeys(fontes_md):
-        ficheiro = RAIZ / rel
-        if not ficheiro.exists():
-            print(f'aviso: falta {rel}', file=sys.stderr)
+    for rel in dict.fromkeys(markdown_sources):
+        file = ROOT / rel
+        if not file.exists():
+            print(f'warning: missing {rel}', file=sys.stderr)
             continue
-        texto = ficheiro.read_text(encoding='utf-8')
-        titulo = titulo_de(texto, ficheiro.stem)
-        corpo = render(texto, rel)
-        profundidade = rel.count('/')
+        text = file.read_text(encoding='utf-8')
+        title = title_of(text, file.stem)
+        body = render(text, rel)
+        depth = rel.count('/')
         if rel.startswith('metodo/en/'):
             lang, locale = 'en', 'en_GB'
         else:
             lang, locale = 'pt-PT', 'pt_PT'
-        saida = rel[:-3] + '.html'
-        if saida.endswith('README.html'):
-            saida = saida.replace('README.html', 'index.html')
-        emit(saida, pagina(shell, titulo=titulo + ' · Caderneta',
-                           descricao=f'{titulo} — método de genealogia portuguesa.',
-                           corpo=f'<section class="wrap doc">{corpo}</section>',
-                           profundidade=profundidade, lang=lang, locale=locale))
+        output = rel[:-3] + '.html'
+        if output.endswith('README.html'):
+            output = output.replace('README.html', 'index.html')
+        emit(output, page(shell, title=title + ' · Caderneta',
+                           description=f'{title} — método de genealogia portuguesa.',
+                           body=f'<section class="wrap doc">{body}</section>',
+                           depth=depth, lang=lang, locale=locale))
 
-    # páginas próprias
-    guia = guia_markdown()
-    emit('index.html', home(shell, fontes))
-    emit('comecar/index.html', pagina_comecar(shell, len(guia)))
-    emit('guia/index.html', pagina_guia(shell, len(guia)))
-    emit('sobre/index.html', pagina_sobre(shell, fontes))
-    emit('fontes/index.html', pagina_fontes(shell, fontes))
-    emit('en/index.html', pagina_en_home(shell, fontes))
+    # custom pages
+    guide = guide_markdown()
+    emit('index.html', home(shell, sources))
+    emit('comecar/index.html', start_page(shell, len(guide)))
+    emit('guia/index.html', guide_page(shell, len(guide)))
+    emit('sobre/index.html', about_page(shell, sources))
+    emit('fontes/index.html', sources_page(shell, sources))
+    emit('en/index.html', english_home_page(shell, sources))
 
-    # ficheiros estáticos descarregáveis (esquemas, dados, licença)
-    estaticos = [
-        *[(f, 'schemas/' + f.name) for f in sorted((RAIZ / 'schemas').glob('*.json'))],
-        *[(f, 'fontes/' + f.name) for f in sorted((RAIZ / 'fontes').glob('*.json'))],
-        *[(f, 'exemplos/' + f.name) for f in sorted((RAIZ / 'exemplos').glob('*.json'))],
-        *[(f, 'exemplos/' + f.name) for f in sorted((RAIZ / 'exemplos').glob('*.ged'))],
-        *[(f, 'exemplos/' + f.name) for f in sorted((RAIZ / 'exemplos').glob('*.html'))],
-        (RAIZ / 'LICENSE', 'LICENSE'),
-        (RAIZ / 'tools' / 'assets' / 'nojekyll', '.nojekyll'),
+    # downloadable static files (schemas, data, licence)
+    static_files = [
+        *[(f, 'schemas/' + f.name) for f in sorted((ROOT / 'schemas').glob('*.json'))],
+        *[(f, 'fontes/' + f.name) for f in sorted((ROOT / 'fontes').glob('*.json'))],
+        *[(f, 'exemplos/' + f.name) for f in sorted((ROOT / 'exemplos').glob('*.json'))],
+        *[(f, 'exemplos/' + f.name) for f in sorted((ROOT / 'exemplos').glob('*.ged'))],
+        *[(f, 'exemplos/' + f.name) for f in sorted((ROOT / 'exemplos').glob('*.html'))],
+        (ROOT / 'LICENSE', 'LICENSE'),
+        (ROOT / 'tools' / 'assets' / 'nojekyll', '.nojekyll'),
     ]
-    for origem, rel in estaticos:
-        if not origem.exists():
+    for source_path, rel in static_files:
+        if not source_path.exists():
             raise FileNotFoundError(
-                f'falta o ficheiro estático {origem.relative_to(RAIZ)}: o sítio publicado teria '
-                f'uma ligação morta para {rel}')
-        destino_ficheiro = destino / rel
-        destino_ficheiro.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copy2(origem, destino_ficheiro)
-        gerados.append(destino_ficheiro)
+                f'missing static file {source_path.relative_to(ROOT)}: the published site would have '
+                f'a dead link to {rel}')
+        destination_file = destination / rel
+        destination_file.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(source_path, destination_file)
+        generated.append(destination_file)
 
-    emit('404.html', pagina(
+    emit('404.html', page(
         shell,
-        titulo='Página não encontrada · Caderneta',
-        descricao='Esta página não existe. Volte ao início ou procure nas fontes verificadas.',
-        corpo='<section class="wrap doc narrow"><h1>Esta página não existe</h1>'
+        title='Página não encontrada · Caderneta',
+        description='Esta página não existe. Volte ao início ou procure nas fontes verificadas.',
+        body='<section class="wrap doc narrow"><h1>Esta página não existe</h1>'
               '<p>Pode ter mudado de endereço, ou nunca ter existido. Nada aqui é inventado, '
               'incluindo esta página.</p>'
-              '<div class="acoes"><a class="btn" href="' + BASE_URL + '">Voltar ao início</a>'
+              '<div class="actions"><a class="btn" href="' + BASE_URL + '">Voltar ao início</a>'
               '<a class="btn btn--ghost" href="' + BASE_URL + 'fontes/">Ver as fontes</a></div>'
               '</section>',
-        profundidade=0))
+        depth=0))
 
-    # guia de ficheiro único
-    emit('guia/genealogia-pt-guia.md', guia)
+    # single-file guide
+    emit('guia/genealogia-pt-guia.md', guide)
     emit('guia/genealogia-pt-guia.html',
-         pagina(shell, titulo='Guia completo · Caderneta',
-                descricao='Guia completo de genealogia portuguesa num ficheiro.',
-                corpo='<section class="wrap doc">' + render(guia, 'guia.md') + '</section>',
-                profundidade=1))
+         page(shell, title='Guia completo · Caderneta',
+                description='Guia completo de genealogia portuguesa num ficheiro.',
+                body='<section class="wrap doc">' + render(guide, 'guia.md') + '</section>',
+                depth=1))
 
-    return {'ficheiros': len(gerados), 'fontes': len(fontes), 'guia_chars': len(guia)}
+    return {'files': len(generated), 'sources': len(sources), 'guide_chars': len(guide)}
 
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--check', action='store_true',
-                        help='falha se docs/ não corresponder ao gerado')
+                        help='fail if docs/ does not match the generated output')
     args = parser.parse_args(argv)
 
     if not args.check:
-        info = construir()
-        print(f"docs/: {info['ficheiros']} ficheiros, {info['fontes']} fontes, "
-              f"guia com {info['guia_chars']} caracteres")
+        info = build()
+        print(f"docs/: {info['files']} files, {info['sources']} sources, "
+              f"guide with {info['guide_chars']} characters")
         return 0
 
-    # modo verificação: gera para um sítio temporário e compara
+    # check mode: generate into a temporary directory and compare
     import tempfile
     with tempfile.TemporaryDirectory() as tmp:
-        construir(Path(tmp))
-        temporario = Path(tmp)
-        problemas = []
-        for ficheiro in sorted(temporario.rglob('*')):
-            if ficheiro.is_dir():
+        build(Path(tmp))
+        temporary = Path(tmp)
+        problems = []
+        for file in sorted(temporary.rglob('*')):
+            if file.is_dir():
                 continue
-            rel = ficheiro.relative_to(temporario)
-            actual = DOCS / rel
-            if not actual.exists():
-                problemas.append(f'falta em docs/: {rel}')
-            elif actual.read_bytes() != ficheiro.read_bytes():
-                problemas.append(f'desactualizado: {rel}')
+            rel = file.relative_to(temporary)
+            current = DOCS / rel
+            if not current.exists():
+                problems.append(f'missing from docs/: {rel}')
+            elif current.read_bytes() != file.read_bytes():
+                problems.append(f'out of date: {rel}')
         if DOCS.exists():
-            for ficheiro in DOCS.rglob('*'):
-                if ficheiro.is_file() and not (temporario / ficheiro.relative_to(DOCS)).exists():
-                    problemas.append(f'a mais em docs/: {ficheiro.relative_to(DOCS)}')
-    if problemas:
-        for p in problemas[:20]:
-            print(f'ERRO: {p}', file=sys.stderr)
-        print('corra `python tools/build.py` para regenerar', file=sys.stderr)
+            for file in DOCS.rglob('*'):
+                if file.is_file() and not (temporary / file.relative_to(DOCS)).exists():
+                    problems.append(f'extra in docs/: {file.relative_to(DOCS)}')
+    if problems:
+        for p in problems[:20]:
+            print(f'ERROR: {p}', file=sys.stderr)
+        print('run `python tools/build.py` to regenerate', file=sys.stderr)
         return 1
-    print('docs/ está actualizado')
+    print('docs/ is up to date')
     return 0
 
 

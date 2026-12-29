@@ -1,4 +1,4 @@
-"""Testes ao servidor MCP: fala JSON-RPC por stdio e devolve dados reais."""
+"""Tests of the MCP server: it speaks JSON-RPC over stdio and returns real data."""
 
 from __future__ import annotations
 
@@ -7,97 +7,97 @@ import subprocess
 import sys
 import unittest
 
-from comum import RAIZ
+from common import ROOT
 
-SERVIDOR = RAIZ / 'integrations' / 'mcp' / 'genealogia_pt_mcp.py'
+SERVER = ROOT / 'integrations' / 'mcp' / 'genealogia_pt_mcp.py'
 
 
-def conversar(pedidos: list[dict]) -> list[dict]:
-    entrada = '\n'.join(json.dumps(p, ensure_ascii=False) for p in pedidos) + '\n'
-    resultado = subprocess.run(
-        [sys.executable, str(SERVIDOR)],
-        input=entrada.encode('utf-8'),
+def converse(requests: list[dict]) -> list[dict]:
+    input_text = '\n'.join(json.dumps(p, ensure_ascii=False) for p in requests) + '\n'
+    result = subprocess.run(
+        [sys.executable, str(SERVER)],
+        input=input_text.encode('utf-8'),
         capture_output=True,
         timeout=60,
     )
-    if resultado.returncode != 0:
-        raise AssertionError(resultado.stderr.decode('utf-8', 'replace'))
-    respostas = []
-    for linha in resultado.stdout.decode('utf-8').splitlines():
-        linha = linha.strip()
-        if linha:
-            respostas.append(json.loads(linha))
-    return respostas
+    if result.returncode != 0:
+        raise AssertionError(result.stderr.decode('utf-8', 'replace'))
+    responses = []
+    for line in result.stdout.decode('utf-8').splitlines():
+        line = line.strip()
+        if line:
+            responses.append(json.loads(line))
+    return responses
 
 
-class TestesMCP(unittest.TestCase):
+class MCPTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.respostas = conversar([
+        cls.responses = converse([
             {'jsonrpc': '2.0', 'id': 1, 'method': 'initialize', 'params': {}},
             {'jsonrpc': '2.0', 'id': 2, 'method': 'tools/list'},
             {'jsonrpc': '2.0', 'id': 3, 'method': 'tools/call',
-             'params': {'name': 'listar_fontes', 'arguments': {'regiao': 'Madeira'}}},
+             'params': {'name': 'list_sources', 'arguments': {'region': 'Madeira'}}},
             {'jsonrpc': '2.0', 'id': 4, 'method': 'tools/call',
-             'params': {'name': 'obter_fonte', 'arguments': {'id': 'passaportes'}}},
+             'params': {'name': 'get_source', 'arguments': {'id': 'passaportes'}}},
             {'jsonrpc': '2.0', 'id': 5, 'method': 'resources/list'},
             {'jsonrpc': '2.0', 'id': 6, 'method': 'tools/call',
-             'params': {'name': 'obter_caso', 'arguments': {'slug': 'oleiros'}}},
+             'params': {'name': 'get_case', 'arguments': {'slug': 'oleiros'}}},
             {'jsonrpc': '2.0', 'id': 7, 'method': 'metodo/inexistente'},
         ])
 
-    def resposta(self, id_pedido: int) -> dict:
-        for r in self.respostas:
-            if r.get('id') == id_pedido:
+    def response(self, request_id: int) -> dict:
+        for r in self.responses:
+            if r.get('id') == request_id:
                 return r
-        self.fail(f'sem resposta para id {id_pedido}')
+        self.fail(f'no response for id {request_id}')
 
     def test_initialize(self):
-        resultado = self.resposta(1)['result']
-        self.assertEqual('genealogia-pt', resultado['serverInfo']['name'])
-        self.assertIn('tools', resultado['capabilities'])
-        self.assertTrue(resultado['protocolVersion'])
+        result = self.response(1)['result']
+        self.assertEqual('genealogia-pt', result['serverInfo']['name'])
+        self.assertIn('tools', result['capabilities'])
+        self.assertTrue(result['protocolVersion'])
 
     def test_tools_list(self):
-        ferramentas = {f['name'] for f in self.resposta(2)['result']['tools']}
-        for esperada in ('listar_fontes', 'obter_fonte', 'obter_modulo', 'obter_caso'):
-            with self.subTest(ferramenta=esperada):
-                self.assertIn(esperada, ferramentas)
+        tools_ = {f['name'] for f in self.response(2)['result']['tools']}
+        for expected in ('list_sources', 'get_source', 'get_module', 'get_case'):
+            with self.subTest(tool=expected):
+                self.assertIn(expected, tools_)
 
-    def test_listar_fontes_filtra_por_regiao(self):
-        texto = self.resposta(3)['result']['content'][0]['text']
-        self.assertIn('Madeira', texto)
-        self.assertNotIn('Arquivo Distrital de Beja', texto)
+    def test_list_sources_filters_by_region(self):
+        text = self.response(3)['result']['content'][0]['text']
+        self.assertIn('Madeira', text)
+        self.assertNotIn('Arquivo Distrital de Beja', text)
 
-    def test_obter_fonte_devolve_nivel_e_evidencia(self):
-        texto = self.resposta(4)['result']['content'][0]['text']
-        self.assertIn('Nível de leitura', texto)
-        self.assertIn('O que se verificou', texto)
-        self.assertIn('passaporte', texto.lower())
+    def test_get_source_returns_level_and_evidence(self):
+        text = self.response(4)['result']['content'][0]['text']
+        self.assertIn('Reading level', text)
+        self.assertIn('What was checked', text)
+        self.assertIn('passaporte', text.lower())
 
     def test_resources_list(self):
-        recursos = {r['uri'] for r in self.resposta(5)['result']['resources']}
-        self.assertIn('genealogia://fontes', recursos)
-        self.assertTrue(any(u.startswith('genealogia://metodo/') for u in recursos))
+        resources = {r['uri'] for r in self.response(5)['result']['resources']}
+        self.assertIn('genealogia://sources', resources)
+        self.assertTrue(any(u.startswith('genealogia://metodo/') for u in resources))
 
-    def test_obter_caso_devolve_texto(self):
-        texto = self.resposta(6)['result']['content'][0]['text']
-        self.assertIn('Vale dos Pinheiros', texto)
+    def test_get_case_returns_text(self):
+        text = self.response(6)['result']['content'][0]['text']
+        self.assertIn('Vale dos Pinheiros', text)
 
-    def test_metodo_desconhecido_da_erro(self):
-        resposta = self.resposta(7)
-        self.assertEqual(-32601, resposta['error']['code'])
+    def test_unknown_method_returns_an_error(self):
+        response = self.response(7)
+        self.assertEqual(-32601, response['error']['code'])
 
-    def test_json_invalido_nao_derruba(self):
-        resultado = subprocess.run(
-            [sys.executable, str(SERVIDOR)],
+    def test_invalid_json_does_not_crash(self):
+        result = subprocess.run(
+            [sys.executable, str(SERVER)],
             input=b'isto nao e json\n{"jsonrpc":"2.0","id":9,"method":"ping"}\n',
             capture_output=True, timeout=60,
         )
-        self.assertEqual(0, resultado.returncode)
-        linhas = [json.loads(l) for l in resultado.stdout.decode('utf-8').splitlines() if l.strip()]
-        self.assertEqual(-32700, linhas[0]['error']['code'])
-        self.assertEqual({}, linhas[1]['result'])
+        self.assertEqual(0, result.returncode)
+        lines = [json.loads(l) for l in result.stdout.decode('utf-8').splitlines() if l.strip()]
+        self.assertEqual(-32700, lines[0]['error']['code'])
+        self.assertEqual({}, lines[1]['result'])
 
 
 if __name__ == '__main__':
