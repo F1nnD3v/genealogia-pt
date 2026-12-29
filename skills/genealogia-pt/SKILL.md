@@ -129,6 +129,10 @@ pasted.
 | 11 | Madeira and the Azores, which have their own paths | [11-ilhas](../../metodo/11-ilhas.md) | [06](../../prompts/06-emigrantes.md) |
 | 12 | One hour, ten steps, no theory | [12-roteiro](../../metodo/12-roteiro.md) | [01](../../prompts/01-arranque-curto.md) |
 
+Found an archive that is not in the directory? [`../../prompts/10-contribuir.md`](../../prompts/10-contribuir.md)
+turns the conversation into a `fontes/*.json` record: all thirteen fields, the level actually reached,
+the family data stripped, and permission asked before anything leaves the machine.
+
 ## Output shape
 
 End any substantial answer with:

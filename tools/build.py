@@ -743,7 +743,7 @@ def construir(destino: Path = DOCS) -> dict:
     ]
     fontes_md += [f'metodo/{slug}.md' for slug, _ in MODULOS]
     fontes_md += sorted(str(p.relative_to(RAIZ)).replace('\\', '/')
-                        for p in (RAIZ / 'prompts').glob('0*.md'))
+                        for p in (RAIZ / 'prompts').glob('[0-9]*.md'))
     fontes_md += [f'casos/{slug}.md' for slug, _, _ in CASOS]
     fontes_md += ['exemplos/transcricao.md', 'exemplos/diario.md', 'exemplos/citacao.md']
     fontes_md += ['integrations/README.md', 'integrations/mcp/README.md', 'skills/README.md',

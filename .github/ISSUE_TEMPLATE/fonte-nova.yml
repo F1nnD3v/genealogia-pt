@@ -1,0 +1,74 @@
+name: Fonte nova ou correcção de fonte
+description: Um arquivo, plataforma ou colecção que deve entrar no directório verificado
+title: "fonte: "
+labels: ["fontes"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Não escreva nome nem dado de nenhuma família.** Esta página é pública.
+        Sem o que se conseguiu ler e o nível alcançado, a ficha não entra no directório: um código
+        200 não é verificação.
+  - type: input
+    id: endereco
+    attributes:
+      label: Nome, instituição detentora e endereço
+      placeholder: Arquivo Distrital de Bragança — https://…
+    validations:
+      required: true
+  - type: textarea
+    id: cobre
+    attributes:
+      label: O que cobre
+      description: Anos, fundos, território. Se não souber os limites, diga que não sabe — é informação útil.
+  - type: textarea
+    id: leu
+    attributes:
+      label: O que conseguiu ler
+      description: "Concreto: o que abriu, até onde chegou, o que a página dizia. «Parece bom» não é leitura."
+      placeholder: "Li a lista de 67 locais e o aviso de que os registos posteriores a 1860 não estão conferidos."
+    validations:
+      required: true
+  - type: dropdown
+    id: nivel
+    attributes:
+      label: Em que nível
+      description: O nível é o que se alcançou, não o que se esperava alcançar.
+      options:
+        - "imagem — abri a página digitalizada e li o texto"
+        - "registo — vi uma transcrição ou ficha de índice"
+        - "catálogo — vi só a descrição arquivística"
+        - "informação — vi só a página institucional"
+        - "bloqueado — tentei e não consegui"
+    validations:
+      required: true
+  - type: textarea
+    id: erro
+    attributes:
+      label: Se ficou bloqueado, cole o erro exacto
+      description: Código HTTP, mensagem, ou «ficou em A atualizar dados». Sem isto, não se distingue «indisponível» de «mudou de endereço».
+  - type: textarea
+    id: como
+    attributes:
+      label: Como se pesquisa
+      description: Passos concretos, do ecrã inicial até uma ficha. Se dependeu de um filtro ou de um campo, diga qual.
+  - type: dropdown
+    id: testou
+    attributes:
+      label: Testou a fonte?
+      options:
+        - "Sim, pesquisei nela"
+        - "Só abri"
+        - "Só ouvi falar"
+        - "O endereço do guia não abre"
+    validations:
+      required: true
+  - type: checkboxes
+    id: declaracoes
+    attributes:
+      label: Antes de enviar
+      options:
+        - label: Não escrevi nomes, datas nem lugares de pessoas da minha família.
+          required: true
+        - label: O nível que marquei é o que alcancei, e não o que esperava alcançar.
+          required: true

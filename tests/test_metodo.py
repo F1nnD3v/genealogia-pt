@@ -9,7 +9,7 @@ from comum import RAIZ, ficheiros_markdown, todas_as_fontes
 
 MODULOS = sorted((RAIZ / 'metodo').glob('[0-9][0-9]-*.md'))
 CASOS = [f for f in sorted((RAIZ / 'casos').glob('*.md')) if f.stem != 'README']
-PROMPTS = sorted((RAIZ / 'prompts').glob('0*.md'))
+PROMPTS = sorted((RAIZ / 'prompts').glob('[0-9]*.md'))
 
 RE_DATA_LONGA = r'em \d{1,2} de [a-zçãéíóúâêô]+ de \d{4}'
 RE_DATA_ISO = r'em \d{4}-\d{2}-\d{2}'
@@ -210,6 +210,28 @@ class TestesAgentes(unittest.TestCase):
                 self.assertIn(alvo, texto)
         self.assertIn('checked', texto)
         self.assertIn('inventado', texto)
+
+
+class TestesContribuicao(unittest.TestCase):
+    FORMULARIO = RAIZ / '.github' / 'ISSUE_TEMPLATE' / 'fonte-nova.yml'
+
+    def test_o_formulario_de_fonte_forca_o_que_se_leu_e_o_nivel(self):
+        texto = self.FORMULARIO.read_text(encoding='utf-8')
+        self.assertIn('O que conseguiu ler', texto)
+        self.assertIn('Em que nível', texto)
+        for campo in ('leu', 'nivel'):
+            with self.subTest(campo=campo):
+                bloco = texto.split(f'id: {campo}')[1].split('- type:')[0]
+                self.assertIn('required: true', bloco, f'{campo} deixou de ser obrigatório')
+
+    def test_ha_um_so_formulario_de_fonte(self):
+        modelos = sorted(p.name for p in self.FORMULARIO.parent.glob('fonte-nova.*'))
+        self.assertEqual(['fonte-nova.yml'], modelos, 'o modelo antigo voltou a aparecer')
+
+    def test_a_politica_de_seguranca_da_um_caminho_privado(self):
+        texto = (RAIZ / 'SECURITY.md').read_text(encoding='utf-8')
+        self.assertIn('security/advisories/new', texto)
+        self.assertIn('pessoa viva', texto)
 
 
 class TestesRepositorio(unittest.TestCase):
