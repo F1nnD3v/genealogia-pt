@@ -51,6 +51,20 @@ class TestesDatas(unittest.TestCase):
         self.assertEqual('29 FEB 1500', gedcom.data_gedcom('29/02/1500'))
 
 
+class TestesNomes(unittest.TestCase):
+    def test_nao_inventa_apelido(self):
+        self.assertEqual('Maria da Conceição', gedcom._nome_gedcom({'nome': 'Maria da Conceição'}))
+
+    def test_apelido_composto_fica_inteiro(self):
+        for nome in ('João', 'João Dias Antunes'):
+            with self.subTest(nome):
+                self.assertEqual('João /Dias Antunes/',
+                                 gedcom._nome_gedcom({'nome': nome, 'apelido': 'Dias Antunes'}))
+
+    def test_nome_ja_com_barras(self):
+        self.assertEqual('João /Ferreira/', gedcom._nome_gedcom({'nome': 'João /Ferreira/'}))
+
+
 class TestesValidacao(unittest.TestCase):
     def test_exemplo_e_valido(self):
         self.assertEqual([], gedcom.validar(DADOS))

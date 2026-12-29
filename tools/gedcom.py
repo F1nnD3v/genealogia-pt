@@ -85,17 +85,12 @@ def _limpar(texto: str) -> str:
 
 
 def _nome_gedcom(pessoa: dict) -> str:
+    """Só vai entre barras o apelido registado. Nunca se deduz da última palavra do nome."""
     nome = _limpar(pessoa['nome'])
     apelido = _limpar(pessoa.get('apelido', ''))
-    if apelido and not nome.endswith(f'/{apelido}/'):
-        if apelido not in nome:
-            return f'{nome} /{apelido}/'
-    if '/' in nome:
+    if not apelido or '/' in nome:
         return nome
-    partes = nome.rsplit(' ', 1)
-    if len(partes) == 2 and len(partes[1]) > 2:
-        return f'{partes[0]} /{partes[1]}/'
-    return nome
+    return f"{nome.removesuffix(f' {apelido}')} /{apelido}/"
 
 
 def validar(dados: dict) -> list[str]:
