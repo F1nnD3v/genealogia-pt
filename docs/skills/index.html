@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Competência para agentes · Caderneta</title>
+<meta name="description" content="Competência para agentes — método de genealogia portuguesa.">
+<meta name="theme-color" content="#1c3f6e">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Competência para agentes · Caderneta">
+<meta property="og:description" content="Competência para agentes — método de genealogia portuguesa.">
+<meta property="og:image" content="../assets/social.png">
+<meta property="og:locale" content="pt_PT">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" hreflang="pt-PT" href="../index.html">
+<link rel="alternate" hreflang="en" href="../en/index.html">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="../assets/marca.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="salta" href="#conteudo">Saltar para o conteúdo</a>
+<div class="azulejo" aria-hidden="true"></div>
+<header class="site">
+  <div class="wrap bar">
+    <a class="marca" href="../index.html"><b>Caderneta</b><span>genealogia portuguesa</span></a>
+    <button class="menu-toggle" aria-expanded="false" aria-controls="menu">Menu</button>
+    <nav class="menu" id="menu" aria-label="Principal">
+      <a href="../comecar/index.html">Começar</a>
+      <a href="../metodo/index.html">Método</a>
+      <a href="../prompts/index.html">Prompts</a>
+      <a href="../fontes/index.html">Fontes</a>
+      <a href="../casos/index.html">Casos</a>
+      <a href="../guia/index.html">Guia</a>
+      <a href="../en/index.html">EN</a>
+    </nav>
+  </div>
+</header>
+<main id="conteudo">
+<section class="wrap doc"><h1>Competência para agentes</h1>
+<p>Uma competência portátil que ensina um agente a conduzir investigação genealógica portuguesa: as
+regras, os níveis de leitura, a sequência de trabalho, o directório de fontes e as ajudas de
+paleografia.</p>
+<p>Serve Claude, ChatGPT, Vibe, Cursor e qualquer agente que aceite ficheiros <code>SKILL.md</code> com
+frontmatter YAML.</p>
+<h2>O que está aqui</h2>
+<pre><code>skills/genealogia-pt/
+├── SKILL.md                 as regras e o modo de trabalho
+└── referencias/
+    ├── fontes.md            o directório em tabela, com nível de leitura
+    └── paleografia.md       letras, abreviaturas, fórmulas e latim
+</code></pre>
+<h2>Instalar</h2>
+<p><strong>Claude Code / Vibe (âmbito do projecto):</strong> copie a pasta para <code>.claude/skills/</code> ou <code>.vibe/skills/</code>.</p>
+<pre><code class="language-bash">mkdir -p .vibe/skills
+cp -r skills/genealogia-pt .vibe/skills/
+</code></pre>
+<p><strong>Vibe (âmbito global):</strong></p>
+<pre><code class="language-bash">mkdir -p ~/.vibe/skills
+cp -r skills/genealogia-pt ~/.vibe/skills/
+</code></pre>
+<p><strong>Claude.ai (projecto ou conta com competências):</strong> carregue <code>SKILL.md</code> como instrução de projecto e
+anexe os dois ficheiros de <code>referencias/</code>.</p>
+<p><strong>ChatGPT:</strong> as competências não são um formato suportado. Cole o <code>SKILL.md</code> como instrução do GPT
+personalizado ou como primeira mensagem de uma conversa. É equivalente para efeitos práticos.</p>
+<p><strong>Cursor, Zed, outros:</strong> qualquer agente que leia ficheiros do repositório pode usar a pasta como
+documentação de referência. Não precisa de instalação.</p>
+<h2>Porque a competência é curta</h2>
+<p>O <code>SKILL.md</code> tem cerca de 6 KB. É deliberado: uma competência longa é lida uma vez e esquecida; uma
+curta é seguida. O detalhe fica nas referências, que o agente abre quando precisa.</p>
+<h2>O que a competência não faz</h2>
+<ul>
+<li>Não abre arquivos. Se a página exige JavaScript ou sessão, o agente diz isso e pede o texto.</li>
+<li>Não substitui o método completo. Para o detalhe, o agente deve ler
+<a href="../metodo/index.html"><code>../metodo/</code></a>.</li>
+<li>Não promete registos. O comportamento esperado é dizer «não encontrei» e escrever o próximo passo.</li>
+</ul>
+</section>
+</main>
+<footer class="site">
+  <div class="wrap">
+    <div class="colunas">
+      <div>
+        <h4>Caderneta</h4>
+        <p>Nenhum nome entra na árvore sem rasto. Um método para descobrir a ascendência portuguesa com
+        o ChatGPT ou o Claude que já tem, sem chaves de API e sem custos recorrentes.</p>
+      </div>
+      <div>
+        <h4>Começar</h4>
+        <ul>
+          <li><a href="../comecar/index.html">Em três minutos</a></li>
+          <li><a href="../prompts/01-arranque-curto.html">Prompt curto</a></li>
+          <li><a href="../guia/index.html">Guia completo</a></li>
+          <li><a href="../metodo/12-roteiro.html">A primeira hora</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Projeto</h4>
+        <ul>
+          <li><a href="../fontes/index.html">Fontes verificadas</a></li>
+          <li><a href="../casos/index.html">Casos reais</a></li>
+          <li><a href="../sobre/index.html">Sobre e licença</a></li>
+          <li><a href="https://github.com/TomasVSantos/genealogia-pt">GitHub</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="fine">Texto e código sob licença MIT. Imagens de arquivo citadas e não redistribuídas.
+    Inspirado no Genealogia Brasil, de jotage0410. Verificações de fontes com data de 2026.</p>
+  </div>
+</footer>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

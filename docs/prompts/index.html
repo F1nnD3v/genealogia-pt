@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prompts · Caderneta</title>
+<meta name="description" content="Prompts — método de genealogia portuguesa.">
+<meta name="theme-color" content="#1c3f6e">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Prompts · Caderneta">
+<meta property="og:description" content="Prompts — método de genealogia portuguesa.">
+<meta property="og:image" content="../assets/social.png">
+<meta property="og:locale" content="pt_PT">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" hreflang="pt-PT" href="../index.html">
+<link rel="alternate" hreflang="en" href="../en/index.html">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="../assets/marca.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="salta" href="#conteudo">Saltar para o conteúdo</a>
+<div class="azulejo" aria-hidden="true"></div>
+<header class="site">
+  <div class="wrap bar">
+    <a class="marca" href="../index.html"><b>Caderneta</b><span>genealogia portuguesa</span></a>
+    <button class="menu-toggle" aria-expanded="false" aria-controls="menu">Menu</button>
+    <nav class="menu" id="menu" aria-label="Principal">
+      <a href="../comecar/index.html">Começar</a>
+      <a href="../metodo/index.html">Método</a>
+      <a href="../prompts/index.html">Prompts</a>
+      <a href="../fontes/index.html">Fontes</a>
+      <a href="../casos/index.html">Casos</a>
+      <a href="../guia/index.html">Guia</a>
+      <a href="../en/index.html">EN</a>
+    </nav>
+  </div>
+</header>
+<main id="conteudo">
+<section class="wrap doc"><h1>Prompts</h1>
+<p>Blocos para copiar e colar numa conversa com o ChatGPT ou o Claude. Sem instalar nada, sem chaves de
+API, sem conta paga. Funcionam também na aplicação do telemóvel.</p>
+<h2>Qual usar</h2>
+<table>
+<thead>
+<tr>
+<th>Situação</th>
+<th>Ficheiro</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Quero começar agora, numa mensagem curta</td>
+<td><a href="01-arranque-curto.html"><code>01-arranque-curto.md</code></a></td>
+</tr>
+<tr>
+<td>Quero o método completo desde a primeira mensagem</td>
+<td><a href="02-arranque-completo.html"><code>02-arranque-completo.md</code></a></td>
+</tr>
+<tr>
+<td>Tenho a fotografia de um assento e não consigo ler</td>
+<td><a href="03-leitura-de-assento.html"><code>03-leitura-de-assento.md</code></a></td>
+</tr>
+<tr>
+<td>Dois documentos dizem coisas diferentes</td>
+<td><a href="04-conflito.html"><code>04-conflito.md</code></a></td>
+</tr>
+<tr>
+<td>Quero o diário e um ficheiro GEDCOM</td>
+<td><a href="05-diario-e-arvore.html"><code>05-diario-e-arvore.md</code></a></td>
+</tr>
+<tr>
+<td>O ramo emigrou</td>
+<td><a href="06-emigrantes.html"><code>06-emigrantes.md</code></a></td>
+</tr>
+<tr>
+<td>Estou no telemóvel e com pressa</td>
+<td><a href="07-telemovel.html"><code>07-telemovel.md</code></a></td>
+</tr>
+</tbody>
+</table>
+<h2>Como usar, em quatro passos</h2>
+<ol>
+<li><strong>Abra uma conversa nova.</strong> Uma por linha de família. Ver
+<a href="../metodo/00-como-usar.html"><code>../metodo/00-como-usar.md</code></a>.</li>
+<li><strong>Cole o bloco</strong> inteiro, tal como está, como primeira mensagem.</li>
+<li><strong>Responda à primeira pergunta</strong> e só a essa. O bloco pede uma pergunta de cada vez, e é assim
+que funciona melhor.</li>
+<li><strong>No fim da sessão</strong>, peça o resumo e copie as linhas do diário para as suas notas.</li>
+</ol>
+<h2>O que estes prompts fazem</h2>
+<ul>
+<li>Dizem ao assistente que fontes portuguesas existem, para não inventar um roteiro genérico.</li>
+<li>Proíbem a invenção de referências, cotas e assentos.</li>
+<li>Obrigam a marcar cada afirmação como documentada, provável ou hipótese.</li>
+<li>Impõem uma pergunta de cada vez.</li>
+<li>Definem um formato de diário que sobrevive à conversa.</li>
+<li>Pedem o que o documento <strong>não</strong> permite concluir — a pergunta que quase ninguém faz.</li>
+</ul>
+<h2>O que não fazem</h2>
+<ul>
+<li>Não dão acesso aos arquivos. Se o assistente não consegue abrir o DigitArq, o bloco também não.</li>
+<li>Não substituem a leitura da imagem. Nenhum prompt transforma uma leitura duvidosa em certa.</li>
+<li>Não garantem que a conta gratuita tenha visão de imagens ou navegação. Os blocos foram escritos
+para funcionar <strong>sem</strong> essas capacidades, com o utilizador a copiar e colar.</li>
+</ul>
+<h2>Se quiser acrescentar as fontes</h2>
+<p>Depois do bloco de arranque, pode colar o conteúdo de
+<a href="../fontes/nacional.json"><code>../fontes/nacional.json</code></a> ou de outro ficheiro de fontes e dizer:</p>
+<blockquote>
+<p>Estas são as fontes verificadas do meu projecto, com o nível de leitura e a data. Usa só estas
+quando citares arquivos, e diz-me quando precisares de uma que não esteja aqui.</p>
+</blockquote>
+<p>É a forma mais fiel de manter a mesma base de conhecimento em qualquer assistente. E é o que a
+integração opcional faz automaticamente, para quem quiser: <a href="../integrations/index.html"><code>../integrations/</code></a>.</p>
+<h2>Uma nota sobre honestidade</h2>
+<p>Nenhum destes blocos promete resultados. O que prometem é um processo: perguntas melhores,
+referências que se podem abrir, e a diferença clara entre o que está provado e o que se espera.</p>
+</section>
+</main>
+<footer class="site">
+  <div class="wrap">
+    <div class="colunas">
+      <div>
+        <h4>Caderneta</h4>
+        <p>Nenhum nome entra na árvore sem rasto. Um método para descobrir a ascendência portuguesa com
+        o ChatGPT ou o Claude que já tem, sem chaves de API e sem custos recorrentes.</p>
+      </div>
+      <div>
+        <h4>Começar</h4>
+        <ul>
+          <li><a href="../comecar/index.html">Em três minutos</a></li>
+          <li><a href="../prompts/01-arranque-curto.html">Prompt curto</a></li>
+          <li><a href="../guia/index.html">Guia completo</a></li>
+          <li><a href="../metodo/12-roteiro.html">A primeira hora</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Projeto</h4>
+        <ul>
+          <li><a href="../fontes/index.html">Fontes verificadas</a></li>
+          <li><a href="../casos/index.html">Casos reais</a></li>
+          <li><a href="../sobre/index.html">Sobre e licença</a></li>
+          <li><a href="https://github.com/TomasVSantos/genealogia-pt">GitHub</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="fine">Texto e código sob licença MIT. Imagens de arquivo citadas e não redistribuídas.
+    Inspirado no Genealogia Brasil, de jotage0410. Verificações de fontes com data de 2026.</p>
+  </div>
+</footer>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

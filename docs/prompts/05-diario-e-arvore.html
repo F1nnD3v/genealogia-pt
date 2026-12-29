@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diário e árvore · Caderneta</title>
+<meta name="description" content="Diário e árvore — método de genealogia portuguesa.">
+<meta name="theme-color" content="#1c3f6e">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Diário e árvore · Caderneta">
+<meta property="og:description" content="Diário e árvore — método de genealogia portuguesa.">
+<meta property="og:image" content="../assets/social.png">
+<meta property="og:locale" content="pt_PT">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" hreflang="pt-PT" href="../index.html">
+<link rel="alternate" hreflang="en" href="../en/index.html">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="../assets/marca.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="salta" href="#conteudo">Saltar para o conteúdo</a>
+<div class="azulejo" aria-hidden="true"></div>
+<header class="site">
+  <div class="wrap bar">
+    <a class="marca" href="../index.html"><b>Caderneta</b><span>genealogia portuguesa</span></a>
+    <button class="menu-toggle" aria-expanded="false" aria-controls="menu">Menu</button>
+    <nav class="menu" id="menu" aria-label="Principal">
+      <a href="../comecar/index.html">Começar</a>
+      <a href="../metodo/index.html">Método</a>
+      <a href="../prompts/index.html">Prompts</a>
+      <a href="../fontes/index.html">Fontes</a>
+      <a href="../casos/index.html">Casos</a>
+      <a href="../guia/index.html">Guia</a>
+      <a href="../en/index.html">EN</a>
+    </nav>
+  </div>
+</header>
+<main id="conteudo">
+<section class="wrap doc"><h1>Diário e árvore</h1>
+<p>Três prompts para o fim de cada sessão. São o que impede que o trabalho se perca.</p>
+<hr />
+<h2>1. Fechar a sessão</h2>
+<pre><code>Faz o ponto da situação. Três partes, sem introdução:
+
+1. O que ficou DOCUMENTADO: cada facto com a citação completa (arquivo, livro, fólio, assento, data,
+   endereço). Se falta um elemento, diz qual.
+2. O que ficou em HIPÓTESE ou PROVÁVEL: porquê, e o que falta para passar a documentado.
+3. As três próximas perguntas, por ordem de probabilidade de sucesso, cada uma com a pesquisa
+   concreta que a responde (arquivo, série, anos, variantes de nome a testar).
+
+Depois, dá-me a tabela do diário com todas as linhas desta sessão, pronta a copiar:
+
+| data | ramo | pergunta | onde | nível | resultado | próximo |
+</code></pre>
+<p>O ponto 3 é o que faz a sessão seguinte existir. Se o assistente der vinte próximos passos, peça só
+os três primeiros.</p>
+<hr />
+<h2>2. Passar a limpo</h2>
+<pre><code>Aqui está o meu diário. Faz três coisas:
+
+Diário:
+[cola a tabela]
+
+A. Lista as contradições internas: a mesma pessoa com duas filiações, duas datas incompatíveis, um
+   filho nascido antes do casamento sem nota, idades impossíveis.
+
+B. Identifica as pessoas que aparecem numa linha mas não têm ficha própria, e propõe o esqueleto de
+   ficha para cada uma (nome no registo, datas, filiação, fontes).
+
+C. Diz quais são as linhas em que a mesma pessoa aparece com nomes diferentes, e o que sustenta (ou
+   não) essa equivalência.
+
+Não acrescentes factos que não estejam no diário.
+</code></pre>
+<p>A alínea A encontra, normalmente, um erro por cada dez linhas. Vale sempre a pena.</p>
+<hr />
+<h2>3. Gerar GEDCOM</h2>
+<pre><code>Converte esta lista de pessoas e eventos num GEDCOM 5.5.1 válido.
+
+Regras:
+- `0 HEAD` com `1 CHAR UTF-8`, `1 GEDC` / `2 VERS 5.5.1`, e `0 TRLR` no fim.
+- Identificadores `@P1@`, `@P2@` para pessoas e `@F1@` para famílias.
+- Nome com apelido entre barras: `1 NAME João /de Jesus/`.
+- `BIRT`, `BAPM`, `MARR`, `DEAT`, `BURI` conforme os eventos que existem. Não inventes eventos.
+- Datas calculadas com `ABT`, limites com `BEF` e `AFT`, intervalos com `BET ... AND`.
+- Onde falta o pai, NÃO cries um pai. Onde falta a mãe, NÃO cries uma mãe.
+- Liga cada facto documentado a uma fonte `@S1@` com `3 PAGE` a indicar fólio e número do assento.
+
+Pessoas e eventos:
+[cola as fichas]
+
+No fim, responde a três perguntas: quantos indivíduos escreveste, quantas famílias, e quais são as
+pessoas com filiação incompleta. Se o número de indivíduos não corresponder ao que eu colei, diz-me
+antes de eu importar o ficheiro.
+</code></pre>
+<p>Valide sempre o ficheiro num programa gratuito (<strong>Gramps</strong> é a escolha óbvia) antes de o usar como
+arquivo definitivo. Neste repositório, <code>tools/gedcom.py</code> faz a conversão e a validação a partir de
+<a href="../exemplos/familia.json"><code>../exemplos/familia.json</code></a>.</p>
+<hr />
+<h2>4. Escrever a história</h2>
+<pre><code>Com base só no que está documentado, escreve duas páginas sobre [pessoa ou casal]: onde viviam, que
+ofício tinham, como era a freguesia naquele tempo, que documentos existem sobre eles, e o que não se
+sabe.
+
+Regras: nada de adjectivos que os documentos não sustentam. Cada parágrafo com factos deve ter a
+fonte entre parênteses, em forma curta. Onde houver lacuna, escreve a lacuna — «o que se perdeu» é
+parte da história.
+</code></pre>
+<p>É este texto, e não a tabela, que a família vai ler. Vale a pena escrevê-lo.</p>
+</section>
+</main>
+<footer class="site">
+  <div class="wrap">
+    <div class="colunas">
+      <div>
+        <h4>Caderneta</h4>
+        <p>Nenhum nome entra na árvore sem rasto. Um método para descobrir a ascendência portuguesa com
+        o ChatGPT ou o Claude que já tem, sem chaves de API e sem custos recorrentes.</p>
+      </div>
+      <div>
+        <h4>Começar</h4>
+        <ul>
+          <li><a href="../comecar/index.html">Em três minutos</a></li>
+          <li><a href="../prompts/01-arranque-curto.html">Prompt curto</a></li>
+          <li><a href="../guia/index.html">Guia completo</a></li>
+          <li><a href="../metodo/12-roteiro.html">A primeira hora</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Projeto</h4>
+        <ul>
+          <li><a href="../fontes/index.html">Fontes verificadas</a></li>
+          <li><a href="../casos/index.html">Casos reais</a></li>
+          <li><a href="../sobre/index.html">Sobre e licença</a></li>
+          <li><a href="https://github.com/TomasVSantos/genealogia-pt">GitHub</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="fine">Texto e código sob licença MIT. Imagens de arquivo citadas e não redistribuídas.
+    Inspirado no Genealogia Brasil, de jotage0410. Verificações de fontes com data de 2026.</p>
+  </div>
+</footer>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

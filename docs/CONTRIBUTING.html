@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contribuir · Caderneta</title>
+<meta name="description" content="Contribuir — método de genealogia portuguesa.">
+<meta name="theme-color" content="#1c3f6e">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Contribuir · Caderneta">
+<meta property="og:description" content="Contribuir — método de genealogia portuguesa.">
+<meta property="og:image" content="assets/social.png">
+<meta property="og:locale" content="pt_PT">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" hreflang="pt-PT" href="index.html">
+<link rel="alternate" hreflang="en" href="en/index.html">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="assets/marca.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="salta" href="#conteudo">Saltar para o conteúdo</a>
+<div class="azulejo" aria-hidden="true"></div>
+<header class="site">
+  <div class="wrap bar">
+    <a class="marca" href="index.html"><b>Caderneta</b><span>genealogia portuguesa</span></a>
+    <button class="menu-toggle" aria-expanded="false" aria-controls="menu">Menu</button>
+    <nav class="menu" id="menu" aria-label="Principal">
+      <a href="comecar/index.html">Começar</a>
+      <a href="metodo/index.html">Método</a>
+      <a href="prompts/index.html">Prompts</a>
+      <a href="fontes/index.html">Fontes</a>
+      <a href="casos/index.html">Casos</a>
+      <a href="guia/index.html">Guia</a>
+      <a href="en/index.html">EN</a>
+    </nav>
+  </div>
+</header>
+<main id="conteudo">
+<section class="wrap doc"><h1>Contribuir</h1>
+<p>Este projecto vive de uma coisa: <strong>fontes verificadas e casos honestos</strong>. Um ficheiro novo que diga
+«este arquivo tem registos paroquiais» sem dizer o que se conseguiu ler não ajuda ninguém.</p>
+<h2>O que faz mais falta</h2>
+<p>Por ordem de utilidade:</p>
+<ol>
+<li><strong>Arquivos diocesanos e mitras.</strong> São os que guardam as dispensas de impedimento, o melhor
+documento de parentesco que existe em Portugal. A lista de pistas está em
+<a href="fontes/a-verificar.html"><code>fontes/a-verificar.md</code></a>.</li>
+<li><strong>Fundos notariais por distrito.</strong> Escrituras, testamentos, procurações e inventários. A fonte mais
+subaproveitada da genealogia portuguesa.</li>
+<li><strong>Casos novos</strong>, sobretudo dos territórios que faltam: Brasil, Havaí, Venezuela, França, Guiana.</li>
+<li><strong>Revisão de paleografia.</strong> Se lê manuscrito do século XVIII, há transcrições para confirmar.</li>
+<li><strong>Traduções.</strong> As versões inglesas são edições de trabalho; revê-las é útil.</li>
+<li><strong>Imprensa local</strong> fora de Lisboa e de Ponte de Lima.</li>
+</ol>
+<h2>Antes de escrever</h2>
+<p>Leia <a href="metodo/index.html"><code>metodo/README.md</code></a>. A escala de níveis — <code>imagem</code>, <code>registo</code>, <code>catálogo</code>,
+<code>informação</code>, <code>bloqueado</code> — é o vocabulário comum. Sem ela, uma contribuição não é comparável com as
+outras.</p>
+<h2>Acrescentar uma fonte</h2>
+<ol>
+<li>Escolha o ficheiro em <a href="fontes/index.html"><code>fontes/</code></a> pelo âmbito: nacional, distrital, colecções, ilhas,
+emigração.</li>
+<li>Preencha <strong>todos</strong> os campos do esquema <a href="schemas/fonte.schema.json"><code>schemas/fonte.schema.json</code></a>:
+<code>id</code>, <code>name</code>, <code>region</code>, <code>category</code>, <code>url</code>, <code>coverage</code>, <code>search</code>, <code>access</code>, <code>api</code>, <code>fallback</code>,
+<code>checked</code>, <code>level</code>, <code>evidence</code>.</li>
+<li>Verifique de facto. Abra o sítio, chegue a uma ficha concreta, tente uma pesquisa. Um código 200
+não é verificação.</li>
+<li>Escreva em <code>evidence</code> o que viu, com nomes e datas: «Li a lista de 67 locais e o aviso de que os
+registos posteriores a 1860 não estão conferidos». Não escreva «parece bom».</li>
+<li>Se não conseguiu entrar, use <code>level: &quot;bloqueado&quot;</code>, descreva o erro exacto e a data. É uma
+contribuição tão válida como as outras.</li>
+</ol>
+<h2>Acrescentar um caso</h2>
+<p>Um caso precisa de cinco coisas, e falha se faltar uma:</p>
+<ol>
+<li><strong>Uma pergunta clara</strong>, na primeira linha.</li>
+<li><strong>Uma citação com código de referência</strong> (ou cota, ou identificador persistente).</li>
+<li><strong>A distinção entre documentado, provável e hipótese.</strong></li>
+<li><strong>O que falta confirmar</strong>, explicitamente.</li>
+<li><strong>A data da consulta.</strong></li>
+</ol>
+<p>Se o caso não deu resultado, publique-o à mesma. Os bloqueios são informação: <a href="casos/ilhas.html"><code>casos/ilhas.md</code></a>
+existe precisamente porque uma pesquisa automatizada não devolveu resultados.</p>
+<h2>Escrever</h2>
+<ul>
+<li><strong>Português europeu</strong>, com o Acordo Ortográfico de 1990 na prosa. Dentro de transcrições, guarda-se
+a grafia original.</li>
+<li><strong>Nada de adjectivos que os documentos não sustentam.</strong> «Ilustre» e «humilde» são juízos; «jornaleira»
+é o que está escrito.</li>
+<li><strong>Diga «não encontrei».</strong> Não diga «não existe» sem provas.</li>
+<li><strong>Nomes próprios sempre como no documento</strong>, com a forma moderna entre parênteses quando ajudar.</li>
+<li><strong>Datas em <code>AAAA-MM-DD</code></strong> nos campos técnicos, e por extenso quando citar o documento.</li>
+<li><strong>Sem emojis.</strong> Um documento histórico não precisa deles.</li>
+</ul>
+<h2>Estrutura do repositório</h2>
+<pre><code>metodo/      o método, em português (fonte de verdade)
+metodo/en/   edições inglesas de trabalho
+prompts/     blocos para colar no ChatGPT e no Claude
+fontes/      fontes verificadas (JSON) e listas de pistas
+casos/       investigações reais
+exemplos/    GEDCOM, transcrição, diário, citação
+schemas/     esquemas JSON
+skills/      competência para agentes
+integrations/ MCP opcional
+tools/       gerador do sítio, GEDCOM, verificação de ligações
+tests/       testes
+docs/        sítio gerado (não editar à mão)
+launch/      materiais de lançamento, não publicados
+</code></pre>
+<p><strong><code>docs/</code> é gerado.</strong> Nunca edite lá nada: a alteração perde-se na próxima construção. Edite a fonte
+em <code>metodo/</code>, <code>casos/</code>, <code>fontes/</code> ou <code>tools/</code>.</p>
+<h2>Ferramentas</h2>
+<p>Requisitos: Python 3.10 ou superior.</p>
+<pre><code class="language-bash">python -m venv .venv
+.venv/Scripts/activate        # Windows
+source .venv/bin/activate     # macOS e Linux
+pip install -r requirements-dev.txt
+
+python tools/build.py          # gera docs/ e o guia de ficheiro único
+python tools/gedcom.py exemplos/familia.json
+python -m unittest discover -s tests -v
+</code></pre>
+<p>Antes de abrir um pull request:</p>
+<pre><code class="language-bash">python tools/build.py
+python -m unittest discover -s tests
+</code></pre>
+<p>Os testes verificam os esquemas, a frescura de <code>docs/</code>, as ligações internas, o GEDCOM e a paridade
+entre o método português e as edições inglesas. Se alterou texto de método, é normal que o teste de
+frescura falhe até correr <code>tools/build.py</code>.</p>
+<h2>Convenções de código</h2>
+<ul>
+<li>Python sem dependências para além de <code>markdown-it-py</code>, <code>jsonschema</code> e, opcional, <code>Pillow</code>.</li>
+<li>Sem <code>print</code> de depuração em código entregue.</li>
+<li>Funções pequenas, nomes em português no que é do domínio (<code>fonte</code>, <code>assento</code>, <code>diario</code>).</li>
+<li>Os identificadores de dados seguem o esquema: <code>P-0001</code>, <code>F-0001</code>, e <code>id</code> de fonte em
+<code>minusculas-com-hifens</code>.</li>
+</ul>
+<h2>Pull requests</h2>
+<p>Um PR deve poder ser revisto em cinco minutos. Para isso:</p>
+<ul>
+<li>Um assunto por PR. Não misture uma fonte nova com uma alteração de estilo do sítio.</li>
+<li>Diga no texto o que verificou e como. «Abri a página, li a ficha X, o nível é <code>catálogo</code>.»</li>
+<li>Se mudou o método, diga que módulo e porquê.</li>
+<li>Se não conseguiu correr os testes, diga isso em vez de os ignorar.</li>
+</ul>
+<h2>O que não aceitamos</h2>
+<ul>
+<li>Nomes de pessoas vivas sem consentimento documentado.</li>
+<li>Cópias de imagens de arquivo cuja reprodução exija autorização.</li>
+<li>Árvores copiadas de outros sítios sem verificação: a citação circular é o erro mais comum da
+genealogia publicada.</li>
+<li>Conteúdo gerado por IA apresentado sem revisão humana. A IA ajuda a ler e a organizar; a conclusão é
+de quem assina.</li>
+</ul>
+<h2>Conduta</h2>
+<p>Discorde do argumento, não da pessoa. Um caso mal documentado corrige-se com uma citação melhor, não
+com desdém. E se alguém pedir que um familiar vivo desapareça do repositório, o pedido atende-se
+primeiro e discute-se depois.</p>
+<h2>Licença</h2>
+<p>Ao contribuir, aceita que o seu contributo seja publicado sob a licença MIT do projecto. Ver
+<a href="LICENSE"><code>LICENSE</code></a>.</p>
+</section>
+</main>
+<footer class="site">
+  <div class="wrap">
+    <div class="colunas">
+      <div>
+        <h4>Caderneta</h4>
+        <p>Nenhum nome entra na árvore sem rasto. Um método para descobrir a ascendência portuguesa com
+        o ChatGPT ou o Claude que já tem, sem chaves de API e sem custos recorrentes.</p>
+      </div>
+      <div>
+        <h4>Começar</h4>
+        <ul>
+          <li><a href="comecar/index.html">Em três minutos</a></li>
+          <li><a href="prompts/01-arranque-curto.html">Prompt curto</a></li>
+          <li><a href="guia/index.html">Guia completo</a></li>
+          <li><a href="metodo/12-roteiro.html">A primeira hora</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Projeto</h4>
+        <ul>
+          <li><a href="fontes/index.html">Fontes verificadas</a></li>
+          <li><a href="casos/index.html">Casos reais</a></li>
+          <li><a href="sobre/index.html">Sobre e licença</a></li>
+          <li><a href="https://github.com/TomasVSantos/genealogia-pt">GitHub</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="fine">Texto e código sob licença MIT. Imagens de arquivo citadas e não redistribuídas.
+    Inspirado no Genealogia Brasil, de jotage0410. Verificações de fontes com data de 2026.</p>
+  </div>
+</footer>
+<script src="assets/app.js" defer></script>
+</body>
+</html>

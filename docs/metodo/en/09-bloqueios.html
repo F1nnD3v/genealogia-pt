@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>09 · Blocked · Caderneta</title>
+<meta name="description" content="09 · Blocked — método de genealogia portuguesa.">
+<meta name="theme-color" content="#1c3f6e">
+<meta property="og:type" content="website">
+<meta property="og:title" content="09 · Blocked · Caderneta">
+<meta property="og:description" content="09 · Blocked — método de genealogia portuguesa.">
+<meta property="og:image" content="../../assets/social.png">
+<meta property="og:locale" content="en_GB">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" hreflang="pt-PT" href="../../index.html">
+<link rel="alternate" hreflang="en" href="../../en/index.html">
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="icon" href="../../assets/marca.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="salta" href="#conteudo">Saltar para o conteúdo</a>
+<div class="azulejo" aria-hidden="true"></div>
+<header class="site">
+  <div class="wrap bar">
+    <a class="marca" href="../../index.html"><b>Caderneta</b><span>genealogia portuguesa</span></a>
+    <button class="menu-toggle" aria-expanded="false" aria-controls="menu">Menu</button>
+    <nav class="menu" id="menu" aria-label="Principal">
+      <a href="../../comecar/index.html">Começar</a>
+      <a href="../../metodo/index.html">Método</a>
+      <a href="../../prompts/index.html">Prompts</a>
+      <a href="../../fontes/index.html">Fontes</a>
+      <a href="../../casos/index.html">Casos</a>
+      <a href="../../guia/index.html">Guia</a>
+      <a href="../../en/index.html">EN</a>
+    </nav>
+  </div>
+</header>
+<main id="conteudo">
+<section class="wrap doc"><blockquote>
+<p>English working edition. The Portuguese original in <code>metodo/</code> is the source of truth; this
+page keeps the same rules in a shorter form.</p>
+</blockquote>
+<h1>09 · Blocked</h1>
+<p>In real research, most hours are lost here. Not because documents do not exist, but because the digital
+road is closed — and one must distinguish <strong>&quot;the document is not digitised&quot;</strong> from <strong>&quot;the site will not let
+me in&quot;</strong>.</p>
+<p>The second is solvable. So is the first, by post.</p>
+<h2>Types of block</h2>
+<p>These are the ones found while verifying sources for this project, in December 2026. They are not
+theoretical.</p>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>How it looks</th>
+<th>Observed example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Institutional maintenance</strong></td>
+<td>Notice on the home page; missing menus</td>
+<td>The Torre do Tombo institutional site showed a notice, while search worked in DigitArq.</td>
+</tr>
+<tr>
+<td><strong>JavaScript-only viewer</strong></td>
+<td>&quot;A atualizar dados&quot;, or an empty body</td>
+<td>The Lisbon 5th Civil Registry death book viewer. See <a href="../../casos/lisboa.html">the case</a>.</td>
+</tr>
+<tr>
+<td><strong>Security challenge</strong></td>
+<td>&quot;Just a moment...&quot;, 403, &quot;enable JavaScript and cookies&quot;</td>
+<td>Ponta Delgada public library and regional archive; Lisbon digital newspaper library.</td>
+</tr>
+<tr>
+<td><strong>Old address</strong></td>
+<td>Redirect to a generic home page</td>
+<td>A district archive address that started opening the general entry.</td>
+</tr>
+<tr>
+<td><strong>Certificate or DNS failure</strong></td>
+<td>SSL error, name that does not resolve</td>
+<td><code>repositoriohistorico.pt</code> (certificate), <code>abm.madeira.gov.pt</code> (domain).</td>
+</tr>
+<tr>
+<td><strong>Paper only</strong></td>
+<td>The record has no digital representation</td>
+<td>Common in notarial series and part of the local press.</td>
+</tr>
+<tr>
+<td><strong>Not consultable</strong></td>
+<td>&quot;Comunicável, salvo os originais em mau estado de conservação&quot;</td>
+<td>Several 19th-century volumes.</td>
+</tr>
+<tr>
+<td><strong>Authentication</strong></td>
+<td>Institutional account required</td>
+<td>Reproduction request services.</td>
+</tr>
+</tbody>
+</table>
+<p>The general lesson: <strong>HTTP 200 does not prove access</strong>. A page can open and not contain the document.
+That is why this project records, for every source, the reading level reached and the check date — not
+merely whether the address answered.</p>
+<h2>The seven-rung ladder</h2>
+<p>Take one rung at a time. Stop when it works.</p>
+<ol>
+<li><strong>Alternative route in Portugal.</strong> Tombo.pt links to the current viewer; NOS Portugueses leads through
+the book; GeneaPT may have the entry indexed. Changing doors solves more than expected.</li>
+<li><strong>Web archive.</strong> <code>https://arquivo.pt/textsearch?q=&quot;term&quot;&amp;siteSearch=digitarq.arquivos.pt</code> searches
+preserved pages, and <code>https://arquivo.pt/noFrame/replay/AAAAMMDDHHMMSS/https://...</code> opens them as they
+were. Good for descriptions, cotas and old transcripts — not for images.</li>
+<li><strong>FamilySearch.</strong> Many books were filmed before any digitisation. Look for the district collection and
+the year.</li>
+<li><strong>Ask the archive.</strong> A precise email resolves what no website does. Template below.</li>
+<li><strong>Diocesan archive.</strong> For parish registers there is often a copy in the diocese, especially for older
+books.</li>
+<li><strong>In person.</strong> If the document is decisive and the branch is large, one morning at the district archive
+equals months of trial and error.</li>
+<li><strong>Record and move on.</strong> Write <code>bloqueado</code>, the date, the exact error. Then change the question. There is
+always another question.</li>
+</ol>
+<h2>The email that works</h2>
+<blockquote>
+<p><strong>Subject:</strong> Reference request — Parish of Oleiros, baptism register 1900</p>
+<p>Dear Sir or Madam,</p>
+<p>I am requesting a reference for a baptism entry I believe is held in your Archive.</p>
+<ul>
+<li><strong>Fond:</strong> Parish of Oleiros, municipality of Oleiros, district of Castelo Branco</li>
+<li><strong>Series:</strong> Baptism register, 1900</li>
+<li><strong>Reference code:</strong> <code>PT/ADCTB/PRQ/POLR08/001/00012</code></li>
+<li><strong>Cota:</strong> <code>POLR08/1/Liv12B Cx 10</code></li>
+<li><strong>Entry:</strong> no. 2, fólio 1 verso (to be confirmed)</li>
+<li><strong>Content sought:</strong> baptism of João, born 26 November 1899, son of Ana de Jesus, of the hamlet of Vale
+dos Pinheiros</li>
+</ul>
+<p>Specific questions:</p>
+<ol>
+<li>Does the entry exist in that book and fólio?</li>
+<li>Does it name the father? If so, in what words?</li>
+<li>Are there later marginal notes (death, marriage, legitimation)?</li>
+<li>Is the volume available for on-site consultation? Opening hours?</li>
+<li>If a digital reproduction exists, what is the procedure and cost?</li>
+</ol>
+<p>Thank you for your attention, and for the conservation work that made this book consultable.</p>
+</blockquote>
+<p>Five numbered questions produce five answers. A paragraph about your family produces a polite and useless
+reply. For the DGLAB network, reproduction requests go through <code>https://crav.arquivos.pt/</code>.</p>
+<h2>What to tell the assistant when blocked</h2>
+<blockquote>
+<p>This viewer does not open in automated mode. Do not guess its content. Help me write a request to the
+archive with these data: [cota, series, entry, names, dates]. Ask me for what is missing, one thing at a
+time. At the end, update the log line with <code>bloqueado</code>, the date and the reason.</p>
+</blockquote>
+<p>This turns a block into a result — and prevents the worst possible assistant behaviour: filling the gap
+with a plausible description.</p>
+<h2>When the problem is reading, not access</h2>
+<p>A volume can be available and illegible: stains, ink bleeding through, a binding that cuts the margin, a
+2007 scan at 72 dpi. Before giving up: ask the archive for a higher-resolution reproduction naming the
+fólio; look for the same act in another source (marriage qualification, process, transcript); read the next
+entry by the same hand; compare with a better-preserved book of the same period in the same parish.</p>
+<h2>What not to do</h2>
+<ul>
+<li>Do not invent a cota to &quot;fill&quot; the log.</li>
+<li>Do not copy a book description and present it as if you had read the entry.</li>
+<li>Do not circumvent technical protections with automation. If a site asks for verification, the request is
+for a person; write to the archive.</li>
+<li>Do not cite an image you did not open. If you only saw the record, cite the record and say so.</li>
+</ul>
+<h2>Method lesson</h2>
+<p>Three of the four original cases in this project tripped on a real block: a stuck viewer, a date split
+across a line break, and two inscriptions contradicting each other. In all three, the honest conclusion was
+narrower than the initial question — and in all three the log states <strong>what remains to be done</strong>. That is
+what makes the work transmissible.</p>
+</section>
+</main>
+<footer class="site">
+  <div class="wrap">
+    <div class="colunas">
+      <div>
+        <h4>Caderneta</h4>
+        <p>Nenhum nome entra na árvore sem rasto. Um método para descobrir a ascendência portuguesa com
+        o ChatGPT ou o Claude que já tem, sem chaves de API e sem custos recorrentes.</p>
+      </div>
+      <div>
+        <h4>Começar</h4>
+        <ul>
+          <li><a href="../../comecar/index.html">Em três minutos</a></li>
+          <li><a href="../../prompts/01-arranque-curto.html">Prompt curto</a></li>
+          <li><a href="../../guia/index.html">Guia completo</a></li>
+          <li><a href="../../metodo/12-roteiro.html">A primeira hora</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Projeto</h4>
+        <ul>
+          <li><a href="../../fontes/index.html">Fontes verificadas</a></li>
+          <li><a href="../../casos/index.html">Casos reais</a></li>
+          <li><a href="../../sobre/index.html">Sobre e licença</a></li>
+          <li><a href="https://github.com/TomasVSantos/genealogia-pt">GitHub</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="fine">Texto e código sob licença MIT. Imagens de arquivo citadas e não redistribuídas.
+    Inspirado no Genealogia Brasil, de jotage0410. Verificações de fontes com data de 2026.</p>
+  </div>
+</footer>
+<script src="../../assets/app.js" defer></script>
+</body>
+</html>

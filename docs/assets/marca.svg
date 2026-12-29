@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Caderneta">
+  <rect width="64" height="64" rx="10" fill="#1c3f6e"/>
+  <rect x="6" y="6" width="52" height="52" rx="7" fill="none" stroke="#f7f2e7" stroke-opacity=".55" stroke-width="1.4"/>
+  <path d="M20 14v36M20 14h24a4 4 0 0 1 4 4v24a4 4 0 0 1-4 4H20" fill="none" stroke="#f7f2e7" stroke-width="2.2" stroke-linejoin="round"/>
+  <path d="M26 24h14M26 31h14M26 38h9" stroke="#f7f2e7" stroke-opacity=".8" stroke-width="1.8" stroke-linecap="round"/>
+  <circle cx="46" cy="46" r="9" fill="#96271c"/>
+  <path d="M42 46l3 3 6-6" fill="none" stroke="#f7f2e7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

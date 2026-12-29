@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Servidor MCP · Caderneta</title>
+<meta name="description" content="Servidor MCP — método de genealogia portuguesa.">
+<meta name="theme-color" content="#1c3f6e">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Servidor MCP · Caderneta">
+<meta property="og:description" content="Servidor MCP — método de genealogia portuguesa.">
+<meta property="og:image" content="../../assets/social.png">
+<meta property="og:locale" content="pt_PT">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" hreflang="pt-PT" href="../../index.html">
+<link rel="alternate" hreflang="en" href="../../en/index.html">
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="icon" href="../../assets/marca.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="salta" href="#conteudo">Saltar para o conteúdo</a>
+<div class="azulejo" aria-hidden="true"></div>
+<header class="site">
+  <div class="wrap bar">
+    <a class="marca" href="../../index.html"><b>Caderneta</b><span>genealogia portuguesa</span></a>
+    <button class="menu-toggle" aria-expanded="false" aria-controls="menu">Menu</button>
+    <nav class="menu" id="menu" aria-label="Principal">
+      <a href="../../comecar/index.html">Começar</a>
+      <a href="../../metodo/index.html">Método</a>
+      <a href="../../prompts/index.html">Prompts</a>
+      <a href="../../fontes/index.html">Fontes</a>
+      <a href="../../casos/index.html">Casos</a>
+      <a href="../../guia/index.html">Guia</a>
+      <a href="../../en/index.html">EN</a>
+    </nav>
+  </div>
+</header>
+<main id="conteudo">
+<section class="wrap doc"><h1>Servidor MCP</h1>
+<p>Um servidor MCP de leitura, em Python, sem dependências. Expõe as fontes verificadas, os módulos do
+método e os casos como ferramentas e recursos.</p>
+<h2>Porque existe</h2>
+<p>Para um agente poder responder «que fontes tens para a Madeira?» sem que o utilizador cole um ficheiro
+de 40 KB na conversa. Nada mais. <strong>Não</strong> dá acesso aos arquivos portugueses, e não finge que dá.</p>
+<h2>Arrancar</h2>
+<pre><code class="language-bash">python integrations/mcp/genealogia_pt_mcp.py
+</code></pre>
+<p>Fica à escuta em stdio, com mensagens JSON-RPC 2.0 delimitadas por linha.</p>
+<h2>Registar num cliente</h2>
+<p>Claude Desktop (<code>claude_desktop_config.json</code>), Vibe (<code>.vibe/config.json</code>) ou qualquer cliente
+compatível:</p>
+<pre><code class="language-json">{
+  &quot;mcpServers&quot;: {
+    &quot;genealogia-pt&quot;: {
+      &quot;command&quot;: &quot;python&quot;,
+      &quot;args&quot;: [&quot;/caminho/absoluto/para/genealogia-pt/integrations/mcp/genealogia_pt_mcp.py&quot;]
+    }
+  }
+}
+</code></pre>
+<p>No Windows, use <code>python</code> ou o caminho completo do interpretador. Se o cliente não encontrar o
+repositório, verifique que o caminho é absoluto — o servidor resolve a raiz a partir da própria
+localização.</p>
+<h2>Ferramentas</h2>
+<table>
+<thead>
+<tr>
+<th>Ferramenta</th>
+<th>Argumentos</th>
+<th>Devolve</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>listar_fontes</code></td>
+<td><code>regiao?</code>, <code>nivel?</code></td>
+<td>Lista com identificador, região, nível e data.</td>
+</tr>
+<tr>
+<td><code>obter_fonte</code></td>
+<td><code>id</code></td>
+<td>Ficha completa: cobertura, pesquisa, acesso, alternativa, evidência.</td>
+</tr>
+<tr>
+<td><code>pesquisar_fontes</code></td>
+<td><code>termo</code></td>
+<td>Fontes cujo texto contém o termo.</td>
+</tr>
+<tr>
+<td><code>listar_modulos</code></td>
+<td>—</td>
+<td>Os treze módulos.</td>
+</tr>
+<tr>
+<td><code>obter_modulo</code></td>
+<td><code>slug</code></td>
+<td>Texto completo do módulo.</td>
+</tr>
+<tr>
+<td><code>listar_casos</code></td>
+<td>—</td>
+<td>Os seis casos.</td>
+</tr>
+<tr>
+<td><code>obter_caso</code></td>
+<td><code>slug</code></td>
+<td>Texto completo do caso.</td>
+</tr>
+</tbody>
+</table>
+<h2>Recursos</h2>
+<table>
+<thead>
+<tr>
+<th>URI</th>
+<th>Conteúdo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>genealogia://fontes</code></td>
+<td>Diretório completo, em JSON.</td>
+</tr>
+<tr>
+<td><code>genealogia://guia</code></td>
+<td>Guia de ficheiro único, em Markdown (requer <code>tools/build.py</code>).</td>
+</tr>
+<tr>
+<td><code>genealogia://metodo/&lt;slug&gt;</code></td>
+<td>Um módulo.</td>
+</tr>
+<tr>
+<td><code>genealogia://casos/&lt;slug&gt;</code></td>
+<td>Um caso.</td>
+</tr>
+</tbody>
+</table>
+<h2>Testar à mão</h2>
+<pre><code class="language-bash">printf '%s\n' \
+  '{&quot;jsonrpc&quot;:&quot;2.0&quot;,&quot;id&quot;:1,&quot;method&quot;:&quot;initialize&quot;,&quot;params&quot;:{}}' \
+  '{&quot;jsonrpc&quot;:&quot;2.0&quot;,&quot;id&quot;:2,&quot;method&quot;:&quot;tools/list&quot;}' \
+  '{&quot;jsonrpc&quot;:&quot;2.0&quot;,&quot;id&quot;:3,&quot;method&quot;:&quot;tools/call&quot;,&quot;params&quot;:{&quot;name&quot;:&quot;listar_fontes&quot;,&quot;arguments&quot;:{&quot;regiao&quot;:&quot;Madeira&quot;}}}' \
+  | python integrations/mcp/genealogia_pt_mcp.py
+</code></pre>
+<h2>Limites</h2>
+<ul>
+<li><strong>Só leitura.</strong> Não escreve GEDCOM nem altera ficheiros. Para gerar GEDCOM use
+<code>tools/gedcom.py</code>.</li>
+<li><strong>Sem rede.</strong> Se quiser que um agente leia uma página que exige JavaScript, o caminho continua a
+ser o utilizador abrir a página e colar o texto.</li>
+<li><strong>Versão do protocolo.</strong> <code>2025-06-18</code>. O servidor responde a <code>initialize</code> com as capacidades
+<code>tools</code> e <code>resources</code> e ignora notificações, como manda a especificação.</li>
+</ul>
+</section>
+</main>
+<footer class="site">
+  <div class="wrap">
+    <div class="colunas">
+      <div>
+        <h4>Caderneta</h4>
+        <p>Nenhum nome entra na árvore sem rasto. Um método para descobrir a ascendência portuguesa com
+        o ChatGPT ou o Claude que já tem, sem chaves de API e sem custos recorrentes.</p>
+      </div>
+      <div>
+        <h4>Começar</h4>
+        <ul>
+          <li><a href="../../comecar/index.html">Em três minutos</a></li>
+          <li><a href="../../prompts/01-arranque-curto.html">Prompt curto</a></li>
+          <li><a href="../../guia/index.html">Guia completo</a></li>
+          <li><a href="../../metodo/12-roteiro.html">A primeira hora</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Projeto</h4>
+        <ul>
+          <li><a href="../../fontes/index.html">Fontes verificadas</a></li>
+          <li><a href="../../casos/index.html">Casos reais</a></li>
+          <li><a href="../../sobre/index.html">Sobre e licença</a></li>
+          <li><a href="https://github.com/TomasVSantos/genealogia-pt">GitHub</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="fine">Texto e código sob licença MIT. Imagens de arquivo citadas e não redistribuídas.
+    Inspirado no Genealogia Brasil, de jotage0410. Verificações de fontes com data de 2026.</p>
+  </div>
+</footer>
+<script src="../../assets/app.js" defer></script>
+</body>
+</html>

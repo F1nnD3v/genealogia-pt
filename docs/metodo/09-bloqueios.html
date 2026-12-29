@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>09 · Bloqueios · Caderneta</title>
+<meta name="description" content="09 · Bloqueios — método de genealogia portuguesa.">
+<meta name="theme-color" content="#1c3f6e">
+<meta property="og:type" content="website">
+<meta property="og:title" content="09 · Bloqueios · Caderneta">
+<meta property="og:description" content="09 · Bloqueios — método de genealogia portuguesa.">
+<meta property="og:image" content="../assets/social.png">
+<meta property="og:locale" content="pt_PT">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" hreflang="pt-PT" href="../index.html">
+<link rel="alternate" hreflang="en" href="../en/index.html">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="../assets/marca.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="salta" href="#conteudo">Saltar para o conteúdo</a>
+<div class="azulejo" aria-hidden="true"></div>
+<header class="site">
+  <div class="wrap bar">
+    <a class="marca" href="../index.html"><b>Caderneta</b><span>genealogia portuguesa</span></a>
+    <button class="menu-toggle" aria-expanded="false" aria-controls="menu">Menu</button>
+    <nav class="menu" id="menu" aria-label="Principal">
+      <a href="../comecar/index.html">Começar</a>
+      <a href="../metodo/index.html">Método</a>
+      <a href="../prompts/index.html">Prompts</a>
+      <a href="../fontes/index.html">Fontes</a>
+      <a href="../casos/index.html">Casos</a>
+      <a href="../guia/index.html">Guia</a>
+      <a href="../en/index.html">EN</a>
+    </nav>
+  </div>
+</header>
+<main id="conteudo">
+<section class="wrap doc"><h1>09 · Bloqueios</h1>
+<p>Numa investigação real, a maior parte das horas perde-se aqui. Não porque os documentos não
+existam, mas porque o caminho digital está fechado — e é preciso saber distinguir <strong>«o documento
+não está digitalizado»</strong> de <strong>«o sítio não me deixa entrar»</strong>.</p>
+<p>A segunda situação resolve-se. A primeira também, por correio.</p>
+<h2>Tipos de bloqueio</h2>
+<p>Estes são os que encontrámos a verificar fontes para este projecto, em Dezembro de 2026. Não são
+teóricos.</p>
+<table>
+<thead>
+<tr>
+<th>Tipo</th>
+<th>Como se reconhece</th>
+<th>Exemplo observado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Manutenção institucional</strong></td>
+<td>Aviso na página inicial; menu ausente</td>
+<td>O sítio institucional da Torre do Tombo apresentou aviso, com a pesquisa a funcionar no DigitArq.</td>
+</tr>
+<tr>
+<td><strong>Visualizador dependente de JavaScript</strong></td>
+<td>Página com «A atualizar dados» ou corpo vazio; o texto do documento não aparece</td>
+<td>O visualizador do livro de óbitos da 5.ª Conservatória de Lisboa. Ver <a href="../casos/lisboa.html">caso</a>.</td>
+</tr>
+<tr>
+<td><strong>Desafio de segurança</strong></td>
+<td>«Just a moment…», 403, «enable JavaScript and cookies»</td>
+<td>Biblioteca Pública e Arquivo Regional de Ponta Delgada; Hemeroteca Digital de Lisboa.</td>
+</tr>
+<tr>
+<td><strong>Endereço antigo</strong></td>
+<td>Redireccionamento para a página inicial genérica</td>
+<td>Um endereço de arquivo distrital que passou a abrir a entrada geral.</td>
+</tr>
+<tr>
+<td><strong>Certificado ou DNS inválido</strong></td>
+<td>Erro de certificado SSL, nome que não resolve</td>
+<td><code>repositoriohistorico.pt</code> (certificado), <code>abm.madeira.gov.pt</code> (domínio).</td>
+</tr>
+<tr>
+<td><strong>Só em papel</strong></td>
+<td>A ficha não tem representação digital</td>
+<td>Comum em séries notariais e em parte da imprensa local.</td>
+</tr>
+<tr>
+<td><strong>Não comunicável</strong></td>
+<td>«Comunicável, salvo os originais em mau estado de conservação»</td>
+<td>Vários volumes do século XIX.</td>
+</tr>
+<tr>
+<td><strong>Autenticação</strong></td>
+<td>Pedido de conta institucional</td>
+<td>Serviços de pedido de reprodução.</td>
+</tr>
+</tbody>
+</table>
+<p>A lição geral: <strong>um código 200 não prova acesso</strong>. Uma página pode abrir e não conter o documento.
+Foi por isso que este projecto passou a registar, para cada fonte, o nível de leitura alcançado e a
+data da verificação — e não apenas se o endereço responde.</p>
+<h2>A escada dos sete degraus</h2>
+<p>Desça um degrau de cada vez. Pare quando funcionar.</p>
+<ol>
+<li><strong>Rota alternativa em Portugal.</strong> O Tombo.pt liga ao visualizador actual; o NÓS Portugueses
+conduz pelo livro; o GeneaPT pode ter o assento indexado. Mudar de porta resolve mais do que
+se espera.</li>
+<li><strong>Arquivo web.</strong> <code>https://arquivo.pt/textsearch?q=%22termo%22&amp;siteSearch=digitarq.arquivos.pt</code>
+procura no texto de páginas preservadas. E
+<code>https://arquivo.pt/noFrame/replay/AAAAMMDDHHMMSS/https://…</code> abre a página como estava. Serve
+para ler descrições, cotas e, às vezes, transcrições antigas — não para ver imagens.</li>
+<li><strong>FamilySearch.</strong> Muitos livros foram microfilmados antes de qualquer digitalização. Procure a
+colecção do distrito e o ano. Registo gratuito.</li>
+<li><strong>Pedido ao arquivo.</strong> Um email bem escrito resolve o que nenhum sítio resolve. Modelo abaixo.</li>
+<li><strong>Arquivo diocesano ou mitra.</strong> Para assentos paroquiais, há muitas vezes uma cópia na diocese,
+sobretudo para os livros mais antigos.</li>
+<li><strong>Presencial.</strong> Se o documento é decisivo e o ramo é grande, uma manhã no arquivo distrital
+equivale a meses de tentativa e erro.</li>
+<li><strong>Registar e seguir.</strong> Se nada funcionar, escreva no diário: <code>bloqueado</code>, a data, o erro exacto.
+Depois mude de pergunta. Há sempre outra pergunta possível.</li>
+</ol>
+<h2>O email que funciona</h2>
+<p>A diferença entre uma resposta e o silêncio está na precisão. Um arquivo recebe dezenas de pedidos
+vagos; responde primeiro aos que consegue satisfazer sem investigação.</p>
+<blockquote>
+<p><strong>Assunto:</strong> Pedido de referência — Paróquia de Oleiros, livro de baptismos de 1900</p>
+<p>Exmos. Senhores,</p>
+<p>Solicito a V. referência sobre um assento de batismo que penso encontrar-se nesse Arquivo.</p>
+<ul>
+<li><strong>Fundo:</strong> Paróquia de Oleiros, concelho de Oleiros, distrito de Castelo Branco</li>
+<li><strong>Série:</strong> Livro de registo de baptismos, 1900</li>
+<li><strong>Código de referência:</strong> <code>PT/ADCTB/PRQ/POLR08/001/00012</code></li>
+<li><strong>Cota:</strong> <code>POLR08/1/Liv12B Cx 10</code></li>
+<li><strong>Assento:</strong> n.º 2, fólio 1 verso (a confirmar)</li>
+<li><strong>Conteúdo procurado:</strong> batismo de João, nascido a 26 de Novembro de 1899, filho de Ana de
+Jesus, do lugar de Vale dos Pinheiros</li>
+</ul>
+<p>Perguntas concretas:</p>
+<ol>
+<li>O assento existe nesse livro e nesse fólio?</li>
+<li>O assento nomeia o pai? Em caso afirmativo, com que palavras?</li>
+<li>Existe algum averbamento posterior (óbito, casamento, legitimação)?</li>
+<li>Sendo o volume de 1900, está disponível para consulta presencial? Em que horário?</li>
+<li>Caso disponham de reprodução digital, qual o procedimento e o custo?</li>
+</ol>
+<p>Agradeço a atenção e o trabalho de conservação que tornou este livro consultável.</p>
+<p>Com os melhores cumprimentos,
+[nome, localidade, contacto]</p>
+</blockquote>
+<p>Cinco perguntas numeradas produzem cinco respostas. Um parágrafo a contar a história da família
+produz uma resposta educada e inútil.</p>
+<p>Para a rede DGLAB, os pedidos de reprodução fazem-se em <code>https://crav.arquivos.pt/</code>.</p>
+<h2>O que dizer ao assistente quando está bloqueado</h2>
+<blockquote>
+<p>Este visualizador não abre em modo automatizado. Não tentes adivinhar o conteúdo. Ajuda-me a
+escrever um pedido ao arquivo com estes dados: [cota, série, assento, nomes, datas]. Pergunta-me
+o que faltar, uma coisa de cada vez. No fim, actualiza a linha do diário com <code>bloqueado</code>, a data
+e o motivo.</p>
+</blockquote>
+<p>Isto transforma um bloqueio num resultado. E impede o pior comportamento possível de um assistente:
+preencher a lacuna com uma descrição plausível.</p>
+<h2>Quando o problema é a leitura, não o acesso</h2>
+<p>Um volume pode estar disponível e ser ilegível: mancha, tinta a transbordar, encadernação que corta
+a margem, digitalização de 2007 a 72 dpi. Antes de desistir:</p>
+<ul>
+<li>peça ao arquivo uma reprodução em resolução superior, indicando o fólio;</li>
+<li>procure o mesmo ato noutra fonte: habilitação matrimonial, processo de casamento, traslado;</li>
+<li>leia o assento seguinte, escrito pela mesma mão;</li>
+<li>compare com um livro do mesmo período na mesma paróquia, que muitas vezes está em melhor estado.</li>
+</ul>
+<h2>O que não fazer</h2>
+<ul>
+<li>Não inventar uma cota para «preencher» o diário.</li>
+<li>Não copiar a descrição de um livro e apresentá-la como se tivesse lido o assento.</li>
+<li>Não contornar protecções técnicas com automatismos. Se um sítio pede verificação, o pedido é para
+uma pessoa; escreva ao arquivo.</li>
+<li>Não citar uma imagem que não abriu. Se só viu a ficha, cite a ficha e diga isso mesmo.</li>
+</ul>
+<h2>Lição de método</h2>
+<p>Três dos quatro casos deste projecto tropeçaram num bloqueio real: um visualizador parado, uma
+notícia com a data repartida no fim da linha, e duas inscrições que se contradizem. Nos três, a
+conclusão honesta foi mais estreita do que a pergunta inicial — e nos três ficou escrito <strong>o que
+falta fazer</strong>. É isso que torna o trabalho transmissível.</p>
+<h2>Próximo passo</h2>
+<p>Se o ramo desapareceu do país, o bloqueio muda de natureza. <a href="10-emigrantes.html">10 · Emigrantes</a>.</p>
+</section>
+</main>
+<footer class="site">
+  <div class="wrap">
+    <div class="colunas">
+      <div>
+        <h4>Caderneta</h4>
+        <p>Nenhum nome entra na árvore sem rasto. Um método para descobrir a ascendência portuguesa com
+        o ChatGPT ou o Claude que já tem, sem chaves de API e sem custos recorrentes.</p>
+      </div>
+      <div>
+        <h4>Começar</h4>
+        <ul>
+          <li><a href="../comecar/index.html">Em três minutos</a></li>
+          <li><a href="../prompts/01-arranque-curto.html">Prompt curto</a></li>
+          <li><a href="../guia/index.html">Guia completo</a></li>
+          <li><a href="../metodo/12-roteiro.html">A primeira hora</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Projeto</h4>
+        <ul>
+          <li><a href="../fontes/index.html">Fontes verificadas</a></li>
+          <li><a href="../casos/index.html">Casos reais</a></li>
+          <li><a href="../sobre/index.html">Sobre e licença</a></li>
+          <li><a href="https://github.com/TomasVSantos/genealogia-pt">GitHub</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="fine">Texto e código sob licença MIT. Imagens de arquivo citadas e não redistribuídas.
+    Inspirado no Genealogia Brasil, de jotage0410. Verificações de fontes com data de 2026.</p>
+  </div>
+</footer>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>07 · Árvore e GEDCOM · Caderneta</title>
+<meta name="description" content="07 · Árvore e GEDCOM — método de genealogia portuguesa.">
+<meta name="theme-color" content="#1c3f6e">
+<meta property="og:type" content="website">
+<meta property="og:title" content="07 · Árvore e GEDCOM · Caderneta">
+<meta property="og:description" content="07 · Árvore e GEDCOM — método de genealogia portuguesa.">
+<meta property="og:image" content="../assets/social.png">
+<meta property="og:locale" content="pt_PT">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" hreflang="pt-PT" href="../index.html">
+<link rel="alternate" hreflang="en" href="../en/index.html">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="../assets/marca.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="salta" href="#conteudo">Saltar para o conteúdo</a>
+<div class="azulejo" aria-hidden="true"></div>
+<header class="site">
+  <div class="wrap bar">
+    <a class="marca" href="../index.html"><b>Caderneta</b><span>genealogia portuguesa</span></a>
+    <button class="menu-toggle" aria-expanded="false" aria-controls="menu">Menu</button>
+    <nav class="menu" id="menu" aria-label="Principal">
+      <a href="../comecar/index.html">Começar</a>
+      <a href="../metodo/index.html">Método</a>
+      <a href="../prompts/index.html">Prompts</a>
+      <a href="../fontes/index.html">Fontes</a>
+      <a href="../casos/index.html">Casos</a>
+      <a href="../guia/index.html">Guia</a>
+      <a href="../en/index.html">EN</a>
+    </nav>
+  </div>
+</header>
+<main id="conteudo">
+<section class="wrap doc"><h1>07 · Árvore e GEDCOM</h1>
+<p>A árvore é o resultado; o diário é o processo. Não os misture. Uma árvore só deve conter o que
+está documentado ou provável — as hipóteses ficam na lista de pistas, à espera.</p>
+<h2>O que é uma ficha de pessoa</h2>
+<p>Um registo mínimo, em texto, que responde a tudo:</p>
+<pre><code>P-0012
+Nome: João (apelido de adulto desconhecido)
+Nascimento: 26/11/1899, cerca de — data de nascimento declarada no assento
+Batismo: 15/01/1900, Oleiros, Castelo Branco
+Mãe: Ana de Jesus (P-0013)
+Pai: não nomeado no assento
+Estado: documentado (batismo), hipótese (ligação ao óbito de 1981)
+Fontes: F-oleiros-1900-02
+</code></pre>
+<p>Duas escolhas que poupam anos:</p>
+<ul>
+<li><strong>O campo «Estado» não é decorativo.</strong> É o que impede que uma hipótese se torne facto por ter
+sido copiada cinco vezes.</li>
+<li><strong>O nome deve ser o do documento.</strong> O apelido de uso vai para uma nota. Um dia vai precisar de
+encontrar «Anna de Jesus» e não «Ana de Jesus».</li>
+</ul>
+<h2>Do diário à árvore</h2>
+<p>Faça isto em três passos, e não ao contrário:</p>
+<ol>
+<li><strong>Reúna os factos documentados</strong> do diário. Cada um tem uma citação.</li>
+<li><strong>Ligue-os</strong> só quando a ligação está no documento (filiação, casamento, óbito com filiação).</li>
+<li><strong>Deixe de fora</strong> o que não tem ligação documentada. Vai doer. É o que torna a árvore fiável.</li>
+</ol>
+<h2>GEDCOM, em cinco minutos</h2>
+<p>GEDCOM é o formato que praticamente todos os programas de genealogia sabem ler e escrever. A
+versão mais compatível é a <strong>5.5.1</strong>, de 1999, e é a que deve usar.</p>
+<p>A estrutura é simples: linhas com um número de nível, uma etiqueta, e um valor.</p>
+<pre><code>0 HEAD
+1 CHAR UTF-8
+1 GEDC
+2 VERS 5.5.1
+0 @P1@ INDI
+1 NAME João /de Jesus/
+1 SEX M
+1 BIRT
+2 DATE 26 NOV 1899
+2 PLAC Oleiros, Castelo Branco, Portugal
+1 BAPM
+2 DATE 15 JAN 1900
+2 PLAC Oleiros, Castelo Branco, Portugal
+1 FAMC @F1@
+0 @P2@ INDI
+1 NAME Ana /de Jesus/
+1 SEX F
+1 FAMS @F1@
+0 @F1@ FAM
+1 CHIL @P1@
+1 WIFE @P2@
+0 TRLR
+</code></pre>
+<p>O que isto diz: um rapaz chamado João, nascido e batizado em Oleiros, filho de Ana de Jesus. Não há
+pai porque o assento não o nomeia — e é assim que deve ser. <strong>Um GEDCOM honesto tem buracos.</strong></p>
+<p>Etiquetas que vai usar:</p>
+<table>
+<thead>
+<tr>
+<th>Etiqueta</th>
+<th>Significa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>INDI</code></td>
+<td>Indivíduo</td>
+</tr>
+<tr>
+<td><code>FAM</code></td>
+<td>Família (casal e filhos)</td>
+</tr>
+<tr>
+<td><code>NAME</code></td>
+<td>Nome, com o apelido entre barras: <code>João /Ferreira/</code></td>
+</tr>
+<tr>
+<td><code>BIRT</code> / <code>BAPM</code> / <code>DEAT</code> / <code>BURI</code></td>
+<td>Nascimento, batismo, óbito, sepultura</td>
+</tr>
+<tr>
+<td><code>MARR</code> / <code>DIV</code></td>
+<td>Casamento, divórcio</td>
+</tr>
+<tr>
+<td><code>DATE</code> / <code>PLAC</code></td>
+<td>Data e lugar de um evento</td>
+</tr>
+<tr>
+<td><code>FAMC</code> / <code>FAMS</code></td>
+<td>Família como filho / como cônjuge</td>
+</tr>
+<tr>
+<td><code>SOUR</code> + <code>PAGE</code></td>
+<td>Fonte e local exacto dentro dela</td>
+</tr>
+<tr>
+<td><code>NOTE</code></td>
+<td>Nota livre</td>
+</tr>
+<tr>
+<td><code>CHAR UTF-8</code></td>
+<td>Codificação. Sem esta linha, os acentos corrompem.</td>
+</tr>
+</tbody>
+</table>
+<h2>Datas: como não mentir num campo de data</h2>
+<p>O GEDCOM tem modificadores, e usá-los é a diferença entre uma árvore rigorosa e uma inventada.</p>
+<table>
+<thead>
+<tr>
+<th>Situação</th>
+<th>Escreva</th>
+<th>Porquê</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Leu a data no documento</td>
+<td><code>2 DATE 15 JAN 1900</code></td>
+<td>Data exacta, documentada.</td>
+</tr>
+<tr>
+<td>Calculou a partir da idade</td>
+<td><code>2 DATE ABT 1866</code></td>
+<td>Aproximada.</td>
+</tr>
+<tr>
+<td>Só sabe que é antes de</td>
+<td><code>2 DATE BEF 1911</code></td>
+<td>Limite superior.</td>
+</tr>
+<tr>
+<td>Só sabe que é depois de</td>
+<td><code>2 DATE AFT 1893</code></td>
+<td>Limite inferior.</td>
+</tr>
+<tr>
+<td>Intervalo conhecido</td>
+<td><code>2 DATE BET 1893 AND 1895</code></td>
+<td>Faixa.</td>
+</tr>
+</tbody>
+</table>
+<p>Nunca escreva uma data exacta que não leu. Um <code>ABT 1866</code> é informação; um <code>12 MAR 1866</code> inventado
+é lixo que se propaga para sempre.</p>
+<h2>Lugares: uma convenção só</h2>
+<p>Escolha uma ordem e nunca a mude. A nossa é do mais pequeno para o maior:</p>
+<pre><code>Lugar, Freguesia, Concelho, Distrito, Portugal
+</code></pre>
+<p>Exemplo: <code>Vale dos Pinheiros, Oleiros, Oleiros, Castelo Branco, Portugal</code>. Se o documento só diz
+«Oleiros», escreva <code>Oleiros, Castelo Branco, Portugal</code> e não invente o lugar.</p>
+<h2>Fontes dentro do GEDCOM</h2>
+<p>Cada facto documentado deve levar a sua fonte, com o local exacto:</p>
+<pre><code>1 BAPM
+2 DATE 15 JAN 1900
+2 PLAC Oleiros, Castelo Branco, Portugal
+2 SOUR @S1@
+3 PAGE fl. 1v, assento n.º 2
+0 @S1@ SOUR
+1 TITL Livro de registo de baptismos de 1900, Paróquia de Oleiros
+1 AUTH Arquivo Distrital de Castelo Branco
+1 PUBL PT/ADCTB/PRQ/POLR08/001/00012
+1 NOTE Imagem: https://digitarq.arquivos.pt/api/rdigital/dissemination?fileId=39126217 (consultado em 29/12/2026).
+</code></pre>
+<p>É mais trabalho. É também a única forma de, dentro de dez anos, alguém poder verificar uma linha da
+sua árvore sem lhe telefonar.</p>
+<h2>Pedir a um assistente</h2>
+<p>O prompt que funciona:</p>
+<blockquote>
+<p>Converte esta lista de pessoas e eventos num GEDCOM 5.5.1 válido. Regras: <code>0 HEAD</code> com
+<code>1 CHAR UTF-8</code> e <code>1 GEDC / 2 VERS 5.5.1</code>, identificadores <code>@P1@</code>, <code>@F1@</code>, <code>0 TRLR</code> no fim.
+Usa <code>ABT</code> para datas calculadas e não acrescentes nenhuma data que não esteja na minha lista.
+Onde falta o pai, não cries um pai. No fim, diz-me quantos indivíduos e quantas famílias
+escreveste, e lista as pessoas com filiação incompleta.</p>
+</blockquote>
+<p>A última frase é o controlo de qualidade. Se o assistente disser «18 indivíduos» e você contou 17,
+há um fantasma.</p>
+<p>Depois valide. Programas gratuitos que abrem GEDCOM: <strong>Gramps</strong> (Windows, Mac, Linux), e a
+importação de qualquer programa comercial. Se o ficheiro abrir sem avisos e as pessoas aparecerem
+ligadas, está bom. Neste repositório, <code>tools/gedcom.py</code> gera e valida GEDCOM a partir do formato
+de exemplo em <a href="../exemplos/familia.json"><code>../exemplos/familia.json</code></a>.</p>
+<h2>Árvore versus história de família</h2>
+<p>Duas coisas diferentes, ambas úteis:</p>
+<ul>
+<li><strong>A árvore</strong> responde a «quem». É estrutura, datas, ligações.</li>
+<li><strong>A história</strong> responde a «como». É o ofício, a aldeia, a emigração, a casa, a doença, a
+herança.</li>
+</ul>
+<p>O método produz as duas. A árvore sem história é uma lista; a história sem árvore é um conto. E a
+história é o que a sua mãe vai querer ler.</p>
+<h2>Próximo passo</h2>
+<p>Antes de partilhar seja o que for, leia <a href="08-privacidade.html">08 · Privacidade</a>. Uma árvore publicada
+com pessoas vivas é irreversível.</p>
+</section>
+</main>
+<footer class="site">
+  <div class="wrap">
+    <div class="colunas">
+      <div>
+        <h4>Caderneta</h4>
+        <p>Nenhum nome entra na árvore sem rasto. Um método para descobrir a ascendência portuguesa com
+        o ChatGPT ou o Claude que já tem, sem chaves de API e sem custos recorrentes.</p>
+      </div>
+      <div>
+        <h4>Começar</h4>
+        <ul>
+          <li><a href="../comecar/index.html">Em três minutos</a></li>
+          <li><a href="../prompts/01-arranque-curto.html">Prompt curto</a></li>
+          <li><a href="../guia/index.html">Guia completo</a></li>
+          <li><a href="../metodo/12-roteiro.html">A primeira hora</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Projeto</h4>
+        <ul>
+          <li><a href="../fontes/index.html">Fontes verificadas</a></li>
+          <li><a href="../casos/index.html">Casos reais</a></li>
+          <li><a href="../sobre/index.html">Sobre e licença</a></li>
+          <li><a href="https://github.com/TomasVSantos/genealogia-pt">GitHub</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="fine">Texto e código sob licença MIT. Imagens de arquivo citadas e não redistribuídas.
+    Inspirado no Genealogia Brasil, de jotage0410. Verificações de fontes com data de 2026.</p>
+  </div>
+</footer>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

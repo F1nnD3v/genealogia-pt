@@ -1,0 +1,105 @@
+{
+  "titulo": "Duas famílias de exemplo, sem ligação entre si: uma com filiação documentada por índice, outra com pai não nomeado no assento.",
+  "fontes": [
+    {
+      "id": "1",
+      "titulo": "Assentos de baptismos de 1875, Paróquia de Monção (Santa Maria dos Anjos)",
+      "autor": "Arquivo Distrital de Viana do Castelo",
+      "publicacao": "PT/ADVCT/PRQ/PMNC17/001/00026/000018",
+      "nota": "Assento n.º 18/1875. Dados lidos na ficha do GeneaPT, https://paroquiais.genea.pt/pt/ato/ae2xqs1waqw6a/ (consultado em 2026-12-29). Nível: registo. Imagem não lida."
+    },
+    {
+      "id": "2",
+      "titulo": "Livro de registo de baptismos de 1900, Paróquia de Oleiros",
+      "autor": "Arquivo Distrital de Castelo Branco",
+      "publicacao": "PT/ADCTB/PRQ/POLR08/001/00012",
+      "nota": "Cota POLR08/1/Liv12B Cx 10. Assento n.º 2, fl. 1v. Imagem: https://digitarq.arquivos.pt/api/rdigital/dissemination?fileId=39126217 (consultado em 2026-12-29). Nível: imagem."
+    }
+  ],
+  "pessoas": [
+    {
+      "id": "P-0001",
+      "nome": "Manuel Augusto",
+      "apelido": "Crespo",
+      "sexo": "M",
+      "eventos": [
+        {
+          "tipo": "nascimento",
+          "gedcom": "BIRT",
+          "data": "1875-03-20",
+          "qualificador": "exata",
+          "lugar": "Monção, Viana do Castelo, Portugal",
+          "fonte": "1"
+        },
+        {
+          "tipo": "batismo",
+          "gedcom": "BAPM",
+          "data": "1875-03-27",
+          "qualificador": "exata",
+          "lugar": "Santa Maria dos Anjos, Monção, Viana do Castelo, Portugal",
+          "fonte": "1",
+          "pagina": "assento n.º 18/1875"
+        }
+      ]
+    },
+    {
+      "id": "P-0002",
+      "nome": "Luciano António",
+      "apelido": "Crespo",
+      "sexo": "M",
+      "eventos": []
+    },
+    {
+      "id": "P-0003",
+      "nome": "Maria do Carmo",
+      "apelido": "da Cruz",
+      "sexo": "F",
+      "eventos": []
+    },
+    {
+      "id": "P-0004",
+      "nome": "João",
+      "sexo": "M",
+      "eventos": [
+        {
+          "tipo": "nascimento",
+          "gedcom": "BIRT",
+          "data": "26/11/1899",
+          "qualificador": "exata",
+          "lugar": "Vale dos Pinheiros, Oleiros, Castelo Branco, Portugal",
+          "fonte": "2",
+          "pagina": "fl. 1v, assento n.º 2"
+        },
+        {
+          "tipo": "batismo",
+          "gedcom": "BAPM",
+          "data": "15/01/1900",
+          "qualificador": "exata",
+          "lugar": "Oleiros, Castelo Branco, Portugal",
+          "fonte": "2",
+          "pagina": "fl. 1v, assento n.º 2"
+        }
+      ]
+    },
+    {
+      "id": "P-0005",
+      "nome": "Ana",
+      "apelido": "de Jesus",
+      "sexo": "F",
+      "eventos": []
+    }
+  ],
+  "familias": [
+    {
+      "id": "F-0001",
+      "marido_id": "P-0002",
+      "mulher_id": "P-0003",
+      "filhos": ["P-0001"]
+    },
+    {
+      "id": "F-0002",
+      "mulher_id": "P-0005",
+      "filhos": ["P-0004"]
+    }
+  ]
+}

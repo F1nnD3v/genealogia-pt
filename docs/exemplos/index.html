@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exemplos · Caderneta</title>
+<meta name="description" content="Exemplos — método de genealogia portuguesa.">
+<meta name="theme-color" content="#1c3f6e">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Exemplos · Caderneta">
+<meta property="og:description" content="Exemplos — método de genealogia portuguesa.">
+<meta property="og:image" content="../assets/social.png">
+<meta property="og:locale" content="pt_PT">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" hreflang="pt-PT" href="../index.html">
+<link rel="alternate" hreflang="en" href="../en/index.html">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="../assets/marca.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="salta" href="#conteudo">Saltar para o conteúdo</a>
+<div class="azulejo" aria-hidden="true"></div>
+<header class="site">
+  <div class="wrap bar">
+    <a class="marca" href="../index.html"><b>Caderneta</b><span>genealogia portuguesa</span></a>
+    <button class="menu-toggle" aria-expanded="false" aria-controls="menu">Menu</button>
+    <nav class="menu" id="menu" aria-label="Principal">
+      <a href="../comecar/index.html">Começar</a>
+      <a href="../metodo/index.html">Método</a>
+      <a href="../prompts/index.html">Prompts</a>
+      <a href="../fontes/index.html">Fontes</a>
+      <a href="../casos/index.html">Casos</a>
+      <a href="../guia/index.html">Guia</a>
+      <a href="../en/index.html">EN</a>
+    </nav>
+  </div>
+</header>
+<main id="conteudo">
+<section class="wrap doc"><h1>Exemplos</h1>
+<p>Ficheiros prontos a copiar. Servem para não inventar formatos.</p>
+<table>
+<thead>
+<tr>
+<th>Ficheiro</th>
+<th>O que é</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="familia.json"><code>familia.json</code></a></td>
+<td>Duas famílias de exemplo, com fontes. Entrada do gerador de GEDCOM.</td>
+</tr>
+<tr>
+<td><a href="familia.ged"><code>familia.ged</code></a></td>
+<td>O GEDCOM 5.5.1 gerado a partir do ficheiro acima.</td>
+</tr>
+<tr>
+<td><a href="transcricao.html"><code>transcricao.md</code></a></td>
+<td>Modelo de ficha de transcrição de um assento.</td>
+</tr>
+<tr>
+<td><a href="diario.html"><code>diario.md</code></a></td>
+<td>Modelo de diário de pesquisa, com linhas reais.</td>
+</tr>
+<tr>
+<td><a href="citacao.html"><code>citacao.md</code></a></td>
+<td>Modelos de citação, do estilo curto ao completo.</td>
+</tr>
+</tbody>
+</table>
+<h2>Regerar o GEDCOM</h2>
+<pre><code class="language-bash">python tools/gedcom.py exemplos/familia.json
+</code></pre>
+<p>O comando valida o JSON, escreve <code>exemplos/familia.ged</code> e falha se houver identificadores repetidos,
+referências a pessoas inexistentes, ou datas que não consegue converter. É de propósito: um GEDCOM que
+importa sem avisos é melhor do que um que parece bem e perde gente.</p>
+<h2>Porque estes exemplos são pequenos</h2>
+<p>Um exemplo com trinta pessoas não se lê. Estes têm cinco pessoas e duas famílias, e mostram as duas
+situações que interessam:</p>
+<ol>
+<li><strong>Filiação documentada por índice</strong> — Manuel Augusto Crespo, filho de Luciano António Crespo e Maria
+do Carmo da Cruz. Nível de leitura: <code>registo</code>. A imagem não foi lida.</li>
+<li><strong>Pai não nomeado</strong> — João, filho de Ana de Jesus, sem pai no assento. A família <code>F-0002</code> tem só
+mulher e filho, e é assim que deve ficar.</li>
+</ol>
+<p>O segundo caso é o teste mais importante do gerador: se ele inventar um pai para preencher a família,
+está errado.</p>
+</section>
+</main>
+<footer class="site">
+  <div class="wrap">
+    <div class="colunas">
+      <div>
+        <h4>Caderneta</h4>
+        <p>Nenhum nome entra na árvore sem rasto. Um método para descobrir a ascendência portuguesa com
+        o ChatGPT ou o Claude que já tem, sem chaves de API e sem custos recorrentes.</p>
+      </div>
+      <div>
+        <h4>Começar</h4>
+        <ul>
+          <li><a href="../comecar/index.html">Em três minutos</a></li>
+          <li><a href="../prompts/01-arranque-curto.html">Prompt curto</a></li>
+          <li><a href="../guia/index.html">Guia completo</a></li>
+          <li><a href="../metodo/12-roteiro.html">A primeira hora</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Projeto</h4>
+        <ul>
+          <li><a href="../fontes/index.html">Fontes verificadas</a></li>
+          <li><a href="../casos/index.html">Casos reais</a></li>
+          <li><a href="../sobre/index.html">Sobre e licença</a></li>
+          <li><a href="https://github.com/TomasVSantos/genealogia-pt">GitHub</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="fine">Texto e código sob licença MIT. Imagens de arquivo citadas e não redistribuídas.
+    Inspirado no Genealogia Brasil, de jotage0410. Verificações de fontes com data de 2026.</p>
+  </div>
+</footer>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

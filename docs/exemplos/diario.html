@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modelo de diário · Caderneta</title>
+<meta name="description" content="Modelo de diário — método de genealogia portuguesa.">
+<meta name="theme-color" content="#1c3f6e">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Modelo de diário · Caderneta">
+<meta property="og:description" content="Modelo de diário — método de genealogia portuguesa.">
+<meta property="og:image" content="../assets/social.png">
+<meta property="og:locale" content="pt_PT">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" hreflang="pt-PT" href="../index.html">
+<link rel="alternate" hreflang="en" href="../en/index.html">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="../assets/marca.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="salta" href="#conteudo">Saltar para o conteúdo</a>
+<div class="azulejo" aria-hidden="true"></div>
+<header class="site">
+  <div class="wrap bar">
+    <a class="marca" href="../index.html"><b>Caderneta</b><span>genealogia portuguesa</span></a>
+    <button class="menu-toggle" aria-expanded="false" aria-controls="menu">Menu</button>
+    <nav class="menu" id="menu" aria-label="Principal">
+      <a href="../comecar/index.html">Começar</a>
+      <a href="../metodo/index.html">Método</a>
+      <a href="../prompts/index.html">Prompts</a>
+      <a href="../fontes/index.html">Fontes</a>
+      <a href="../casos/index.html">Casos</a>
+      <a href="../guia/index.html">Guia</a>
+      <a href="../en/index.html">EN</a>
+    </nav>
+  </div>
+</header>
+<main id="conteudo">
+<section class="wrap doc"><h1>Modelo de diário</h1>
+<p>Uma linha por consulta, incluindo as que não deram nada. As linhas abaixo são reais, tiradas dos casos
+deste repositório.</p>
+<pre><code class="language-markdown">| data | linha | pergunta | onde | nível | resultado | próximo |
+| --- | --- | --- | --- | --- | --- | --- |
+| 2026-12-29 | oleiros | batismos 1900 | PT/ADCTB/PRQ/POLR08/001/00012 | imagem | fl.1v assento 2: João, n. 26/11/1899, mãe Ana de Jesus, Vale dos Pinheiros | óbito 1981 em Mosteiro |
+| 2026-12-29 | oleiros | batismos 1900 | mesma imagem, fl.2 | imagem | assento 3: João, n. 14/10/1899, margem diz Oleiros, mãe diferente | descartado: não é o de Vale dos Pinheiros |
+| 2026-12-29 | moncao | batismos 1875 | geneapt /ato/aqa6v2wab0dsb | registo | Manuel Inácio, n.18/02, b.21/02, pais António Barreiro e Rita Inácia | ver imagem no Digitarq |
+| 2026-12-29 | moncao | batismos 1875 | geneapt /ato/ae2xqs1waqw6a | registo | Manuel Augusto, n.20/03, b.27/03, pais Luciano Crespo e Maria do Carmo | comparar com o casamento do adulto |
+| 2026-12-29 | moncao | casamento do Manuel adulto | — | nada | não pesquisado | perguntar à avó em que ano casou |
+| 2026-12-29 | lisboa | óbito de Fernando Pessoa | digitarq 5b59b684abce4e31aa68df2a2e64e7d6 | bloqueado | visualizador em «A atualizar dados»; livro localizado, assento não lido | pedir referência por email ou tentar noutra rede |
+| 2026-12-29 | emigrantes | passaporte de Manuel Rodrigues | PT/TT/AC/GCL/H-D/001/0009/00001 | catálogo | requerente Manuel Rodrigues, destino Ilha de São Tomé, passaporte 447 MM, 1871-01-02 | confirmar no acto antes de qualquer conclusão |
+</code></pre>
+<h2>Regras</h2>
+<ul>
+<li><strong>Sete campos</strong>, sempre na mesma ordem.</li>
+<li><strong><code>nível</code></strong> usa a escala do método: <code>imagem</code>, <code>registo</code>, <code>catálogo</code>, <code>informação</code>, <code>bloqueado</code>, <code>nada</code>.</li>
+<li><strong><code>próximo</code></strong> nunca fica vazio. É o que faz a sessão seguinte existir.</li>
+<li><strong><code>nada</code></strong> e <strong><code>não pesquisado</code></strong> são resultados. Registam uma decisão.</li>
+<li>A linha regista <strong>factos</strong>, não interpretações. «Mãe Ana de Jesus» é facto; «provavelmente órfão» é
+conversa.</li>
+</ul>
+<h2>Versão CSV</h2>
+<p>Para folha de cálculo:</p>
+<pre><code class="language-csv">data,linha,pergunta,onde,nivel,resultado,proximo
+2026-12-29,oleiros,batismos 1900,PT/ADCTB/PRQ/POLR08/001/00012,imagem,&quot;fl.1v assento 2: João, n. 26/11/1899, mãe Ana de Jesus&quot;,óbito 1981 em Mosteiro
+</code></pre>
+<h2>No fim de cada sessão</h2>
+<p>Peça ao assistente o resumo em três partes — documentado, hipótese, próximas três perguntas — e cole as
+linhas novas no ficheiro. Sem isto, a investigação recomeça do zero em cada conversa.</p>
+</section>
+</main>
+<footer class="site">
+  <div class="wrap">
+    <div class="colunas">
+      <div>
+        <h4>Caderneta</h4>
+        <p>Nenhum nome entra na árvore sem rasto. Um método para descobrir a ascendência portuguesa com
+        o ChatGPT ou o Claude que já tem, sem chaves de API e sem custos recorrentes.</p>
+      </div>
+      <div>
+        <h4>Começar</h4>
+        <ul>
+          <li><a href="../comecar/index.html">Em três minutos</a></li>
+          <li><a href="../prompts/01-arranque-curto.html">Prompt curto</a></li>
+          <li><a href="../guia/index.html">Guia completo</a></li>
+          <li><a href="../metodo/12-roteiro.html">A primeira hora</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Projeto</h4>
+        <ul>
+          <li><a href="../fontes/index.html">Fontes verificadas</a></li>
+          <li><a href="../casos/index.html">Casos reais</a></li>
+          <li><a href="../sobre/index.html">Sobre e licença</a></li>
+          <li><a href="https://github.com/TomasVSantos/genealogia-pt">GitHub</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="fine">Texto e código sob licença MIT. Imagens de arquivo citadas e não redistribuídas.
+    Inspirado no Genealogia Brasil, de jotage0410. Verificações de fontes com data de 2026.</p>
+  </div>
+</footer>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

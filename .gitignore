@@ -1,0 +1,11 @@
+.scratch/
+.venv/
+__pycache__/
+*.pyc
+minha-familia/
+private/
+*.ged
+!exemplos/*.ged
+.env*
+.DS_Store
+Thumbs.db

@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Integrações · Caderneta</title>
+<meta name="description" content="Integrações — método de genealogia portuguesa.">
+<meta name="theme-color" content="#1c3f6e">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Integrações · Caderneta">
+<meta property="og:description" content="Integrações — método de genealogia portuguesa.">
+<meta property="og:image" content="../assets/social.png">
+<meta property="og:locale" content="pt_PT">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" hreflang="pt-PT" href="../index.html">
+<link rel="alternate" hreflang="en" href="../en/index.html">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="../assets/marca.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="salta" href="#conteudo">Saltar para o conteúdo</a>
+<div class="azulejo" aria-hidden="true"></div>
+<header class="site">
+  <div class="wrap bar">
+    <a class="marca" href="../index.html"><b>Caderneta</b><span>genealogia portuguesa</span></a>
+    <button class="menu-toggle" aria-expanded="false" aria-controls="menu">Menu</button>
+    <nav class="menu" id="menu" aria-label="Principal">
+      <a href="../comecar/index.html">Começar</a>
+      <a href="../metodo/index.html">Método</a>
+      <a href="../prompts/index.html">Prompts</a>
+      <a href="../fontes/index.html">Fontes</a>
+      <a href="../casos/index.html">Casos</a>
+      <a href="../guia/index.html">Guia</a>
+      <a href="../en/index.html">EN</a>
+    </nav>
+  </div>
+</header>
+<main id="conteudo">
+<section class="wrap doc"><h1>Integrações</h1>
+<p>Tudo aqui é <strong>opcional</strong>. O método funciona colando texto numa conversa. Esta pasta é para quem
+quiser ligar as fontes verificadas a um agente, sem as copiar à mão.</p>
+<table>
+<thead>
+<tr>
+<th>O que</th>
+<th>Para quem</th>
+<th>Precisa de</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="mcp/index.html">MCP</a></td>
+<td>Quem usa um cliente com suporte a MCP (Claude Desktop, Vibe, Cursor, Zed)</td>
+<td>Python 3.10</td>
+</tr>
+<tr>
+<td><a href="../skills/index.html">Skill</a></td>
+<td>Quem usa um agente que aceita competências (Claude, ChatGPT, Vibe)</td>
+<td>Nada</td>
+</tr>
+</tbody>
+</table>
+<h2>Porque não há mais nada</h2>
+<p>Não há servidor, base de dados, autenticação nem API paga. O projeto é um repositório de texto e
+dados. Um serviço a correr seria custo recorrente e um ponto de falha — exactamente o que este
+projeto promete não ter.</p>
+<p>É por isso que o caminho principal é copiar e colar, e o caminho avançado é local.</p>
+<h2>MCP e honestidade</h2>
+<p>O servidor MCP não fala com os arquivos portugueses. Não tem, nem pode ter, acesso ao DigitArq, ao
+GeneaPT ou aos visualizadores que exigem JavaScript, sessão ou verificação de segurança. O que ele
+faz é servir <strong>o diretório verificado</strong>, com o nível de leitura e a data de cada entrada.</p>
+<p>A consequência é deliberada: quando um agente diz «a fonte X está bloqueada», isso é informação real
+do repositório, e não uma desculpa inventada. Quando precisa do assento, tem de pedir ao utilizador
+que o abra.</p>
+<h2>Contribuir com uma integração</h2>
+<p>Um cliente novo, um formato de exportação, um script de importação de GEDCOM — todos cabem. Os
+requisitos:</p>
+<ol>
+<li>Só biblioteca padrão, ou dependências declaradas e leves.</li>
+<li>Nada de escrita fora de uma pasta indicada pelo utilizador.</li>
+<li>Nada de contornar protecções técnicas dos arquivos.</li>
+<li>Um teste em <code>tests/</code> que corra sem rede.</li>
+</ol>
+</section>
+</main>
+<footer class="site">
+  <div class="wrap">
+    <div class="colunas">
+      <div>
+        <h4>Caderneta</h4>
+        <p>Nenhum nome entra na árvore sem rasto. Um método para descobrir a ascendência portuguesa com
+        o ChatGPT ou o Claude que já tem, sem chaves de API e sem custos recorrentes.</p>
+      </div>
+      <div>
+        <h4>Começar</h4>
+        <ul>
+          <li><a href="../comecar/index.html">Em três minutos</a></li>
+          <li><a href="../prompts/01-arranque-curto.html">Prompt curto</a></li>
+          <li><a href="../guia/index.html">Guia completo</a></li>
+          <li><a href="../metodo/12-roteiro.html">A primeira hora</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Projeto</h4>
+        <ul>
+          <li><a href="../fontes/index.html">Fontes verificadas</a></li>
+          <li><a href="../casos/index.html">Casos reais</a></li>
+          <li><a href="../sobre/index.html">Sobre e licença</a></li>
+          <li><a href="https://github.com/TomasVSantos/genealogia-pt">GitHub</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="fine">Texto e código sob licença MIT. Imagens de arquivo citadas e não redistribuídas.
+    Inspirado no Genealogia Brasil, de jotage0410. Verificações de fontes com data de 2026.</p>
+  </div>
+</footer>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

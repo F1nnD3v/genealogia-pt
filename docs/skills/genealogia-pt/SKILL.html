@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Genealogia PT · Caderneta</title>
+<meta name="description" content="Genealogia PT — método de genealogia portuguesa.">
+<meta name="theme-color" content="#1c3f6e">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Genealogia PT · Caderneta">
+<meta property="og:description" content="Genealogia PT — método de genealogia portuguesa.">
+<meta property="og:image" content="../../assets/social.png">
+<meta property="og:locale" content="pt_PT">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" hreflang="pt-PT" href="../../index.html">
+<link rel="alternate" hreflang="en" href="../../en/index.html">
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="icon" href="../../assets/marca.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="salta" href="#conteudo">Saltar para o conteúdo</a>
+<div class="azulejo" aria-hidden="true"></div>
+<header class="site">
+  <div class="wrap bar">
+    <a class="marca" href="../../index.html"><b>Caderneta</b><span>genealogia portuguesa</span></a>
+    <button class="menu-toggle" aria-expanded="false" aria-controls="menu">Menu</button>
+    <nav class="menu" id="menu" aria-label="Principal">
+      <a href="../../comecar/index.html">Começar</a>
+      <a href="../../metodo/index.html">Método</a>
+      <a href="../../prompts/index.html">Prompts</a>
+      <a href="../../fontes/index.html">Fontes</a>
+      <a href="../../casos/index.html">Casos</a>
+      <a href="../../guia/index.html">Guia</a>
+      <a href="../../en/index.html">EN</a>
+    </nav>
+  </div>
+</header>
+<main id="conteudo">
+<section class="wrap doc"><hr />
+<h2>name: genealogia-pt
+description: Load this skill when researching Portuguese ancestry or family history — parishes, archives, Torre do Tombo, Digitarq, GeneaPT, Tombo.pt, parish registers, handwriting in Portuguese records, emigrants, or Madeira and Azores branches. It supplies the verified Portuguese source directory, the reading levels, and the rules that stop a family tree from being built on invented records.
+license: MIT
+metadata:
+display-name: Genealogia PT
+short-description: Portuguese genealogy research method with verified sources</h2>
+<h1>Genealogia PT</h1>
+<p>A method for Portuguese family history: interview, territory, names, palaeography, evidence, research
+log, GEDCOM. It exists to prevent the failure mode of AI genealogy — a tree with thirty names, no
+citations, and three people who never existed.</p>
+<h2>The one rule</h2>
+<blockquote>
+<p><strong>No name enters the tree without a trail.</strong></p>
+</blockquote>
+<p>A name enters when a document links it to the previous name <strong>and</strong> that document was read — in the
+image, or at least in a description that says where the image is. Everything else is a lead, and leads
+go on the leads list, not into the tree.</p>
+<h2>Reading levels — always state one</h2>
+<table>
+<thead>
+<tr>
+<th>Level</th>
+<th>Means</th>
+<th>Worth</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>imagem</code></td>
+<td>The scan was opened and the text read.</td>
+<td>Direct evidence, if the reading is sound.</td>
+</tr>
+<tr>
+<td><code>registo</code></td>
+<td>An index entry or transcription describes the act.</td>
+<td>Strong lead. Not a substitute.</td>
+</tr>
+<tr>
+<td><code>catálogo</code></td>
+<td>Only the archival description was seen.</td>
+<td>Know where to look, not what it says.</td>
+</tr>
+<tr>
+<td><code>informação</code></td>
+<td>Institutional pages: hours, services, policies.</td>
+<td>Orients the request.</td>
+</tr>
+<tr>
+<td><code>bloqueado</code></td>
+<td>Tried and failed: error, challenge, empty viewer.</td>
+<td>A result. Record it with the date.</td>
+</tr>
+</tbody>
+</table>
+<p><code>bloqueado</code> is not a defeat. An HTTP 200 does not prove access, and a viewer stuck at
+&quot;A atualizar dados&quot; is a finding.</p>
+<h2>Non-negotiables</h2>
+<ol>
+<li><strong>Never invent a reference.</strong> No cota, reference code, folio, register number, book title or URL
+that was not read or quoted from a page that actually opened. Say &quot;não sei&quot;.</li>
+<li><strong>Never describe a page you could not open.</strong> DigitArq viewers need JavaScript; some district
+archives sit behind a security challenge. Ask the user to paste the text.</li>
+<li><strong>One question at a time.</strong> Twenty questions produce twenty bad answers.</li>
+<li><strong>Four labels, always:</strong> documented, probable, hypothesis, discarded. &quot;Discarded&quot; is the one
+nobody writes and everybody needs.</li>
+<li><strong>Two independent coincidences — at least one not the name —</strong> before two records become one
+person. Same name, same parish, same year is normal in Portugal.</li>
+<li><strong>Birth is not baptism.</strong> Ages in death entries are approximate: write &quot;about&quot;.</li>
+<li><strong>The citation must open for someone else:</strong> archive, fond, book, reference code, folio, entry,
+act date, image URL, consultation date. If a field is missing, say which.</li>
+</ol>
+<h2>Working sequence</h2>
+<ol>
+<li><strong>Interview.</strong> Places and people first; dates come later and come wrong. Ask for the documents
+already at home: certificates, <em>santinhos</em>, death notices, identity booklets, photographs (turn
+them over), property papers.</li>
+<li><strong>Territory.</strong> Hamlet → parish → municipality → district/diocese. Civil district and diocese do
+not coincide. Parishes were merged in 2013 and municipalities abolished in 1836, 1855 and 1895.
+The same parish often has <strong>two fonds</strong>, one national and one district, split by year.</li>
+<li><strong>Names.</strong> Given name + invocation (Conceição, Carmo, Anjos — not surnames) + one to four
+surnames. Surname order is a lead, never proof; the parentage clause is the proof. Generate
+spelling variants before searching.</li>
+<li><strong>Palaeography.</strong> Three passes: structure, formulas, doubts. Keep the original spelling, mark
+gaps, never normalise inside a transcription.</li>
+<li><strong>Evidence.</strong> Weigh by proximity to the fact, first-hand knowledge, the author's interest,
+independence and coherence. A copy is not a second witness; circular citation is the commonest
+error in published genealogy.</li>
+<li><strong>Log.</strong> One line per consultation, including the empty ones, always ending with the next
+question.</li>
+<li><strong>Tree.</strong> GEDCOM 5.5.1, dates qualified <code>ABT</code>/<code>BEF</code>/<code>AFT</code>/<code>BET</code>, no invented parentage, sources
+with <code>PAGE</code> pointing at the folio and entry.</li>
+</ol>
+<h2>Where to look — the short list</h2>
+<p>Full directory, with coverage and access notes: <a href="referencias/fontes.html"><code>referencias/fontes.md</code></a>.</p>
+<ul>
+<li><strong>Tombo.pt</strong> — which books exist and where. <code>/d/</code> district, <code>/m/</code> municipality, <code>/f/</code> parish. Not a
+name index.</li>
+<li><strong>DigitArq</strong> (<code>digitarq.arquivos.pt</code>) — fonds, series, books, cotas, image counts. Do not search
+personal names here; it describes volumes.</li>
+<li><strong>GeneaPT</strong> (<code>paroquiais.genea.pt</code>) — individual entries with parish, book, number and parentage.
+The only one that answers &quot;who was called Manuel in Monção in 1875&quot;.</li>
+<li><strong>FamilySearch</strong> — filmed registers by district, and priestly qualification processes.</li>
+<li><strong>Arquivo.pt</strong> — preserved pages; <code>arquivo.pt/textsearch?q=&quot;term&quot;&amp;siteSearch=digitarq.arquivos.pt</code>
+and <code>/noFrame/replay/&lt;timestamp&gt;/&lt;url&gt;</code> for text the current viewer will not serve.</li>
+<li><strong>CRAV</strong> (<code>crav.arquivos.pt</code>) — reproduction requests for the DGLAB network.</li>
+<li><strong>Passports</strong> — the catalogue indexes applicant, destination and passport number <strong>item by item</strong>,
+unlike parish books. <code>PT/TT/AC/GCL/H-D/...</code> (old form <code>PT/ADLSB/...</code>).</li>
+<li><strong>Madeira</strong> — Travessa (integrated search, includes passport files) and DRABL marriage index
+(1539–1911, plus civil 1911–1962; the archive warns that records after 1860 are unchecked).</li>
+<li><strong>Azores</strong> — <code>arquivos.azores.gov.pt</code>, three regional institutions, own Archeevo; may present a
+security challenge.</li>
+<li><strong>Dispensations and marriage qualifications</strong> — diocesan archives; they describe kinship in
+writing, with the common ancestors named.</li>
+</ul>
+<h2>Output shape</h2>
+<p>End any substantial answer with:</p>
+<pre><code>Diário: AAAA-MM-DD | ramo | what was sought | where (code or site) | level | result in facts | next step
+Próxima pergunta: ...
+</code></pre>
+<p>And with the limits: what this document does <strong>not</strong> allow concluding.</p>
+<h2>Honest limits to repeat when relevant</h2>
+<ul>
+<li>Much was lost: the 1755 earthquake destroyed Lisbon's books; the 1911 move to civil registration
+left gaps; some volumes are &quot;bad condition, not consultable&quot;.</li>
+<li>&quot;Not found&quot; is not &quot;does not exist&quot;.</li>
+<li>Archive images are cited and linked, never redistributed: reuse conditions vary and some require
+authorisation.</li>
+<li>Living people's data stays out of anything published.</li>
+</ul>
+<h2>Reference files</h2>
+<ul>
+<li><a href="referencias/fontes.html"><code>referencias/fontes.md</code></a> — the source directory in table form.</li>
+<li><a href="referencias/paleografia.html"><code>referencias/paleografia.md</code></a> — letter confusions, months, formulas,
+Latin.</li>
+</ul>
+</section>
+</main>
+<footer class="site">
+  <div class="wrap">
+    <div class="colunas">
+      <div>
+        <h4>Caderneta</h4>
+        <p>Nenhum nome entra na árvore sem rasto. Um método para descobrir a ascendência portuguesa com
+        o ChatGPT ou o Claude que já tem, sem chaves de API e sem custos recorrentes.</p>
+      </div>
+      <div>
+        <h4>Começar</h4>
+        <ul>
+          <li><a href="../../comecar/index.html">Em três minutos</a></li>
+          <li><a href="../../prompts/01-arranque-curto.html">Prompt curto</a></li>
+          <li><a href="../../guia/index.html">Guia completo</a></li>
+          <li><a href="../../metodo/12-roteiro.html">A primeira hora</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Projeto</h4>
+        <ul>
+          <li><a href="../../fontes/index.html">Fontes verificadas</a></li>
+          <li><a href="../../casos/index.html">Casos reais</a></li>
+          <li><a href="../../sobre/index.html">Sobre e licença</a></li>
+          <li><a href="https://github.com/TomasVSantos/genealogia-pt">GitHub</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="fine">Texto e código sob licença MIT. Imagens de arquivo citadas e não redistribuídas.
+    Inspirado no Genealogia Brasil, de jotage0410. Verificações de fontes com data de 2026.</p>
+  </div>
+</footer>
+<script src="../../assets/app.js" defer></script>
+</body>
+</html>

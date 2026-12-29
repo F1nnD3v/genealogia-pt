@@ -1,0 +1,46 @@
+# Fontes portuguesas — tabela rápida
+
+Nível de leitura no momento da verificação (Dezembro de 2026). A ficha completa de cada entrada, com
+cobertura, como pesquisar, o que impede o acesso e a alternativa, está em `fontes/*.json`.
+
+| id | Fonte | Região | Nível | Nota de uso |
+| --- | --- | --- | --- | --- |
+| `tombo-pt` | Tombo.pt | Portugal | `catálogo` | `/d/`, `/m/`, `/f/`. Diz onde está o livro, não o que diz. |
+| `digitarq` | DigitArq (DGLAB) | Portugal | `informação` | Página de ajuda e filtros lidos; visualizadores dependem de JavaScript. |
+| `torre-tombo` | Torre do Tombo | Portugal | `informação` | Sítio institucional pode estar em manutenção; pesquisa em Digitarq. |
+| `memorias-paroquiais` | Memórias Paroquiais 1758 | Portugal | `registo` | PT/TT/MPRQ/42/61; útil para oragos, termos e anexas. |
+| `geneapt` | GeneaPT | Portugal | `registo` | Fichas de assentos com filiação; confiança indica origem, não correção. |
+| `nos-portugueses` | NÓS Portugueses | Portugal | `catálogo` | Mapa de freguesias com ligação ao visualizador. |
+| `familysearch` | FamilySearch | Portugal | `informação` | Colecções por distrito; algumas imagens só em centro de história familiar. |
+| `arquivo-pt` | Arquivo.pt | Portugal | `registo` | `textsearch` e `noFrame/replay` para páginas que hoje não abrem. |
+| `crav` | CRAV | Portugal | `informação` | Pedidos de reprodução da rede DGLAB. |
+| `passaportes` | Registos de passaportes (ANTT) | Portugal | `catálogo` | Indexados item a item: requerente, destino, número. |
+| `museu-imigracao` | Museu da Imigração SP | Brasil | `informação` | Hospedaria dos Imigrantes; base de dados não verificada. |
+| `travessa` | Travessa (ABM) | Madeira | `catálogo` | Pesquisa integrada; inclui processos de passaportes. |
+| `drabl` | DRABL | Madeira | `catálogo` | Casamentos 1539–1911 e civis 1911–1962; aviso: pós-1860 não conferido. |
+| `acores-portal` | Arquivos dos Açores | Açores | `bloqueado` | Desafio de segurança; acesso por navegador. |
+| `bparpd` | BPARPD (Ponta Delgada) | Açores | `bloqueado` | Desafio de segurança. |
+| `scml` | Santa Casa de Lisboa | Lisboa | `imagem` | Sinais de expostos; leitura de fotografia na página. |
+| `casa-comum` | Casa Comum | Lisboa | `imagem` | Diário de Lisboa; reutilização pode exigir autorização. |
+| `hemeroteca` | Hemeroteca Digital | Lisboa | `bloqueado` | 403 em duas tentativas. |
+| `germil` | GERMIL (Arquivo Histórico Militar) | Portugal | `catálogo` | Archeevo; livros mestres. |
+| `marinha` | Arquivo Histórico da Marinha | Portugal | `catálogo` | Archeevo. |
+| `gisa-porto` | Arquivo Municipal do Porto | Porto | `catálogo` | GISA. |
+| `archeevo` | Arquivo Municipal Alfredo Pimenta | Braga | `catálogo` | Archeevo de Guimarães. |
+| `fermedo` | Cartório Notarial de Fermedo | Aveiro | `catálogo` | Exemplo de fundo notarial; inventário lido. |
+| `lima` | Arquivo Municipal de Ponte de Lima | Viana do Castelo | `catálogo` | Imprensa local; certificado com erro. |
+| `purl` | Biblioteca Nacional Digital | Portugal | `bloqueado` | Tempo de ligação esgotado. |
+| `repositorio-historico` | Repositório Histórico | Portugal | `bloqueado` | Erro de certificado; não introduzir dados. |
+| `abm-site` | ABM (sítio institucional) | Madeira | `bloqueado` | DNS não resolve. |
+
+Dezanove arquivos distritais estão em `fontes/distritos.json`, quase todos com nível `imagem` na
+listagem do Tombo.pt.
+
+## Ordem de ataque
+
+1. Saber a freguesia e o ano aproximado: **Tombo.pt**.
+2. Confirmar cota, código e imagens: **DigitArq**.
+3. Procurar índice por nome: **GeneaPT**.
+4. Ler a imagem; se não abrir, **Arquivo.pt** e depois **CRAV**.
+5. Ramo insular: **Travessa** ou **DRABL** antes de tudo.
+6. Ramo emigrante: **passaportes** primeiro, destino depois.

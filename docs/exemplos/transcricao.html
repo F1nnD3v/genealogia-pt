@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modelo de transcrição · Caderneta</title>
+<meta name="description" content="Modelo de transcrição — método de genealogia portuguesa.">
+<meta name="theme-color" content="#1c3f6e">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Modelo de transcrição · Caderneta">
+<meta property="og:description" content="Modelo de transcrição — método de genealogia portuguesa.">
+<meta property="og:image" content="../assets/social.png">
+<meta property="og:locale" content="pt_PT">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" hreflang="pt-PT" href="../index.html">
+<link rel="alternate" hreflang="en" href="../en/index.html">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="../assets/marca.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="salta" href="#conteudo">Saltar para o conteúdo</a>
+<div class="azulejo" aria-hidden="true"></div>
+<header class="site">
+  <div class="wrap bar">
+    <a class="marca" href="../index.html"><b>Caderneta</b><span>genealogia portuguesa</span></a>
+    <button class="menu-toggle" aria-expanded="false" aria-controls="menu">Menu</button>
+    <nav class="menu" id="menu" aria-label="Principal">
+      <a href="../comecar/index.html">Começar</a>
+      <a href="../metodo/index.html">Método</a>
+      <a href="../prompts/index.html">Prompts</a>
+      <a href="../fontes/index.html">Fontes</a>
+      <a href="../casos/index.html">Casos</a>
+      <a href="../guia/index.html">Guia</a>
+      <a href="../en/index.html">EN</a>
+    </nav>
+  </div>
+</header>
+<main id="conteudo">
+<section class="wrap doc"><h1>Modelo de transcrição</h1>
+<p>Uma ficha por assento. Copie o bloco e preencha. O que não se sabe fica em branco — não se inventa.</p>
+<pre><code class="language-markdown">## Assento
+
+- **Tipo:** batismo | casamento | óbito | outro
+- **Data do acto:** AAAA-MM-DD (como está no documento: «aos quinze dias do mês de Janeiro de 1900»)
+- **Fólio e face:** fl. 1v
+- **Número do assento:** 2
+- **Livro:** Livro de registo de baptismos de 1900
+- **Série / fundo:** Paróquia de Oleiros, `PT/ADCTB/PRQ/POLR08/001/00012`
+- **Cota:** `POLR08/1/Liv12B Cx 10`
+- **Arquivo:** Arquivo Distrital de Castelo Branco
+- **Imagem:** URL (consultado em AAAA-MM-DD)
+- **Nível de leitura:** imagem | registo | catálogo
+
+## Transcrição
+
+&gt; «[…] aos quinze dias do mês de Janeiro de mil novecentos […], batizei solenemente um menino a quem
+&gt; dei o nome de **João**, nascido a vinte e seis de Novembro de mil oitocentos e noventa e nove, filho
+&gt; de mãe solteira, **Anna de Jesus**, jornaleira, natural e moradora no lugar de **Valle dos
+&gt; Pinheiros**, desta freguesia […].»
+
+## Campos extraídos
+
+| Campo | Leitura | Confiança |
+| --- | --- | --- |
+| Nome | João | alta |
+| Nascimento | 26/11/1899 | alta |
+| Batismo | 15/01/1900 | alta |
+| Mãe | Anna de Jesus | alta |
+| Pai | não nomeado | alta (o assento não o refere) |
+| Naturalidade | Vale dos Pinheiros, Oleiros | alta |
+| Avós | não nomeados | alta |
+| Padrinhos | [ilegível: 2 palavras] | baixa |
+
+## Notas de margem e averbamentos
+
+- `[margem:]` «Valle dos Pinheiros» — outra mão, provavelmente posterior.
+- `[averbamento:]` referência a óbito na freguesia de Mosteiro, lida como 2 de Abril de 1981.
+
+## O que esta transcrição não permite concluir
+
+1. Quem era o pai.
+2. Que apelido o João usou em adulto.
+3. Se sobreviveu à infância.
+
+## Diário
+
+`2026-12-29 | oleiros | batismos 1900 | PT/ADCTB/PRQ/POLR08/001/00012 | imagem | fl.1v assento 2 | próximo: óbito 1981 em Mosteiro`
+</code></pre>
+<h2>Convenções</h2>
+<ul>
+<li><code>[…]</code> — omissão ou ilegível.</li>
+<li><code>[ilegível: n palavras]</code> — sabe-se o tamanho mas não o texto.</li>
+<li><code>[?]</code> — dúvida de letra, não correcção.</li>
+<li><code>[sic]</code> — o documento contradiz-se.</li>
+<li><code>[margem:]</code> — nota marginal.</li>
+<li><code>[averbamento:]</code> — registo posterior, por outra mão.</li>
+<li>Grafia original sempre; normalização nunca dentro da transcrição.</li>
+</ul>
+</section>
+</main>
+<footer class="site">
+  <div class="wrap">
+    <div class="colunas">
+      <div>
+        <h4>Caderneta</h4>
+        <p>Nenhum nome entra na árvore sem rasto. Um método para descobrir a ascendência portuguesa com
+        o ChatGPT ou o Claude que já tem, sem chaves de API e sem custos recorrentes.</p>
+      </div>
+      <div>
+        <h4>Começar</h4>
+        <ul>
+          <li><a href="../comecar/index.html">Em três minutos</a></li>
+          <li><a href="../prompts/01-arranque-curto.html">Prompt curto</a></li>
+          <li><a href="../guia/index.html">Guia completo</a></li>
+          <li><a href="../metodo/12-roteiro.html">A primeira hora</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Projeto</h4>
+        <ul>
+          <li><a href="../fontes/index.html">Fontes verificadas</a></li>
+          <li><a href="../casos/index.html">Casos reais</a></li>
+          <li><a href="../sobre/index.html">Sobre e licença</a></li>
+          <li><a href="https://github.com/TomasVSantos/genealogia-pt">GitHub</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="fine">Texto e código sob licença MIT. Imagens de arquivo citadas e não redistribuídas.
+    Inspirado no Genealogia Brasil, de jotage0410. Verificações de fontes com data de 2026.</p>
+  </div>
+</footer>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

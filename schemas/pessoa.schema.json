@@ -1,0 +1,101 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://genealogia-pt.example/schemas/pessoa.schema.json",
+  "title": "Pessoa",
+  "description": "Ficha de pessoa. O nome é o do documento; o nome de uso vai em campo próprio.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "nome_registo",
+    "sexo",
+    "estado"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^P-[0-9]{4}$"
+    },
+    "nome_registo": {
+      "type": "string",
+      "minLength": 1
+    },
+    "nome_uso": {
+      "type": "string"
+    },
+    "sexo": {
+      "type": "string",
+      "enum": [
+        "M",
+        "F",
+        "U"
+      ]
+    },
+    "estado": {
+      "type": "string",
+      "enum": [
+        "documentado",
+        "provável",
+        "hipótese",
+        "descartado"
+      ]
+    },
+    "eventos": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "tipo"
+        ],
+        "properties": {
+          "tipo": {
+            "type": "string",
+            "enum": [
+              "nascimento",
+              "batismo",
+              "casamento",
+              "óbito",
+              "sepultura",
+              "exposição",
+              "outro"
+            ]
+          },
+          "data": {
+            "type": "string"
+          },
+          "qualificador": {
+            "type": "string",
+            "enum": [
+              "exata",
+              "aproximada",
+              "antes",
+              "depois",
+              "intervalo"
+            ]
+          },
+          "lugar": {
+            "type": "string"
+          },
+          "fonte_id": {
+            "type": "string"
+          },
+          "citacao": {
+            "$ref": "citacao.schema.json"
+          }
+        }
+      }
+    },
+    "pai_id": {
+      "type": "string",
+      "pattern": "^P-[0-9]{4}$"
+    },
+    "mae_id": {
+      "type": "string",
+      "pattern": "^P-[0-9]{4}$"
+    },
+    "notas": {
+      "type": "string"
+    }
+  }
+}

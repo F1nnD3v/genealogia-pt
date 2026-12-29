@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>07 · Tree and GEDCOM · Caderneta</title>
+<meta name="description" content="07 · Tree and GEDCOM — método de genealogia portuguesa.">
+<meta name="theme-color" content="#1c3f6e">
+<meta property="og:type" content="website">
+<meta property="og:title" content="07 · Tree and GEDCOM · Caderneta">
+<meta property="og:description" content="07 · Tree and GEDCOM — método de genealogia portuguesa.">
+<meta property="og:image" content="../../assets/social.png">
+<meta property="og:locale" content="en_GB">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" hreflang="pt-PT" href="../../index.html">
+<link rel="alternate" hreflang="en" href="../../en/index.html">
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="icon" href="../../assets/marca.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="salta" href="#conteudo">Saltar para o conteúdo</a>
+<div class="azulejo" aria-hidden="true"></div>
+<header class="site">
+  <div class="wrap bar">
+    <a class="marca" href="../../index.html"><b>Caderneta</b><span>genealogia portuguesa</span></a>
+    <button class="menu-toggle" aria-expanded="false" aria-controls="menu">Menu</button>
+    <nav class="menu" id="menu" aria-label="Principal">
+      <a href="../../comecar/index.html">Começar</a>
+      <a href="../../metodo/index.html">Método</a>
+      <a href="../../prompts/index.html">Prompts</a>
+      <a href="../../fontes/index.html">Fontes</a>
+      <a href="../../casos/index.html">Casos</a>
+      <a href="../../guia/index.html">Guia</a>
+      <a href="../../en/index.html">EN</a>
+    </nav>
+  </div>
+</header>
+<main id="conteudo">
+<section class="wrap doc"><blockquote>
+<p>English working edition. The Portuguese original in <code>metodo/</code> is the source of truth; this
+page keeps the same rules in a shorter form.</p>
+</blockquote>
+<h1>07 · Tree and GEDCOM</h1>
+<p>The tree is the output; the log is the process. Do not mix them. A tree should contain what is documented
+or probable; hypotheses stay on the leads list, waiting.</p>
+<h2>What a person card is</h2>
+<pre><code>P-0012
+Name: João (adult surname unknown)
+Birth: 26/11/1899, about — date declared in the entry
+Baptism: 15/01/1900, Oleiros, Castelo Branco
+Mother: Ana de Jesus (P-0013)
+Father: not named in the entry
+Status: documented (baptism), hypothesis (link to the 1981 death)
+Sources: F-oleiros-1900-02
+</code></pre>
+<p>Two choices that save years:</p>
+<ul>
+<li><strong>The status field is not decorative.</strong> It stops a hypothesis from becoming a fact because it was
+copied five times.</li>
+<li><strong>Use the name in the document.</strong> The name in use goes in a note. One day you will need to find
+&quot;Anna de Jesus&quot;, not &quot;Ana de Jesus&quot;.</li>
+</ul>
+<h2>From log to tree</h2>
+<ol>
+<li><strong>Collect documented facts</strong> from the log. Each has a citation.</li>
+<li><strong>Link them</strong> only where the link is in the document (parentage, marriage, death with parentage).</li>
+<li><strong>Leave out</strong> what has no documented link. It will hurt. It is what makes the tree reliable.</li>
+</ol>
+<h2>GEDCOM in five minutes</h2>
+<p>GEDCOM is the format nearly every genealogy program reads and writes. Use <strong>5.5.1</strong>, the most compatible
+version. Structure: lines with a level number, a tag, and a value.</p>
+<pre><code>0 HEAD
+1 CHAR UTF-8
+1 GEDC
+2 VERS 5.5.1
+0 @P1@ INDI
+1 NAME João /de Jesus/
+1 SEX M
+1 BIRT
+2 DATE 26 NOV 1899
+2 PLAC Oleiros, Castelo Branco, Portugal
+1 BAPM
+2 DATE 15 JAN 1900
+2 PLAC Oleiros, Castelo Branco, Portugal
+1 FAMC @F1@
+0 @P2@ INDI
+1 NAME Ana /de Jesus/
+1 SEX F
+1 FAMS @F1@
+0 @F1@ FAM
+1 CHIL @P1@
+1 WIFE @P2@
+0 TRLR
+</code></pre>
+<p>A boy named João, born and baptised in Oleiros, son of Ana de Jesus. There is no father because the entry
+does not name one — and that is how it should be. <strong>An honest GEDCOM has holes.</strong></p>
+<p>Tags you will use:</p>
+<table>
+<thead>
+<tr>
+<th>Tag</th>
+<th>Means</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>INDI</code></td>
+<td>Individual</td>
+</tr>
+<tr>
+<td><code>FAM</code></td>
+<td>Family (couple and children)</td>
+</tr>
+<tr>
+<td><code>NAME</code></td>
+<td>Name, surname in slashes: <code>João /Ferreira/</code></td>
+</tr>
+<tr>
+<td><code>BIRT</code> / <code>BAPM</code> / <code>DEAT</code> / <code>BURI</code></td>
+<td>Birth, baptism, death, burial</td>
+</tr>
+<tr>
+<td><code>MARR</code> / <code>DIV</code></td>
+<td>Marriage, divorce</td>
+</tr>
+<tr>
+<td><code>DATE</code> / <code>PLAC</code></td>
+<td>Date and place of an event</td>
+</tr>
+<tr>
+<td><code>FAMC</code> / <code>FAMS</code></td>
+<td>Family as child / as spouse</td>
+</tr>
+<tr>
+<td><code>SOUR</code> + <code>PAGE</code></td>
+<td>Source and exact place within it</td>
+</tr>
+<tr>
+<td><code>CHAR UTF-8</code></td>
+<td>Encoding. Without it, accents break.</td>
+</tr>
+</tbody>
+</table>
+<h2>Dates: how not to lie in a date field</h2>
+<table>
+<thead>
+<tr>
+<th>Situation</th>
+<th>Write</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>You read the date</td>
+<td><code>2 DATE 15 JAN 1900</code></td>
+<td>Exact, documented.</td>
+</tr>
+<tr>
+<td>You computed from an age</td>
+<td><code>2 DATE ABT 1866</code></td>
+<td>Approximate.</td>
+</tr>
+<tr>
+<td>Only before</td>
+<td><code>2 DATE BEF 1911</code></td>
+<td>Upper bound.</td>
+</tr>
+<tr>
+<td>Only after</td>
+<td><code>2 DATE AFT 1893</code></td>
+<td>Lower bound.</td>
+</tr>
+<tr>
+<td>Known range</td>
+<td><code>2 DATE BET 1893 AND 1895</code></td>
+<td>Band.</td>
+</tr>
+</tbody>
+</table>
+<p>Never write an exact date you did not read. <code>ABT 1866</code> is information; an invented <code>12 MAR 1866</code> is
+garbage that propagates forever.</p>
+<h2>Places: one convention only</h2>
+<p>From smallest to largest: <code>Hamlet, Parish, Municipality, District, Portugal</code>. If the document only says
+&quot;Oleiros&quot;, write <code>Oleiros, Castelo Branco, Portugal</code> and do not invent the hamlet.</p>
+<h2>Sources inside GEDCOM</h2>
+<p>Every documented fact should carry its source, with the exact place:</p>
+<pre><code>1 BAPM
+2 DATE 15 JAN 1900
+2 PLAC Oleiros, Castelo Branco, Portugal
+2 SOUR @S1@
+3 PAGE fl. 1v, entry no. 2
+0 @S1@ SOUR
+1 TITL Baptism register 1900, Parish of Oleiros
+1 AUTH Castelo Branco District Archive
+1 PUBL PT/ADCTB/PRQ/POLR08/001/00012
+1 NOTE Image: https://digitarq.arquivos.pt/api/rdigital/dissemination?fileId=39126217 (consulted 29/12/2026).
+</code></pre>
+<p>More work. Also the only way anyone can verify a line of your tree in ten years without calling you.</p>
+<h2>Asking an assistant</h2>
+<blockquote>
+<p>Convert this list of people and events into valid GEDCOM 5.5.1. Rules: <code>0 HEAD</code> with <code>1 CHAR UTF-8</code>
+and <code>1 GEDC / 2 VERS 5.5.1</code>, identifiers <code>@P1@</code>, <code>@F1@</code>, <code>0 TRLR</code> at the end. Use <code>ABT</code> for computed
+dates and add no date that is not in my list. Where the father is missing, do not create a father. At
+the end, tell me how many individuals and families you wrote, and list the people with incomplete
+parentage.</p>
+</blockquote>
+<p>The last sentence is the quality control. If it says &quot;18 individuals&quot; and you counted 17, there is a
+ghost.</p>
+<p>Then validate. Free programs that open GEDCOM: <strong>Gramps</strong> (Windows, Mac, Linux) and the import of any
+commercial program. In this repository, <code>tools/gedcom.py</code> generates and validates GEDCOM from the example
+format in <a href="../../exemplos/familia.json"><code>../exemplos/familia.json</code></a>.</p>
+<h2>Tree versus family history</h2>
+<ul>
+<li><strong>The tree</strong> answers &quot;who&quot;. Structure, dates, links.</li>
+<li><strong>The history</strong> answers &quot;how&quot;. The trade, the hamlet, the emigration, the house, the illness, the
+inheritance.</li>
+</ul>
+<p>The method produces both. A tree without history is a list; a history without a tree is a tale. And the
+history is what your mother will want to read.</p>
+</section>
+</main>
+<footer class="site">
+  <div class="wrap">
+    <div class="colunas">
+      <div>
+        <h4>Caderneta</h4>
+        <p>Nenhum nome entra na árvore sem rasto. Um método para descobrir a ascendência portuguesa com
+        o ChatGPT ou o Claude que já tem, sem chaves de API e sem custos recorrentes.</p>
+      </div>
+      <div>
+        <h4>Começar</h4>
+        <ul>
+          <li><a href="../../comecar/index.html">Em três minutos</a></li>
+          <li><a href="../../prompts/01-arranque-curto.html">Prompt curto</a></li>
+          <li><a href="../../guia/index.html">Guia completo</a></li>
+          <li><a href="../../metodo/12-roteiro.html">A primeira hora</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Projeto</h4>
+        <ul>
+          <li><a href="../../fontes/index.html">Fontes verificadas</a></li>
+          <li><a href="../../casos/index.html">Casos reais</a></li>
+          <li><a href="../../sobre/index.html">Sobre e licença</a></li>
+          <li><a href="https://github.com/TomasVSantos/genealogia-pt">GitHub</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="fine">Texto e código sob licença MIT. Imagens de arquivo citadas e não redistribuídas.
+    Inspirado no Genealogia Brasil, de jotage0410. Verificações de fontes com data de 2026.</p>
+  </div>
+</footer>
+<script src="../../assets/app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,156 @@
+[
+  {
+    "id": "germil",
+    "name": "GERMIL · Arquivo Histórico Militar",
+    "region": "Portugal",
+    "category": "Militares",
+    "url": "https://ahmgermil-exercito.defesa.gov.pt/",
+    "coverage": "Livros Mestres ou de matrícula, em particular dos séculos XVIII e XIX. O militar pode estar registado longe da naturalidade.",
+    "search": "Comece pelo corpo e unidade. Dentro da coleção PT/AHM/G/LM escolha a arma e o período. Experimente praça, posto, naturalidade e variantes do nome.",
+    "access": "O site atual pediu verificação de navegador (513). A referência foi lida numa captura do Arquivo.pt, sem acesso ao livro.",
+    "api": "Não foi confirmada uma API pública para esta consulta.",
+    "fallback": "Entregue ao AHM unidade, recrutamento estimado e filiação. Para um recruta sem unidade, comece nos recenseamentos militares municipais.",
+    "checked": "2026-12-29",
+    "level": "catálogo",
+    "evidence": "A descrição preservada de 22/10/2021 identifica o AHM, o código da coleção e os grupos B, Infantaria, e E, Cavalaria.",
+    "links": [
+      "https://arquivo.pt/noFrame/replay/20211022140747/https://ahmgermil-exercito.defesa.gov.pt/details?id=2413",
+      "https://ahm-exercito.defesa.gov.pt/"
+    ]
+  },
+  {
+    "id": "marinha",
+    "name": "Arquivo Histórico da Marinha · Archeevo",
+    "region": "Portugal",
+    "category": "Militares",
+    "url": "https://arquivohistorico.marinha.pt/details?id=41092",
+    "coverage": "Livros Mestres do Corpo da Armada Real e outras séries de pessoal da Marinha. Exército e Marinha têm arquivos distintos.",
+    "search": "No plano de classificação abra 30A → 01 → 001 → 009. Escolha um livro pelo período ou pesquise nos descendentes da subsérie.",
+    "access": "A descrição pública abriu em HTML. Noutra tentativa o pedido foi rejeitado. Não confirmei imagens dos fólios.",
+    "api": "A interface permite exportar o registo. Não confirmei uma API aberta.",
+    "fallback": "Peça a cota do volume e o índice onomástico à Biblioteca Central da Marinha, Arquivo Histórico.",
+    "checked": "2026-12-29",
+    "level": "catálogo",
+    "evidence": "Subsérie PT/BCM-AH/30A/01/001-009, 1752 a 1858, quatro livros em papel. Há um nível específico para o Livro Mestre IV."
+  },
+  {
+    "id": "fermedo",
+    "name": "Cartório Notarial de Fermedo",
+    "region": "Aveiro",
+    "category": "Notariais",
+    "url": "https://arquivo.pt/noFrame/replay/20220729000805/https://digitarq.adavr.arquivos.pt/details?id=1076296",
+    "coverage": "Exemplo de fundo notarial, com notas de escrituras diversas de 1654 a 7 de dezembro de 1855. Inclui um caminho para procurar partilhas, vendas ou dotes.",
+    "search": "No Digitarq filtre pelo Arquivo Distrital de Aveiro e código PT/ADAVR/NOT/CNFRM. Abra a série 001 e selecione o livro pela data do negócio.",
+    "access": "Descrição de 2022 preservada no Arquivo.pt. O link antigo da instituição já abriu apenas a pesquisa geral.",
+    "api": "Não foi confirmada uma API pública para esta consulta.",
+    "fallback": "Pergunte pelo índice do tabelião, data, lugar e nomes de ambas as partes. Para outro concelho procure primeiro o cartório que lavrou a escritura.",
+    "checked": "2026-12-29",
+    "level": "catálogo",
+    "evidence": "A ficha do fundo indica 257 livros em papel e exceção de acesso para originais em mau estado. Não confirmei ato individual.",
+    "links": [
+      "https://digitarq.arquivos.pt/"
+    ]
+  },
+  {
+    "id": "scml",
+    "name": "Santa Casa de Lisboa · sinais de expostos",
+    "region": "Lisboa",
+    "category": "Catálogos",
+    "url": "https://scml.pt/cultura/arquivo-historico/sinais-de-expostos/",
+    "coverage": "Bilhetes e objetos que acompanhavam crianças na roda. Complementam livros de entrada, criação e entrega a amas.",
+    "search": "Siga o número e ano da criança. Separe as diferentes mãos no bilhete e cruze com a secção Criação dos Expostos.",
+    "access": "Galeria pública. Uma seleção de peças não cobre todos os ingressos. Verifique direitos antes de reproduzir.",
+    "api": "Não foi confirmada uma API pública para esta consulta.",
+    "fallback": "Peça ao Arquivo Histórico da Santa Casa a correspondência entre sinal, matrícula e livro. Preserve a incerteza sobre a filiação.",
+    "checked": "2026-12-29",
+    "level": "imagem",
+    "evidence": "Observei os sinais n.º 1103 de 1790 e n.º 708 de 1791, este com um pequeno objeto e uma fita.",
+    "links": [
+      "https://scml.pt/cultura/arquivo-historico/"
+    ]
+  },
+  {
+    "id": "gisa-porto",
+    "name": "Arquivo Municipal do Porto · GISA",
+    "region": "Porto",
+    "category": "Catálogos",
+    "url": "https://gisaweb.cm-porto.pt/",
+    "coverage": "Documentação camarária, fundos de freguesias e coleções privadas. Pode situar um negócio, uma rua ou danos numa casa.",
+    "search": "Em Produtores compare a Câmara de Campanhã com a do Porto. Em Tipologias procure Atestado ou Alvará e reduza as datas.",
+    "access": "Consulta pública de descrições. A existência de uma tipologia não garante dados nominativos nem imagens.",
+    "api": "Não foi confirmada uma API pública para esta consulta.",
+    "fallback": "Peça à Casa do Infante uma série para a rua e ano em causa. Indique o nome antigo do arruamento.",
+    "checked": "2026-12-29",
+    "level": "catálogo",
+    "evidence": "O índice apresenta a Câmara Municipal de Campanhã, 1834–1837, e comissões por bairro. A página de tipologias lista 244 entradas.",
+    "links": [
+      "https://gisaweb.cm-porto.pt/forms/"
+    ]
+  },
+  {
+    "id": "archeevo",
+    "name": "Arquivo Municipal Alfredo Pimenta · Archeevo",
+    "region": "Braga",
+    "category": "Catálogos",
+    "url": "https://archeevo.amap.pt/",
+    "coverage": "Guimarães. Arquivos locais, famílias e hemeroteca. Archeevo é o software usado por várias instituições, cada uma com catálogo próprio.",
+    "search": "No catálogo local comece por fundos e coleções ou pesquisa avançada. Repita sem o filtro de objetos digitais. Copie a cota e a entidade detentora.",
+    "access": "Requer JavaScript nesta instalação. Uma página em branco num leitor de texto pode abrir no navegador.",
+    "api": "Não se confirmou uma API transversal às instalações.",
+    "fallback": "Use o contacto institucional para pedir o inventário e a forma de consulta. O mesmo nome noutro Archeevo exige nova pesquisa.",
+    "checked": "2026-12-29",
+    "level": "catálogo",
+    "evidence": "A página estática devolveu apenas o título. Com scripts surgiram pesquisa, famílias, hemeroteca e contactos de Guimarães."
+  },
+  {
+    "id": "casa-comum",
+    "name": "Casa Comum · Diário de Lisboa",
+    "region": "Lisboa",
+    "category": "Imprensa",
+    "url": "https://casacomum.org/arquivos?set=e_529",
+    "coverage": "Fundo Ruella Ramos, Diário de Lisboa (1921–1990) e Sempre Fixe. Notícias de falecimento, anúncios, associações e vida local.",
+    "search": "Abra o ano e ordene por data. Veja a edição seguinte ao óbito, a secção local e os anúncios dos dias posteriores. Anote página impressa e número.",
+    "access": "Leitura no visualizador. A reutilização pode depender de autorização da Fundação Mário Soares e Maria Barroso.",
+    "api": "Não foi confirmada uma API pública para esta consulta.",
+    "fallback": "Use Citar Documento para guardar o identificador persistente. Peça a edição por data se faltar o visualizador.",
+    "checked": "2026-12-29",
+    "level": "imagem",
+    "evidence": "Li «Morreu Fernando Pessoa» na primeira coluna da p. 6 de 02/12/1935, n.º 4685, cota 05761.025.05956.",
+    "links": [
+      "https://casacomum.org/visualizador?cota=05761.025.05956"
+    ]
+  },
+  {
+    "id": "hemeroteca",
+    "name": "Hemeroteca Digital de Lisboa",
+    "region": "Lisboa",
+    "category": "Imprensa",
+    "url": "https://hemerotecadigital.cm-lisboa.pt/",
+    "coverage": "Periódicos digitalizados. Um obituário ou anúncio pode ligar uma família a uma morada e a um estabelecimento.",
+    "search": "Procure o título no catálogo de periódicos e percorra ano, mês e número. Experimente a rua sem a designação moderna.",
+    "access": "Apareceu uma verificação de navegador. Não confirmei a disponibilidade de títulos específicos nesta sessão.",
+    "api": "Não foi confirmada uma API pública para esta consulta.",
+    "fallback": "Peça o periódico à Hemeroteca Municipal. Para o Diário de Lisboa consulte também a Casa Comum.",
+    "checked": "2026-12-29",
+    "level": "bloqueado",
+    "evidence": "O início e a página de periódicos devolveram 403, sem leitura de exemplares.",
+    "links": [
+      "https://casacomum.org/arquivos?set=e_529"
+    ]
+  },
+  {
+    "id": "lima",
+    "name": "Arquivo Municipal de Ponte de Lima · jornais",
+    "region": "Viana do Castelo",
+    "category": "Imprensa",
+    "url": "https://arquivo.cm-pontedelima.pt/publicacoes/jornais-locais",
+    "coverage": "Imprensa local de proveniência municipal e privada. Útil para feiras, embarques, participações e correspondentes de aldeia.",
+    "search": "Escolha O Echo do Lima (1866–1882) ou O Commercio do Lima (1879–1919) pela data. Procure a localidade e a coluna de notícias.",
+    "access": "Lista aberta. Não prossegui para o catálogo por erro de certificado. As datas extremas não garantem todos os números.",
+    "api": "Não foi confirmada uma API pública para esta consulta.",
+    "fallback": "Peça ao arquivo a edição mais próxima e eventuais lacunas. Não ignore avisos de segurança.",
+    "checked": "2026-12-29",
+    "level": "catálogo",
+    "evidence": "A lista municipal associa O Commercio do Lima ao registo 983954 e inclui O Lethes, 1865–1870."
+  }
+]

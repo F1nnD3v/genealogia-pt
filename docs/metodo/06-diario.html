@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>06 · Diário · Caderneta</title>
+<meta name="description" content="06 · Diário — método de genealogia portuguesa.">
+<meta name="theme-color" content="#1c3f6e">
+<meta property="og:type" content="website">
+<meta property="og:title" content="06 · Diário · Caderneta">
+<meta property="og:description" content="06 · Diário — método de genealogia portuguesa.">
+<meta property="og:image" content="../assets/social.png">
+<meta property="og:locale" content="pt_PT">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" hreflang="pt-PT" href="../index.html">
+<link rel="alternate" hreflang="en" href="../en/index.html">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="../assets/marca.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="salta" href="#conteudo">Saltar para o conteúdo</a>
+<div class="azulejo" aria-hidden="true"></div>
+<header class="site">
+  <div class="wrap bar">
+    <a class="marca" href="../index.html"><b>Caderneta</b><span>genealogia portuguesa</span></a>
+    <button class="menu-toggle" aria-expanded="false" aria-controls="menu">Menu</button>
+    <nav class="menu" id="menu" aria-label="Principal">
+      <a href="../comecar/index.html">Começar</a>
+      <a href="../metodo/index.html">Método</a>
+      <a href="../prompts/index.html">Prompts</a>
+      <a href="../fontes/index.html">Fontes</a>
+      <a href="../casos/index.html">Casos</a>
+      <a href="../guia/index.html">Guia</a>
+      <a href="../en/index.html">EN</a>
+    </nav>
+  </div>
+</header>
+<main id="conteudo">
+<section class="wrap doc"><h1>06 · Diário</h1>
+<p>Uma investigação genealógica não falha por falta de fontes. Falha porque, três semanas depois,
+ninguém sabe o que já foi tentado. O diário é o instrumento que evita repetir trabalho — e é a
+única coisa que sobrevive quando a conversa com o assistente se perde.</p>
+<h2>A linha de registo</h2>
+<p>Uma linha por consulta. <strong>Incluindo as que não deram nada.</strong> Sobretudo as que não deram nada.</p>
+<pre><code>2026-12-29 | oleiros | batismos 1900 | PT/ADCTB/PRQ/POLR08/001/00012 | imagem | fl.1v assento 2: João, n. 26/11/1899, mãe Ana de Jesus, Vale dos Pinheiros | próximo: óbito 1981 em Mosteiro
+</code></pre>
+<p>Sete campos, sempre na mesma ordem:</p>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>O que é</th>
+<th>Exemplo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>data</code></td>
+<td>Dia da consulta</td>
+<td><code>2026-12-29</code></td>
+</tr>
+<tr>
+<td><code>linha</code></td>
+<td>Ramo familiar</td>
+<td><code>oleiros</code>, <code>moncao</code>, <code>lisboa-paterno</code></td>
+</tr>
+<tr>
+<td><code>pergunta</code></td>
+<td>O que se procurava</td>
+<td><code>batismos 1900</code></td>
+</tr>
+<tr>
+<td><code>onde</code></td>
+<td>Código de referência, cota, ou sítio</td>
+<td><code>PT/ADCTB/PRQ/POLR08/001/00012</code></td>
+</tr>
+<tr>
+<td><code>nível</code></td>
+<td><code>imagem</code>, <code>registo</code>, <code>catálogo</code>, <code>informação</code>, <code>bloqueado</code>, <code>nada</code></td>
+<td><code>imagem</code></td>
+</tr>
+<tr>
+<td><code>resultado</code></td>
+<td>O que se viu, em factos</td>
+<td><code>fl.1v assento 2: João, n. 26/11/1899…</code></td>
+</tr>
+<tr>
+<td><code>próximo</code></td>
+<td>A pergunta seguinte, já formulada</td>
+<td><code>óbito 1981 em Mosteiro</code></td>
+</tr>
+</tbody>
+</table>
+<p>O campo <code>próximo</code> é o que transforma um registo num plano. Escreva-o sempre, mesmo que seja
+«rever a imagem com mais contraste».</p>
+<h2>Um modelo pronto a copiar</h2>
+<pre><code class="language-markdown">| data | linha | pergunta | onde | nível | resultado | próximo |
+| --- | --- | --- | --- | --- | --- | --- |
+| 2026-12-29 | moncao | batismos 1875 | geneapt /ato/aqa6v2wab0dsb | registo | Manuel Inácio, n.18/02, b.21/02, pais António Barreiro e Rita Inácia | ver imagem no Digitarq |
+| 2026-12-29 | moncao | batismos 1875 | geneapt /ato/ae2xqs1waqw6a | registo | Manuel Augusto, n.20/03, b.27/03, pais Luciano Crespo e Maria do Carmo | comparar com o casamento do adulto |
+| 2026-12-29 | moncao | casamento do Manuel adulto | — | nada | não pesquisado | perguntar à avó em que ano casou |
+</code></pre>
+<p>Repare na terceira linha: <code>nada</code> e «não pesquisado» também são resultado. Registam uma decisão
+consciente.</p>
+<h2>O diário como memória da conversa</h2>
+<p>Um assistente de conversa esquece. Se o trabalho durar mais de uma sessão, comece a nova conversa
+assim:</p>
+<blockquote>
+<p>Vou continuar uma investigação. Colo-te o diário. Lê-o, diz-me em duas linhas onde parei, e
+propõe-me o próximo passo — um só. Não repitas nenhuma pesquisa que já esteja aqui.</p>
+</blockquote>
+<p>E cole a tabela. Isto resolve o problema mais caro da investigação com assistentes: recomeçar do
+zero.</p>
+<p>No fim de cada sessão, peça:</p>
+<blockquote>
+<p>Resume a sessão em três partes: (1) o que ficou documentado, com a citação de cada facto;
+(2) o que ficou em hipótese; (3) as três próximas perguntas, por ordem de probabilidade de
+sucesso.</p>
+</blockquote>
+<p>A terceira parte é a que faz avançar.</p>
+<h2>Identificadores</h2>
+<p>Duas famílias de identificadores, curtas e estáveis:</p>
+<ul>
+<li><strong>Pessoas</strong>: <code>P-0001</code>, <code>P-0002</code>. Nunca reutilize um número. Se descobrir que duas fichas são a
+mesma pessoa, una-as e escreva <code>P-0007 → P-0012 (fundidas em 2026-12-30, por óbito com filiação)</code>.</li>
+<li><strong>Fontes</strong>: o <code>id</code> do ficheiro em <a href="../fontes/index.html"><code>../fontes/</code></a>, por exemplo <code>digitarq</code> ou
+<code>ad-castelo-branco</code>.</li>
+</ul>
+<p>Com estes dois, uma linha do diário consegue apontar para tudo sem escrever nomes de arquivo por
+extenso.</p>
+<h2>O que guardar além das linhas</h2>
+<ol>
+<li><strong>Transcrições</strong> em <a href="../exemplos/transcricao.html"><code>../exemplos/transcricao.md</code></a> como modelo.</li>
+<li><strong>Citações completas</strong> das fontes que sustentam cada facto documentado.</li>
+<li><strong>Lista do que foi descartado</strong>, com o motivo. É o capítulo que ninguém escreve e todos
+precisam.</li>
+<li><strong>Fotografias dos documentos de família</strong>, com a proveniência («gaveta da tia Amélia, 12/2026»).</li>
+<li><strong>Perguntas em aberto para os vivos.</strong> Uma lista separada, porque tem prazo: as pessoas que
+sabem estão a envelhecer.</li>
+</ol>
+<h2>Onde guardar</h2>
+<p>Não complique. Três sítios, por ordem de robustez:</p>
+<ol>
+<li><strong>Um ficheiro de texto</strong> no computador, sincronizado ou não. Markdown ou CSV. Vive décadas.</li>
+<li><strong>As notas do telemóvel</strong>, para o registo imediato quando está à frente do ecrã do arquivo.</li>
+<li><strong>Um repositório git</strong>, se quiser histórico. Um <code>git log</code> do diário mostra a evolução das
+conclusões — incluindo as que foram corrigidas.</li>
+</ol>
+<p>O que não serve: só a conversa. As conversas fecham, mudam de modelo, perdem anexos.</p>
+<h2>Rotina de dez minutos</h2>
+<p>No fim de cada sessão, sem excepção:</p>
+<ol>
+<li>Cole as linhas novas no ficheiro.</li>
+<li>Escreva o resumo de três partes que pediu ao assistente.</li>
+<li>Actualize a lista de descartados.</li>
+<li>Deixe escrita a primeira frase da próxima sessão: «Amanhã procuro o óbito de 1981 em Mosteiro,
+para confirmar o nome da mãe.»</li>
+</ol>
+<p>Essa frase é o que faz a diferença entre um passatempo e uma investigação.</p>
+<h2>Próximo passo</h2>
+<p>Com o diário em ordem, o trabalho passa a acumular. <a href="07-arvore.html">07 · Árvore e GEDCOM</a> trata de
+o transformar num ficheiro que outras pessoas e programas conseguem abrir.</p>
+</section>
+</main>
+<footer class="site">
+  <div class="wrap">
+    <div class="colunas">
+      <div>
+        <h4>Caderneta</h4>
+        <p>Nenhum nome entra na árvore sem rasto. Um método para descobrir a ascendência portuguesa com
+        o ChatGPT ou o Claude que já tem, sem chaves de API e sem custos recorrentes.</p>
+      </div>
+      <div>
+        <h4>Começar</h4>
+        <ul>
+          <li><a href="../comecar/index.html">Em três minutos</a></li>
+          <li><a href="../prompts/01-arranque-curto.html">Prompt curto</a></li>
+          <li><a href="../guia/index.html">Guia completo</a></li>
+          <li><a href="../metodo/12-roteiro.html">A primeira hora</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Projeto</h4>
+        <ul>
+          <li><a href="../fontes/index.html">Fontes verificadas</a></li>
+          <li><a href="../casos/index.html">Casos reais</a></li>
+          <li><a href="../sobre/index.html">Sobre e licença</a></li>
+          <li><a href="https://github.com/TomasVSantos/genealogia-pt">GitHub</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="fine">Texto e código sob licença MIT. Imagens de arquivo citadas e não redistribuídas.
+    Inspirado no Genealogia Brasil, de jotage0410. Verificações de fontes com data de 2026.</p>
+  </div>
+</footer>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>06 · Research log · Caderneta</title>
+<meta name="description" content="06 · Research log — método de genealogia portuguesa.">
+<meta name="theme-color" content="#1c3f6e">
+<meta property="og:type" content="website">
+<meta property="og:title" content="06 · Research log · Caderneta">
+<meta property="og:description" content="06 · Research log — método de genealogia portuguesa.">
+<meta property="og:image" content="../../assets/social.png">
+<meta property="og:locale" content="en_GB">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" hreflang="pt-PT" href="../../index.html">
+<link rel="alternate" hreflang="en" href="../../en/index.html">
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="icon" href="../../assets/marca.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="salta" href="#conteudo">Saltar para o conteúdo</a>
+<div class="azulejo" aria-hidden="true"></div>
+<header class="site">
+  <div class="wrap bar">
+    <a class="marca" href="../../index.html"><b>Caderneta</b><span>genealogia portuguesa</span></a>
+    <button class="menu-toggle" aria-expanded="false" aria-controls="menu">Menu</button>
+    <nav class="menu" id="menu" aria-label="Principal">
+      <a href="../../comecar/index.html">Começar</a>
+      <a href="../../metodo/index.html">Método</a>
+      <a href="../../prompts/index.html">Prompts</a>
+      <a href="../../fontes/index.html">Fontes</a>
+      <a href="../../casos/index.html">Casos</a>
+      <a href="../../guia/index.html">Guia</a>
+      <a href="../../en/index.html">EN</a>
+    </nav>
+  </div>
+</header>
+<main id="conteudo">
+<section class="wrap doc"><blockquote>
+<p>English working edition. The Portuguese original in <code>metodo/</code> is the source of truth; this
+page keeps the same rules in a shorter form.</p>
+</blockquote>
+<h1>06 · Research log</h1>
+<p>A genealogy does not fail for lack of sources. It fails because, three weeks later, nobody knows what
+was already tried. The log is what prevents repeating work, and the only thing that survives when the
+chat is lost.</p>
+<h2>The log line</h2>
+<p>One line per consultation. <strong>Including the ones that produced nothing.</strong> Especially those.</p>
+<pre><code>2026-12-29 | oleiros | baptisms 1900 | PT/ADCTB/PRQ/POLR08/001/00012 | imagem |
+fl.1v entry 2: João, b. 26/11/1899, mother Ana de Jesus, Vale dos Pinheiros | next: 1981 death in Mosteiro
+</code></pre>
+<p>Seven fields, always the same order:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>What it is</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>date</code></td>
+<td>Day of the consultation</td>
+<td><code>2026-12-29</code></td>
+</tr>
+<tr>
+<td><code>line</code></td>
+<td>Family branch</td>
+<td><code>oleiros</code>, <code>moncao</code>, <code>lisbon-paternal</code></td>
+</tr>
+<tr>
+<td><code>question</code></td>
+<td>What you were looking for</td>
+<td><code>baptisms 1900</code></td>
+</tr>
+<tr>
+<td><code>where</code></td>
+<td>Reference code, cota, or site</td>
+<td><code>PT/ADCTB/PRQ/POLR08/001/00012</code></td>
+</tr>
+<tr>
+<td><code>level</code></td>
+<td><code>imagem</code>, <code>registo</code>, <code>catálogo</code>, <code>informação</code>, <code>bloqueado</code>, <code>nada</code></td>
+<td><code>imagem</code></td>
+</tr>
+<tr>
+<td><code>result</code></td>
+<td>What was seen, in facts</td>
+<td><code>fl.1v entry 2: João, b. 26/11/1899...</code></td>
+</tr>
+<tr>
+<td><code>next</code></td>
+<td>The next question, already formulated</td>
+<td><code>1981 death in Mosteiro</code></td>
+</tr>
+</tbody>
+</table>
+<p>The <code>next</code> field turns a record into a plan. Write it always, even if it is &quot;re-read the image with more
+contrast&quot;.</p>
+<h2>A template to copy</h2>
+<pre><code class="language-markdown">| date | line | question | where | level | result | next |
+| --- | --- | --- | --- | --- | --- | --- |
+| 2026-12-29 | moncao | baptisms 1875 | geneapt /ato/aqa6v2wab0dsb | registo | Manuel Inácio, b.18/02, bapt.21/02, parents António Barreiro and Rita Inacia | view image in DigitArq |
+| 2026-12-29 | moncao | baptisms 1875 | geneapt /ato/ae2xqs1waqw6a | registo | Manuel Augusto, b.20/03, bapt.27/03, parents Luciano Crespo and Maria do Carmo | compare with the adult's marriage |
+| 2026-12-29 | moncao | adult Manuel's marriage | - | nada | not searched | ask grandmother which year she married |
+</code></pre>
+<p>The third row matters: <code>nada</code> and &quot;not searched&quot; are results too. They record a conscious decision.</p>
+<h2>The log as the chat's memory</h2>
+<p>An assistant forgets. If the work spans sessions, start the new chat like this:</p>
+<blockquote>
+<p>I am continuing an investigation. I will paste the log. Read it, tell me in two lines where I stopped,
+and propose one next step. Do not repeat any search already listed.</p>
+</blockquote>
+<p>This solves the most expensive problem of research with assistants: starting from zero.</p>
+<p>At the end of every session, ask:</p>
+<blockquote>
+<p>Summarise the session in three parts: (1) what is now documented, with a citation for each fact;
+(2) what remains hypothesis; (3) the three next questions, ordered by chance of success.</p>
+</blockquote>
+<p>The third part is what moves the work forward.</p>
+<h2>Identifiers</h2>
+<ul>
+<li><strong>People</strong>: <code>P-0001</code>, <code>P-0002</code>. Never reuse a number. If two cards turn out to be one person, merge and
+write <code>P-0007 → P-0012 (merged 2026-12-30, on a death entry giving parentage)</code>.</li>
+<li><strong>Sources</strong>: the <code>id</code> from <a href="../../fontes/index.html"><code>../fontes/</code></a>, for example <code>digitarq</code> or <code>ad-castelo-branco</code>.</li>
+</ul>
+<p>With these two, a log line points at everything without writing archive names in full.</p>
+<h2>What else to keep</h2>
+<ol>
+<li>Transcriptions, in the format of <a href="../../exemplos/transcricao.html"><code>../exemplos/transcricao.md</code></a>.</li>
+<li>Full citations for every documented fact.</li>
+<li><strong>The list of what was discarded, with the reason.</strong> The chapter nobody writes and everybody needs.</li>
+<li>Photographs of family documents, with provenance (&quot;aunt Amelia's drawer, 12/2026&quot;).</li>
+<li><strong>Open questions for the living.</strong> A separate list, because it has a deadline: the people who know are
+ageing.</li>
+</ol>
+<h2>Where to store it</h2>
+<ol>
+<li><strong>A text file</strong> on your computer, synced or not. Markdown or CSV. It lasts decades.</li>
+<li><strong>Phone notes</strong>, for the immediate record when you are in front of the archive screen.</li>
+<li><strong>A git repository</strong>, if you want history. The <code>git log</code> shows how conclusions evolved, including the
+ones you corrected.</li>
+</ol>
+<p>What does not work: only the chat. Chats close, models change, attachments are lost.</p>
+<h2>The ten-minute routine</h2>
+<p>At the end of every session, without exception:</p>
+<ol>
+<li>Paste the new lines into the file.</li>
+<li>Write the three-part summary you asked for.</li>
+<li>Update the discarded list.</li>
+<li>Leave the first sentence of the next session written down.</li>
+</ol>
+<p>That sentence is what separates a hobby from an investigation.</p>
+</section>
+</main>
+<footer class="site">
+  <div class="wrap">
+    <div class="colunas">
+      <div>
+        <h4>Caderneta</h4>
+        <p>Nenhum nome entra na árvore sem rasto. Um método para descobrir a ascendência portuguesa com
+        o ChatGPT ou o Claude que já tem, sem chaves de API e sem custos recorrentes.</p>
+      </div>
+      <div>
+        <h4>Começar</h4>
+        <ul>
+          <li><a href="../../comecar/index.html">Em três minutos</a></li>
+          <li><a href="../../prompts/01-arranque-curto.html">Prompt curto</a></li>
+          <li><a href="../../guia/index.html">Guia completo</a></li>
+          <li><a href="../../metodo/12-roteiro.html">A primeira hora</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Projeto</h4>
+        <ul>
+          <li><a href="../../fontes/index.html">Fontes verificadas</a></li>
+          <li><a href="../../casos/index.html">Casos reais</a></li>
+          <li><a href="../../sobre/index.html">Sobre e licença</a></li>
+          <li><a href="https://github.com/TomasVSantos/genealogia-pt">GitHub</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="fine">Texto e código sob licença MIT. Imagens de arquivo citadas e não redistribuídas.
+    Inspirado no Genealogia Brasil, de jotage0410. Verificações de fontes com data de 2026.</p>
+  </div>
+</footer>
+<script src="../../assets/app.js" defer></script>
+</body>
+</html>

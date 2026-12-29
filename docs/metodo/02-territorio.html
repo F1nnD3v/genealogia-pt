@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>02 · Território · Caderneta</title>
+<meta name="description" content="02 · Território — método de genealogia portuguesa.">
+<meta name="theme-color" content="#1c3f6e">
+<meta property="og:type" content="website">
+<meta property="og:title" content="02 · Território · Caderneta">
+<meta property="og:description" content="02 · Território — método de genealogia portuguesa.">
+<meta property="og:image" content="../assets/social.png">
+<meta property="og:locale" content="pt_PT">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" hreflang="pt-PT" href="../index.html">
+<link rel="alternate" hreflang="en" href="../en/index.html">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="../assets/marca.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="salta" href="#conteudo">Saltar para o conteúdo</a>
+<div class="azulejo" aria-hidden="true"></div>
+<header class="site">
+  <div class="wrap bar">
+    <a class="marca" href="../index.html"><b>Caderneta</b><span>genealogia portuguesa</span></a>
+    <button class="menu-toggle" aria-expanded="false" aria-controls="menu">Menu</button>
+    <nav class="menu" id="menu" aria-label="Principal">
+      <a href="../comecar/index.html">Começar</a>
+      <a href="../metodo/index.html">Método</a>
+      <a href="../prompts/index.html">Prompts</a>
+      <a href="../fontes/index.html">Fontes</a>
+      <a href="../casos/index.html">Casos</a>
+      <a href="../guia/index.html">Guia</a>
+      <a href="../en/index.html">EN</a>
+    </nav>
+  </div>
+</header>
+<main id="conteudo">
+<section class="wrap doc"><h1>02 · Território</h1>
+<p>Um nome de terra não é um endereço. «Vale dos Pinheiros» pode ser um lugar de uma freguesia, e
+essa freguesia pode hoje pertencer a outro concelho, e o livro pode estar num arquivo distrital
+que não é o do distrito de hoje. Este módulo resolve isso antes de se procurar um único nome.</p>
+<h2>As camadas que é preciso separar</h2>
+<p>Um assento antigo identifica o sítio em quatro camadas, e as quatro mudam a ritmos diferentes.</p>
+<table>
+<thead>
+<tr>
+<th>Camada</th>
+<th>Exemplo</th>
+<th>Onde se consulta hoje</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lugar / aldeia</td>
+<td>Vale dos Pinheiros</td>
+<td>Cabeçalho e margem dos assentos; Memórias Paroquiais</td>
+</tr>
+<tr>
+<td>Freguesia (paróquia)</td>
+<td>Oleiros, orago Nossa Senhora da Conceição</td>
+<td>Tombo.pt, Digitarq, GeneaPT</td>
+</tr>
+<tr>
+<td>Concelho</td>
+<td>Oleiros</td>
+<td>Carta Administrativa; listas de concelhos extintos</td>
+</tr>
+<tr>
+<td>Distrito / diocese</td>
+<td>Castelo Branco / Portalegre</td>
+<td>Arquivo distrital; arquivo diocesano</td>
+</tr>
+</tbody>
+</table>
+<p>Duas armadilhas que custam tardes:</p>
+<ul>
+<li><strong>O distrito civil e a diocese não coincidem.</strong> Oleiros é do distrito de Castelo Branco e da
+diocese de Portalegre. Se procurar nos arquivos diocesanos de Castelo Branco, não encontra.</li>
+<li><strong>O concelho antigo desapareceu.</strong> Muitos concelhos foram extintos em 1836, 1855 e 1895, e as
+freguesias passaram para o vizinho. Um assento de 1870 pode dizer «concelho de Pedrógão» para
+uma terra que hoje é de Oleiros.</li>
+</ul>
+<h2>As quatro rotas</h2>
+<p>Não há uma porta única. Há quatro, e servem para coisas diferentes.</p>
+<h3>1. Tombo.pt — o mapa dos livros</h3>
+<p><code>https://tombo.pt</code> é o atalho mais rápido para saber <strong>que livros existem e onde estão</strong>. As
+páginas seguem um padrão previsível: <code>/d/</code> para o distrito, <code>/m/</code> para o concelho, <code>/f/</code> para a
+freguesia. Por exemplo, para Oleiros: <code>/d/castelo-branco</code>, <code>/m/olr</code>, <code>/f/olr08</code>.</p>
+<p>Cada página de freguesia lista os intervalos de batismos, casamentos e óbitos, com a ligação ao
+visualizador do arquivo. É a forma mais rápida de perceber se o ano que quer está digitalizado, e
+em que arquivo. A pesquisa por nome de terra (<code>/search?keys=Oleiros</code>) devolve homónimos de outros
+distritos: Oleiros existe também em Vila Verde, Guimarães e Ponte da Barca. <strong>Escolha sempre pelo
+distrito antes do nome.</strong></p>
+<p>Limite importante: o Tombo.pt indica onde está o livro, não o que o livro diz. Não é um índice de
+nomes.</p>
+<h3>2. Digitarq — o catálogo da rede DGLAB</h3>
+<p><code>https://digitarq.arquivos.pt</code> descreve fundos, séries, livros e documentos de dezenas de
+arquivos. É onde se confirma a cota, o código de referência, as datas extremas e quantas imagens
+tem o volume.</p>
+<p>Como pesquisar sem se perder:</p>
+<ol>
+<li><strong>Pesquisa avançada → Documentos.</strong> Combine o título da série («Livro de registo de baptismos»)
+com o arquivo, ou use directamente o <strong>código de referência</strong> quando já o tem.</li>
+<li><strong>Não pesquise nomes de pessoas no campo geral.</strong> O catálogo descreve volumes, não indexa a
+letra dos assentos. Um resultado para «Maria Fernandes» é quase sempre um livro de que ela é
+produtora ou assunto institucional, não um batismo.</li>
+<li><strong>Confirme a hierarquia.</strong> Um livro aparece dentro de uma série, dentro de um fundo. Se a
+série é de 1852–1904 e o seu ano é 1850, está no fundo errado — provavelmente no arquivo
+nacional.</li>
+<li><strong>Veja se há representação digital.</strong> A ficha diz quantas imagens tem. Sem imagens, há cota e
+nada mais.</li>
+</ol>
+<p>Duas observações de campo, de quem já lá esteve:</p>
+<ul>
+<li>O <strong>visualizador</strong> depende de JavaScript e às vezes fica em «A atualizar dados». O catálogo pode
+estar bom e o visualizador parado. Nesse caso, a cota já vale: é com ela que se escreve ao
+arquivo.</li>
+<li>Os <strong>pedidos de reprodução</strong> passaram a ser feitos em <code>https://crav.arquivos.pt/</code>. É esse o
+caminho para pedir uma digitalização.</li>
+</ul>
+<h3>3. GeneaPT — o índice de assentos</h3>
+<p><code>https://paroquiais.genea.pt</code> descreve assentos individuais: tipo, data, paróquia, livro, número
+do assento, arquivo, pessoas e filiação. É o único sítio destes que responde à pergunta «quem se
+chamava Manuel e foi batizado em Monção em 1875».</p>
+<p>Duas cautelas:</p>
+<ul>
+<li>As fichas têm um campo de <strong>confiança</strong> («Alta — vem do índice do arquivo ou da lista de um
+autor»). Isso diz de onde veio a informação, não que a leitura esteja certa.</li>
+<li>Muitas fichas dizem <strong>«imagem não ligada no arquivo»</strong>. A ficha é uma pista; o assento é outra
+coisa. Vá sempre que puder à imagem indicada na ficha.</li>
+</ul>
+<h3>4. FamilySearch — o acervo filmado</h3>
+<p><code>https://www.familysearch.org</code> tem uma parte grande dos registos paroquiais portugueses em
+microfilme, com colecções por distrito (por exemplo Braga, registos paroquiais 1530–1911, e
+processos de habilitação sacerdotal 1596–1911). Registo gratuito. Muitas imagens só se vêem
+dentro de um centro de história familiar ou com sessão iniciada.</p>
+<p>Serve para três coisas: anos que faltam nos arquivos portugueses, colecções que o arquivo
+nacional não digitalizou, e índices pesquisáveis por nome. Não serve como substituto da citação
+portuguesa: cite sempre o arquivo que detém o original, e o FamilySearch como via de acesso.</p>
+<h2>Receita: de uma terra a um livro</h2>
+<ol>
+<li><strong>Escreva a terra como a família a diz.</strong> «Vale dos Pinheiros», não «Vale de Pinheiros».</li>
+<li><strong>Procure no Tombo.pt</strong> com o nome do distrito, depois o concelho, depois a freguesia.</li>
+<li><strong>Anote os intervalos.</strong> Batismos, casamentos, óbitos — com anos de início e fim e o arquivo.</li>
+<li><strong>Verifique no Digitarq</strong> a cota, o código de referência e o número de imagens.</li>
+<li><strong>Vá ao GeneaPT</strong> procurar o nome próprio e o ano, para ver se existe índice.</li>
+<li><strong>Só então</strong> procure a imagem, e leia-a.</li>
+</ol>
+<p>Se o passo 2 devolver várias freguesias com o mesmo nome, use o orago e a diocese. O cabeçalho
+dos assentos costuma dizer «Paróquia de X, concelho de Y, diocese de Z» — é a identificação mais
+fiável que existe, porque foi escrita por quem lá estava.</p>
+<h2>Exemplo trabalhado: Oleiros</h2>
+<p>Este é o percurso completo, com dados reais, do caso <a href="../casos/oleiros.html">Qual dos três Joões era de Vale dos
+Pinheiros?</a>.</p>
+<table>
+<thead>
+<tr>
+<th>Passo</th>
+<th>O que se viu</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Freguesia</td>
+<td>Oleiros, orago Nossa Senhora da Conceição, diocese de Portalegre</td>
+</tr>
+<tr>
+<td>Fundo antigo</td>
+<td>Torre do Tombo, <code>PT/TT/PRQ/POLR08</code>, 1581–1856</td>
+</tr>
+<tr>
+<td>Fundo moderno</td>
+<td>Arquivo Distrital de Castelo Branco, <code>PT/ADCTB/PRQ/POLR08</code>, 1842–1904</td>
+</tr>
+<tr>
+<td>Série</td>
+<td>Batismos, 1852–1904</td>
+</tr>
+<tr>
+<td>Livro de 1900</td>
+<td><code>PT/ADCTB/PRQ/POLR08/001/00012</code>, cota <code>POLR08/1/Liv12B Cx 10</code></td>
+</tr>
+<tr>
+<td>Imagens</td>
+<td>35; o termo de abertura na imagem 2; assentos nas imagens 3 e 4</td>
+</tr>
+</tbody>
+</table>
+<p>Repare no que aconteceu: a mesma paróquia tem <strong>dois fundos</strong>, um no arquivo nacional e outro no
+distrital, divididos por ano. Quem procura um batismo de 1850 num e de 1900 no outro não é
+capricho: é a organização real dos papéis. E é por isso que a pergunta «em que ano» tem de vir
+antes da pergunta «em que arquivo».</p>
+<h2>Quando a freguesia já não existe</h2>
+<p>Depois de 2013 muitas freguesias foram agrupadas em «Uniões das freguesias». O nome antigo
+continua a ser o que aparece nos assentos e nas certidões, e é por ele que deve procurar. Se não
+encontrar o nome em listas actuais, procure:</p>
+<ul>
+<li>no <strong>Tombo.pt</strong>, que mantém as designações históricas;</li>
+<li>nas <strong>Memórias Paroquiais de 1758</strong>, que descrevem o termo, o orago e as anexas de cada
+paróquia;</li>
+<li>na <strong>Carta Administrativa Oficial de Portugal</strong>, para a correspondência actual.</li>
+</ul>
+<p>Uma nota para o diário: sempre que encontrar uma freguesia com dois nomes, escreva os dois. O
+próximo investigador — ou você daqui a um ano — vai precisar de ambos.</p>
+<h2>Erros frequentes</h2>
+<ul>
+<li>Procurar pelo nome da aldeia no catálogo do arquivo. O catálogo descreve volumes, não lugares.</li>
+<li>Assumir que o distrito de hoje é o distrito do assento. Use o que o documento diz.</li>
+<li>Confundir a freguesia civil com a paróquia. Em Portugal coincidem quase sempre, mas nem sempre
+no território e quase nunca na documentação.</li>
+<li>Desistir porque o visualizador não abre. A cota já é resultado; ver <a href="09-bloqueios.html">09 · Bloqueios</a>.</li>
+</ul>
+<h2>Próximo passo</h2>
+<p>Já sabe onde procurar. Antes de abrir o livro, leia <a href="03-nomes.html">03 · Nomes</a>: a forma como os
+nomes são escritos vai decidir se encontra o assento à primeira ou à quarta tentativa.</p>
+</section>
+</main>
+<footer class="site">
+  <div class="wrap">
+    <div class="colunas">
+      <div>
+        <h4>Caderneta</h4>
+        <p>Nenhum nome entra na árvore sem rasto. Um método para descobrir a ascendência portuguesa com
+        o ChatGPT ou o Claude que já tem, sem chaves de API e sem custos recorrentes.</p>
+      </div>
+      <div>
+        <h4>Começar</h4>
+        <ul>
+          <li><a href="../comecar/index.html">Em três minutos</a></li>
+          <li><a href="../prompts/01-arranque-curto.html">Prompt curto</a></li>
+          <li><a href="../guia/index.html">Guia completo</a></li>
+          <li><a href="../metodo/12-roteiro.html">A primeira hora</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Projeto</h4>
+        <ul>
+          <li><a href="../fontes/index.html">Fontes verificadas</a></li>
+          <li><a href="../casos/index.html">Casos reais</a></li>
+          <li><a href="../sobre/index.html">Sobre e licença</a></li>
+          <li><a href="https://github.com/TomasVSantos/genealogia-pt">GitHub</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="fine">Texto e código sob licença MIT. Imagens de arquivo citadas e não redistribuídas.
+    Inspirado no Genealogia Brasil, de jotage0410. Verificações de fontes com data de 2026.</p>
+  </div>
+</footer>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

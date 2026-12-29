@@ -1,0 +1,73 @@
+[
+  {
+    "id": "passaportes",
+    "name": "Registos de passaportes · Governo Civil de Lisboa (ANTT)",
+    "region": "Portugal",
+    "category": "Emigração",
+    "url": "https://digitarq.arquivos.pt/details?id=5782943",
+    "coverage": "Série «Mobilidade demográfica» do fundo do Governo Civil de Lisboa, 1839-08-28 a 1984-11. Inclui «Registos de passaportes» (1839-08-28 a 1949-08-30) e «Registos de vistos em passaportes» (1914-03 a 1944-05). Há equivalentes nos fundos dos governos civis de outros distritos.",
+    "search": "No DigitArq, pesquise o apelido e leia os itens com o título «Registos de passaporte». A descrição de cada pedido indica três campos: Requerente, Destino e Nº de passaporte — o que permite encontrar uma pessoa no catálogo, ao contrário do que acontece nos livros paroquiais.",
+    "access": "Catálogo público. Alguns volumes têm representação digital; outros só se consultam no arquivo ou por pedido de reprodução. Os visualizadores do DigitArq dependem de JavaScript e nem sempre carregam.",
+    "api": "Não confirmada. As páginas não servem o conteúdo sem execução de scripts; o Arquivo.pt preserva algumas descrições em texto.",
+    "fallback": "Se o item não abrir, use a página preservada no Arquivo.pt (textsearch com siteSearch=digitarq.arquivos.pt) e peça a reprodução em crav.arquivos.pt com a cota e o número do passaporte.",
+    "checked": "2026-12-29",
+    "level": "catálogo",
+    "evidence": "Item lido em página preservada: Requerente Manuel Rodrigues, Destino Ilha de São Tomé, Nº de passaporte 447 MM, 1871-01-02, referência PT/TT/AC/GCL/H-D/001/0009/00001, localização «Livro de Registos de Passaportes n.º 7, Sala 1; Corpo 40». A mesma instalação aparece com a referência antiga PT/ADLSB/AC/GCL/H-D/001/00009.",
+    "links": [
+      "https://digitarq.arquivos.pt/details?id=5782943",
+      "https://arquivo.pt/textsearch?q=%22registo%20de%20passaporte%22&siteSearch=digitarq.arquivos.pt"
+    ]
+  },
+  {
+    "id": "crav",
+    "name": "CRAV · pedidos de reprodução da rede DGLAB",
+    "region": "Portugal",
+    "category": "Serviços",
+    "url": "https://crav.arquivos.pt/",
+    "coverage": "Serviço de submissão de pedidos de reprodução e de consulta antecipada dos arquivos da rede DGLAB. Aparece como «Available services — Reproduction request» nas fichas do DigitArq.",
+    "search": "Não é um catálogo. Serve para pedir cópias depois de ter a referência completa.",
+    "access": "Requer sessão. As condições e os custos de reprodução são definidos por regulamento próprio (a documentação do arquivo remete para o Despacho n.º 6852/2015).",
+    "api": "Não aplicável.",
+    "fallback": "Se o serviço não funcionar, escreva ao arquivo indicando o código de referência, a cota e o fólio. Modelo de pedido em metodo/09-bloqueios.md.",
+    "checked": "2026-12-29",
+    "level": "informação",
+    "evidence": "A ficha «Registos de passaporte» e a ficha das Memórias Paroquiais indicam a submissão de pedidos em crav.arquivos.pt.",
+    "links": [
+      "https://crav.arquivos.pt/"
+    ]
+  },
+  {
+    "id": "museu-imigracao",
+    "name": "Museu da Imigração do Estado de São Paulo",
+    "region": "Brasil",
+    "category": "Emigração",
+    "url": "https://museudaimigracao.org.br/",
+    "coverage": "Instituição que detém a memória da Hospedaria dos Imigrantes de São Paulo, por onde passou uma parte muito grande da emigração portuguesa para o Brasil. Relevante para passageiros e registos de entrada.",
+    "search": "Pesquisa por nome e por navio no sítio do Museu. A base de dados não foi verificada nesta sessão.",
+    "access": "Sítio aberto. Alguns serviços exigem marcação ou pedido formal.",
+    "api": "Não confirmada.",
+    "fallback": "Procure também as colecções brasileiras do FamilySearch e os registos civis do município de destino.",
+    "checked": "2026-12-29",
+    "level": "informação",
+    "evidence": "Apenas a página inicial foi lida. Não se confirmou a cobertura da base de dados nem a existência de índices por nome.",
+    "links": [
+      "https://museudaimigracao.org.br/"
+    ]
+  },
+  {
+    "id": "purl",
+    "name": "Biblioteca Nacional Digital (bloqueado)",
+    "region": "Portugal",
+    "category": "Bloqueio",
+    "url": "https://purl.pt/",
+    "coverage": "Colecções digitalizadas da Biblioteca Nacional de Portugal: periódicos, cartografia, iconografia. Potencialmente útil para imprensa e para retratos.",
+    "search": "Não verificado.",
+    "access": "Duas tentativas resultaram em tempo de ligação esgotado, a partir desta rede, em 29/12/2026. Não indica necessariamente indisponibilidade do serviço.",
+    "api": "Não confirmada.",
+    "fallback": "Tente noutra rede ou fora de horas. Para imprensa, a Hemeroteca Digital e a Casa Comum cobrem parte do mesmo período.",
+    "checked": "2026-12-29",
+    "level": "bloqueado",
+    "evidence": "ConnectTimeoutError em purl.pt e em bnd.bnportugal.gov.pt.",
+    "links": []
+  }
+]

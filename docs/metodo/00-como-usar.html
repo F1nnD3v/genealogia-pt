@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>00 · Como usar isto com um assistente · Caderneta</title>
+<meta name="description" content="00 · Como usar isto com um assistente — método de genealogia portuguesa.">
+<meta name="theme-color" content="#1c3f6e">
+<meta property="og:type" content="website">
+<meta property="og:title" content="00 · Como usar isto com um assistente · Caderneta">
+<meta property="og:description" content="00 · Como usar isto com um assistente — método de genealogia portuguesa.">
+<meta property="og:image" content="../assets/social.png">
+<meta property="og:locale" content="pt_PT">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" hreflang="pt-PT" href="../index.html">
+<link rel="alternate" hreflang="en" href="../en/index.html">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="../assets/marca.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="salta" href="#conteudo">Saltar para o conteúdo</a>
+<div class="azulejo" aria-hidden="true"></div>
+<header class="site">
+  <div class="wrap bar">
+    <a class="marca" href="../index.html"><b>Caderneta</b><span>genealogia portuguesa</span></a>
+    <button class="menu-toggle" aria-expanded="false" aria-controls="menu">Menu</button>
+    <nav class="menu" id="menu" aria-label="Principal">
+      <a href="../comecar/index.html">Começar</a>
+      <a href="../metodo/index.html">Método</a>
+      <a href="../prompts/index.html">Prompts</a>
+      <a href="../fontes/index.html">Fontes</a>
+      <a href="../casos/index.html">Casos</a>
+      <a href="../guia/index.html">Guia</a>
+      <a href="../en/index.html">EN</a>
+    </nav>
+  </div>
+</header>
+<main id="conteudo">
+<section class="wrap doc"><h1>00 · Como usar isto com um assistente</h1>
+<p>Este método foi escrito para ser usado dentro de uma conversa normal com o ChatGPT ou o Claude,
+incluindo nas contas gratuitas e na aplicação do telemóvel. Não precisa de chaves de API, de
+terminal, nem de instalar nada.</p>
+<h2>O que o assistente consegue e não consegue</h2>
+<p>Um assistente de conversa faz muito bem três coisas:</p>
+<ol>
+<li><strong>Perguntar.</strong> Conduz uma entrevista familiar sem se cansar e sem se distrair.</li>
+<li><strong>Organizar.</strong> Transforma memórias soltas em tabelas, cronologias e listas de próximos passos.</li>
+<li><strong>Interpretar.</strong> Ajuda a ler uma imagem que você carrega, compara dois documentos e escreve a
+citação no formato certo.</li>
+</ol>
+<p>E faz mal duas coisas, que é preciso vigiar:</p>
+<ol>
+<li><strong>Inventar.</strong> Se lhe pedirem «o assento de batismo de X», pode responder com um número de
+livro, uma cota e um endereço que parecem reais e não existem. Nunca aceite uma referência que
+não conseguiu abrir.</li>
+<li><strong>Fingir que abriu.</strong> Muitos assistentes não conseguem visitar sítios com JavaScript, catálogos
+que pedem sessão ou páginas com verificação de segurança. Às vezes dizem que consultaram.
+Pergunte sempre: «transcreve as duas linhas exatas que lês» e «diz-me o endereço completo».</li>
+</ol>
+<h2>O prompt de arranque</h2>
+<p>Em <a href="../prompts/index.html"><code>../prompts/</code></a> há um bloco para colar logo na primeira mensagem. Há uma versão
+para conversas longas e uma versão curta para quando a aplicação limita o tamanho da mensagem.</p>
+<p>O bloco faz quatro coisas: diz ao assistente que fontes portuguesas existem, proíbe-o de inventar
+referências, obriga-o a fazer uma pergunta de cada vez, e define o formato do diário.</p>
+<p>Se colar um bloco for impossível — por exemplo, num telemóvel com pouco espaço — digite só isto:</p>
+<blockquote>
+<p>Faz-me perguntas, uma de cada vez, para reconstruir a minha família portuguesa. Não inventes
+registos nem ligações. Para cada facto, diz se é documentado, provável ou hipótese. No fim de
+cada resposta, escreve a linha seguinte do meu diário de pesquisa.</p>
+</blockquote>
+<p>Dá para começar com esta frase e construir o resto à medida.</p>
+<h2>Uma linha de família por conversa</h2>
+<p>Uma conversa por cada linha: os avós paternos numa, os maternos noutra, um ramo difícil numa
+terceira. Motivos práticos:</p>
+<ul>
+<li>As conversas longas perdem detalhe. O assistente começa a confundir pessoas com o mesmo nome.</li>
+<li>Quando uma conversa se estraga, perde-se menos.</li>
+<li>O diário de cada linha pode ser copiado para um ficheiro e reutilizado noutra sessão.</li>
+</ul>
+<p>No início de cada nova conversa, cole o diário anterior e diga: «isto é o que já está feito; não
+repitas estas pesquisas».</p>
+<h2>Trabalhar com imagens</h2>
+<p>No telemóvel, fotografe o ecrã do computador com o assento aberto, ou descarregue a imagem e
+anexe-a. Depois peça, por esta ordem:</p>
+<ol>
+<li>«Descreve a estrutura desta página: cabeçalho, margem, corpo do assento, assinaturas.»</li>
+<li>«Transcreve linha a linha, mantendo a grafia. Usa [...] para o que não conseguires ler.»</li>
+<li>«Agora diz-me o que é que esta transcrição <strong>não</strong> permite concluir.»</li>
+</ol>
+<p>A terceira pergunta é a mais importante e a que quase ninguém faz. É ela que impede uma leitura
+de se transformar numa certeza.</p>
+<p>Se a imagem estiver torta, escura ou cortada, corrija primeiro — recorte, aumente o contraste,
+rode. Uma imagem tratada melhora a leitura mais do que qualquer prompt.</p>
+<h2>Quando o assistente não abre a ligação</h2>
+<p>Acontece com frequência: o Digitarq precisa de JavaScript, alguns arquivos distritais têm
+verificação de segurança, a Hemeroteca devolve erro 403. O caminho é este:</p>
+<ol>
+<li>Diga: «não consegues abrir; diz-me exatamente o que precisas que eu copie».</li>
+<li>Copie o texto da página — mesmo que seja só o título, a cota e as datas.</li>
+<li>Cole no chat e continue.</li>
+</ol>
+<p>Há um truque que funciona bem: as páginas preservadas no <a href="https://arquivo.pt/">Arquivo.pt</a>
+servem texto estático, e o Tombo.pt tem uma página por paróquia com a lista de livros e as datas.
+Essas duas vias costumam dar ao assistente o que ele precisa sem qualquer plugin.</p>
+<h2>Manter o diário</h2>
+<p>No fim de cada resposta útil, peça a linha do diário. Uma linha por consulta, mesmo quando nada
+foi encontrado:</p>
+<pre><code>2026-12-29 | oleiros | batismos 1900 | PT/ADCTB/PRQ/POLR08/001/00012 | imagem lida fl.1v | assento n.º2 | João, n. 26/11/1899, mãe Ana de Jesus | próximo: óbito 1981 em Mosteiro
+</code></pre>
+<p>Copie estas linhas para as notas do telemóvel ou para um ficheiro. Ao fim de um mês, são o
+documento mais valioso que tem — e a única coisa que sobrevive à conversa.</p>
+<h2>Se a conversa começar a inventar</h2>
+<p>Sinais: aparecem cotas com um formato que os outros registos não têm; as datas ficam
+surpreendentemente redondas; o assistente cita um livro sem conseguir dizer quantas imagens tem;
+muda de resposta quando é questionado sem novos dados.</p>
+<p>Procedimento:</p>
+<ol>
+<li>Pare a linha de investigação.</li>
+<li>Peça: «lista as afirmações que fizeste nesta conversa e classifica cada uma como documentada,
+provável ou não verificada».</li>
+<li>Apague as não verificadas do diário e volte ao último ponto sólido.</li>
+</ol>
+<h2>O que nunca delegar</h2>
+<p>A conclusão. O assistente ajuda a ler, a comparar e a escrever; a decisão de que duas pessoas são
+a mesma pessoa tem de ser sua, com os documentos à frente. É a diferença entre uma árvore e uma
+coleção de coincidências.</p>
+<h2>Próximo passo</h2>
+<p>Já sabe como conduzir a conversa. O passo seguinte é saber o que perguntar: <a href="01-entrevista.html">01 · Entrevista</a>.</p>
+</section>
+</main>
+<footer class="site">
+  <div class="wrap">
+    <div class="colunas">
+      <div>
+        <h4>Caderneta</h4>
+        <p>Nenhum nome entra na árvore sem rasto. Um método para descobrir a ascendência portuguesa com
+        o ChatGPT ou o Claude que já tem, sem chaves de API e sem custos recorrentes.</p>
+      </div>
+      <div>
+        <h4>Começar</h4>
+        <ul>
+          <li><a href="../comecar/index.html">Em três minutos</a></li>
+          <li><a href="../prompts/01-arranque-curto.html">Prompt curto</a></li>
+          <li><a href="../guia/index.html">Guia completo</a></li>
+          <li><a href="../metodo/12-roteiro.html">A primeira hora</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Projeto</h4>
+        <ul>
+          <li><a href="../fontes/index.html">Fontes verificadas</a></li>
+          <li><a href="../casos/index.html">Casos reais</a></li>
+          <li><a href="../sobre/index.html">Sobre e licença</a></li>
+          <li><a href="https://github.com/TomasVSantos/genealogia-pt">GitHub</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="fine">Texto e código sob licença MIT. Imagens de arquivo citadas e não redistribuídas.
+    Inspirado no Genealogia Brasil, de jotage0410. Verificações de fontes com data de 2026.</p>
+  </div>
+</footer>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>
