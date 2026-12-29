@@ -149,8 +149,9 @@ O que está verificado está marcado com data. O que não está, está dito:
 [`fontes/a-verificar.md`](fontes/a-verificar.md) lista as pistas que ainda não foram confirmadas — os
 arquivos diocesanos, os destinos de emigração, os fundos notariais, a imprensa local.
 
-O sítio é gerado em [`docs/`](docs/) e destina-se ao GitHub Pages. **Ainda não foi publicado**, nem
-enviado anúncio nenhum, por decisão explícita do autor: nada sai sem autorização.
+O sítio está publicado em [tomasvsantos.github.io/genealogia-pt](https://tomasvsantos.github.io/genealogia-pt/),
+gerado em [`docs/`](docs/) a cada push para `main`. Não foi enviado anúncio nenhum: o sítio existe, o
+anúncio continua a depender de autorização.
 
 ## Contribuir
 

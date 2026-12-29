@@ -144,8 +144,10 @@ not an embarrassment.
 - **Not verified yet:** diocesan archives, most emigration destinations, notarial fonds, local press.
   Listed openly in [`fontes/a-verificar.md`](fontes/a-verificar.md).
 
-The site is generated into [`docs/`](docs/) for GitHub Pages. **It has not been published**, and no
-announcement has been sent: nothing ships without the author's approval.
+The site is published at
+[tomasvsantos.github.io/genealogia-pt](https://tomasvsantos.github.io/genealogia-pt/), generated into
+[`docs/`](docs/) on every push to `main`. No announcement has been sent: the site exists, the
+announcement still waits for the author's approval.
 
 ## Contributing
 
