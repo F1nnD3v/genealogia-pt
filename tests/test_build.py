@@ -32,6 +32,15 @@ def paginas_html() -> list[Path]:
     return sorted(DOCS.rglob('*.html'))
 
 
+# A árvore de ficheiro único é um documento autónomo: abre de file:// e não pode
+# depender do domínio do sítio, por isso não leva cartão nem ligação canónica.
+AUTONOMAS = {'exemplos/arvore.html'}
+
+
+def paginas_do_sitio() -> list[Path]:
+    return [p for p in paginas_html() if p.relative_to(DOCS).as_posix() not in AUTONOMAS]
+
+
 class TestesBuild(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -120,6 +129,32 @@ class TestesBuild(unittest.TestCase):
                 self.assertIn('<meta name="viewport"', texto)
                 self.assertIn('<meta name="description"', texto)
                 self.assertRegex(texto, r'<html lang="(pt-PT|en)"')
+
+    def test_a_versao_canonica_de_um_indice_e_a_pasta(self):
+        """Uma página, um endereço: é por ele que um cartão de partilha se identifica."""
+        for pagina in paginas_do_sitio():
+            with self.subTest(pagina=str(pagina.relative_to(DOCS))):
+                texto = pagina.read_text(encoding='utf-8')
+                canonica = re.search(r'<link rel="canonical" href="([^"]+)">', texto)
+                self.assertIsNotNone(canonica, 'falta a ligação canónica')
+                self.assertNotIn('index.html', canonica.group(1),
+                                 'a canónica de um índice é a pasta, não o ficheiro')
+                og_url = re.search(r'<meta property="og:url" content="([^"]+)">', texto)
+                self.assertIsNotNone(og_url, 'falta o og:url')
+                self.assertEqual(canonica.group(1), og_url.group(1), 'og:url e canonical divergem')
+
+    def test_cada_pagina_tem_cartao_para_partilha(self):
+        for pagina in paginas_do_sitio():
+            with self.subTest(pagina=str(pagina.relative_to(DOCS))):
+                texto = pagina.read_text(encoding='utf-8')
+                self.assertIn('<meta name="twitter:card" content="summary_large_image">', texto)
+                for nome, padrao in (('og:image', r'<meta property="og:image" content="([^"]+)">'),
+                                     ('twitter:image', r'<meta name="twitter:image" content="([^"]+)">')):
+                    imagem = re.search(padrao, texto)
+                    self.assertIsNotNone(imagem, f'falta o {nome}')
+                    self.assertTrue(imagem.group(1).startswith('https://'),
+                                    f'{nome} tem de ser absoluto')
+
 
     def test_sem_marcadores_por_preencher(self):
         problemas: list[str] = []

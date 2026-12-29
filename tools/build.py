@@ -714,7 +714,11 @@ def construir(destino: Path = DOCS) -> dict:
 
     def emit(rel: str, texto: str) -> None:
         caminho = destino / rel
-        escrever(caminho, texto.replace('{{absolute}}', BASE_URL + rel))
+        # A versão canónica de uma página de índice é a pasta, com barra. É essa
+        # que se partilha, e é por essa que um cartão de rede social se identifica:
+        # apontar para index.html dá três endereços à mesma página.
+        absoluto = BASE_URL + (rel[:-len('index.html')] if rel.endswith('index.html') else rel)
+        escrever(caminho, texto.replace('{{absolute}}', absoluto))
         gerados.append(caminho)
 
     if destino.exists():
