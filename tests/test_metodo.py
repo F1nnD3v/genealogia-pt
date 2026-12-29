@@ -86,6 +86,16 @@ class TestesPrompts(unittest.TestCase):
             with self.subTest(fonte=fonte):
                 self.assertIn(fonte, texto)
 
+    def test_o_prompt_da_ligacao_encaminha_para_o_repositorio(self):
+        """Um endereço, e o assistente chega às regras, ao protocolo e à competência."""
+        texto = (RAIZ / 'prompts' / '08-colar-a-ligacao.md').read_text(encoding='utf-8')
+        for alvo in ('github.com/TomasVSantos/genealogia-pt',
+                     'raw.githubusercontent.com/TomasVSantos/genealogia-pt/main/',
+                     'prompts/09-protocolo.md', 'metodo/README.md',
+                     'skills/genealogia-pt/SKILL.md'):
+            with self.subTest(alvo=alvo):
+                self.assertIn(alvo, texto)
+
 
 class TestesCasos(unittest.TestCase):
     def test_existem_seis_casos(self):

@@ -14,7 +14,7 @@ API, sem conta paga. Funcionam também na aplicação do telemóvel.
 | Quero o diário e um ficheiro GEDCOM | [`05-diario-e-arvore.md`](05-diario-e-arvore.md) |
 | O ramo emigrou | [`06-emigrantes.md`](06-emigrantes.md) |
 | Estou no telemóvel e com pressa | [`07-telemovel.md`](07-telemovel.md) |
-| Quero só colar uma ligação | [`08-colar-a-ligacao.md`](08-colar-a-ligacao.md) |
+| Quero colar uma ligação e deixar o assistente ir buscar o resto | [`08-colar-a-ligacao.md`](08-colar-a-ligacao.md) |
 | Só há espaço para uma coisa, ou o assistente está a resumir em vez de trabalhar | [`09-protocolo.md`](09-protocolo.md) |
 | Descobri uma fonte que não está no directório e quero deixá-la em ficha | [`10-contribuir.md`](10-contribuir.md) |
 

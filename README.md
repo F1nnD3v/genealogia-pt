@@ -34,7 +34,7 @@ quando não sabe.
 1. **Abra uma conversa nova** no ChatGPT ou no Claude.
 2. **Cole um prompt de arranque:** [curto](prompts/01-arranque-curto.md) ·
    [completo](prompts/02-arranque-completo.md) · [telemóvel](prompts/07-telemovel.md) ·
-   ou, se preferir, [cole a ligação do guia](prompts/08-colar-a-ligacao.md).
+   ou, se preferir, [cole a ligação do repositório](prompts/08-colar-a-ligacao.md).
 3. **Responda a uma pergunta.** Só a uma.
 
 Depois siga o [roteiro da primeira hora](metodo/12-roteiro.md). No fim, tem um nome documentado e
