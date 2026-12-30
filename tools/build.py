@@ -505,7 +505,7 @@ def sources_page(shell: str, sources: list[dict]) -> str:
 </section>
 '''
     return page(shell, title='Fontes verificadas · Caderneta',
-                  description='49 fontes portuguesas verificadas com nível de leitura: Torre do Tombo, '
+                  description='63 fontes portuguesas verificadas com nível de leitura: Torre do Tombo, '
                             'DigitArq, GeneaPT, Tombo.pt, arquivos distritais, ilhas, emigração.',
                   body=body, depth=1)
 
@@ -611,7 +611,7 @@ def guide_page(shell: str, characters: int) -> str:
     <li>Parte II — O protocolo, e o bloco que se manda ao assistente.</li>
     <li>Parte III — Os seis casos.</li>
     <li>Parte IV — Exemplos: transcrição, diário, citação.</li>
-    <li>Parte V — Tabela das 49 fontes verificadas, com nível e data.</li>
+    <li>Parte V — Tabela das 63 fontes verificadas, com nível e data.</li>
   </ul>
 </section>
 '''
