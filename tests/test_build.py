@@ -46,6 +46,16 @@ class BuildTests(unittest.TestCase):
     def setUpClass(cls):
         cls.pages = html_pages()
 
+    def test_pages_share_the_offline_theme_assets(self):
+        for name in ('tree.webp', 'inter.woff2', 'eb-garamond.woff2', 'inter-OFL.txt', 'eb-garamond-OFL.txt'):
+            self.assertEqual((ROOT / 'tools' / 'raizes' / name).read_bytes(),
+                             (DOCS / 'assets' / name).read_bytes())
+        for home in ('index.html', 'en/index.html'):
+            text = (DOCS / home).read_text(encoding='utf-8')
+            self.assertIn('<h1>Raízes</h1>', text)
+            self.assertIn('assets/tree.webp', text)
+            self.assertIn('exemplos/arvore.html', text)
+
     def test_docs_is_up_to_date(self):
         """docs/ must be exactly what the generator produces."""
         with tempfile.TemporaryDirectory() as tmp:
@@ -129,6 +139,24 @@ class BuildTests(unittest.TestCase):
                 self.assertIn('<meta name="viewport"', text)
                 self.assertIn('<meta name="description"', text)
                 self.assertRegex(text, r'<html lang="(pt-PT|en)"')
+
+    def test_translations_link_to_each_other(self):
+        """Search engines ignore the pair unless both pages exist and name each other."""
+        found = {}
+        for page in site_pages():
+            text = page.read_text(encoding='utf-8')
+            links = dict(re.findall(r'<link rel="alternate" hreflang="([^"]+)" href="([^"]+)">', text))
+            if links:
+                own = re.search(r'<link rel="canonical" href="([^"]+)">', text).group(1)
+                language = re.search(r'<html lang="([^"]+)"', text).group(1)
+                self.assertEqual(own, links[language])
+                found[own] = links
+        self.assertEqual(2 * len(list((ROOT / 'metodo').glob('*.md'))) + 2, len(found))
+        for own, links in found.items():
+            with self.subTest(page=own):
+                self.assertEqual({'pt-PT', 'en'}, set(links))
+                for other in links.values():
+                    self.assertEqual(links, found[other])
 
     def test_canonical_version_of_an_index_is_the_folder(self):
         """One page, one address: it is what a share card identifies itself by."""
