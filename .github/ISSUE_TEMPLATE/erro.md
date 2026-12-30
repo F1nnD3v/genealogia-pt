@@ -5,6 +5,8 @@ title: "correcção: "
 labels: correcção
 ---
 
+Para problemas técnicos, escreva o título e a descrição em inglês.
+
 ## O que está errado
 
 Ficheiro e linha, ou página do sítio.
