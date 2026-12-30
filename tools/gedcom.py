@@ -28,6 +28,9 @@ QUALIFIERS = {
     'after': 'AFT ',
 }
 
+# Leaves room for the level and the tag within the 255 characters of a line.
+MAX_VALUE = 240
+
 
 def _month(number: int) -> str:
     if not 1 <= number <= 12:
@@ -80,8 +83,25 @@ def _xref(identifier: str) -> str:
 
 
 def _clean(text: str) -> str:
-    """GEDCOM 5.5.1 does not like line breaks inside values."""
-    return ' '.join(str(text).split())
+    """GEDCOM 5.5.1 does not like line breaks inside values, and an @ is written twice."""
+    return ' '.join(str(text).split()).replace('@', '@@')
+
+
+def _long_value(level: int, tag: str, text: str) -> list[str]:
+    """Continue a long value with CONC: a GEDCOM 5.5.1 line has at most 255 characters.
+
+    Readers may drop spaces at the edge of a line and read @@ as a pair, so no cut
+    falls next to a space or an @.
+    """
+    value = _clean(text)
+    parts = []
+    while len(value) > MAX_VALUE:
+        cut = next((i for i in range(MAX_VALUE, 0, -1)
+                    if not {value[i - 1], value[i]} & {' ', '@'}), MAX_VALUE)
+        parts.append(value[:cut])
+        value = value[cut:]
+    parts.append(value)
+    return [f'{level} {tag} {parts[0]}'] + [f'{level + 1} CONC {part}' for part in parts[1:]]
 
 
 def _gedcom_name(person: dict) -> str:
@@ -169,13 +189,13 @@ def generate(data: dict) -> str:
     for source in sources:
         lines.append(f'0 {_xref("S" + str(source["id"]))} SOUR')
         if source.get('title'):
-            lines.append(f'1 TITL {_clean(source["title"])}')
+            lines += _long_value(1, 'TITL', source['title'])
         if source.get('author'):
-            lines.append(f'1 AUTH {_clean(source["author"])}')
+            lines += _long_value(1, 'AUTH', source['author'])
         if source.get('publication'):
-            lines.append(f'1 PUBL {_clean(source["publication"])}')
+            lines += _long_value(1, 'PUBL', source['publication'])
         if source.get('note'):
-            lines.append(f'1 NOTE {_clean(source["note"])}')
+            lines += _long_value(1, 'NOTE', source['note'])
 
     for person in people:
         lines.append(f'0 {_xref(person["id"])} INDI')
