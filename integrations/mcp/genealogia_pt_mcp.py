@@ -167,7 +167,7 @@ def tool_list_sources(args: dict[str, Any]) -> dict[str, Any]:
         sources = [f for f in sources if f['level'] == args['level']]
     if not sources:
         return _text('No source matches the filters.')
-    lines = [f"{len(sources)} fontes:", '']
+    lines = [f"{len(sources)} sources:", '']
     for f in sorted(sources, key=lambda x: x['name']):
         lines.append(f"- `{f['id']}` — {f['name']} ({f['region']}, level `{f['level']}`, "
                       f"checked on {f['checked']})")
@@ -337,7 +337,7 @@ def handle(request: Any) -> dict[str, Any] | None:
         name = params.get('name')
         handler = HANDLERS.get(name)
         if not handler:
-            return error(request_id, -32602, f'ferramenta desconhecida: {name}')
+            return error(request_id, -32602, f'unknown tool: {name}')
         try:
             return respond(request_id, handler(params.get('arguments') or {}))
         except Exception as failure:  # noqa: BLE001 — the protocol requires a response, not a crash
