@@ -619,7 +619,8 @@ Os párocos abreviavam para poupar tinta e tempo. As formas mais comuns:
 | `Mz` | Martins |
 | `Ant.ᵒ` | António |
 | `M.ᵉ` | Manuel / Maria (pelo contexto) |
-| `8bro`, `9bro`, `10bro`, `Xbro` | Outubro, Novembro, Dezembro |
+| `7bro`, `8bro`, `9bro` | Setembro, Outubro, Novembro |
+| `10bro`, `Xbro` | Dezembro |
 
 Regra de ouro: **abreviatura não é sistema, é hábito**. Confirme pelo contexto antes de a
 expandir, e escreva no diário a forma que viu. Se o documento diz `Fr.ᵒ` e você escreve
