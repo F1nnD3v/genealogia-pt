@@ -84,6 +84,19 @@ class MCPTests(unittest.TestCase):
         text = self.response(6)['result']['content'][0]['text']
         self.assertIn('Vale dos Pinheiros', text)
 
+    def test_search_and_region_ignore_accents(self):
+        def ask(name, arguments):
+            return {'jsonrpc': '2.0', 'id': 1, 'method': 'tools/call',
+                    'params': {'name': name, 'arguments': arguments}}
+        plain, accented, region, accented_region = (
+            response['result']['content'][0]['text'].splitlines()[2:] for response in converse([
+                ask('search_sources', {'term': 'evora'}), ask('search_sources', {'term': 'Évora'}),
+                ask('list_sources', {'region': 'acores'}), ask('list_sources', {'region': 'Açores'})]))
+        self.assertTrue(plain)
+        self.assertEqual(accented, plain)
+        self.assertTrue(region)
+        self.assertEqual(accented_region, region)
+
     def test_unknown_method_returns_an_error(self):
         response = self.response(7)
         self.assertEqual(-32601, response['error']['code'])
