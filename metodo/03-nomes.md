@@ -116,8 +116,7 @@ do país de destino, é frequente:
 
 - a ordem dos apelidos inverter-se («Ferreira Santos» em vez de «Santos Ferreira»);
 - um apelido cair e outro ficar («Manuel dos Santos» passa a «Manuel Santos»);
-- a grafia simplificar-se («Rodrigues» → «Rodrigues», «Gonçalves» → «Goncalves», «Simões» →
-  «Simoens»);
+- a grafia simplificar-se («Gonçalves» → «Goncalves», «Simões» → «Simoens»);
 - o nome ser traduzido («João» → «John», «José» → «Joseph», «Manuel» → «Emanuel»);
 - a idade declarada variar em três ou quatro anos.
 
