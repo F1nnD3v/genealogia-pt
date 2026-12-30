@@ -138,7 +138,7 @@ A CI faz a mesma verificação sobre o histórico, para o caso de o hook ter sid
 
 Abra um pull request para cada alteração, incluindo as alterações do mantenedor. Marque-o como
 pronto quando estiver em condições de receber revisão e consulte os comentários do CodeRabbit antes
-de integrar a alteração.
+de integrar a alteração. Para pedir revisão de novos commits, escreva `@coderabbitai review` no PR.
 
 Um PR deve poder ser revisto em cinco minutos. Para isso:
 
