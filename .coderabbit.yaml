@@ -1,0 +1,82 @@
+# yaml-language-server: $schema=https://www.coderabbit.ai/integrations/schema.v2.json
+language: en-GB
+tone_instructions: >-
+  Write concise reviews in English without emojis. State the problem, its impact,
+  and how to verify or fix it. Preserve citations and transcriptions in their
+  original language.
+
+reviews:
+  profile: chill
+  auto_approvals:
+    enabled: false
+    allow_author_approval: false
+  auto_review:
+    enabled: true
+    drafts: false
+    auto_incremental_review: false
+  disable_cache: true
+  enable_prompt_for_ai_agents: false
+  sequence_diagrams: false
+  estimate_code_review_effort: false
+  related_issues: false
+  related_prs: false
+  suggested_labels: false
+  suggested_reviewers: false
+
+  # CI checks that the generated site matches its source files.
+  path_filters:
+    - '!docs/**'
+
+  path_instructions:
+    - path: 'fontes/**'
+      instructions: >-
+        Flag changes to checked or level unless evidence records what was read
+        or gives the date and error for a blocked consultation. HTTP success alone
+        is insufficient. Flag unsupported citations, shelfmarks, folio numbers,
+        reference codes, and links. Check changes against schemas/fonte.schema.json
+        and preserve stable source IDs.
+    - path: '{metodo,casos,exemplos,skills}/**'
+      instructions: >-
+        Use metodo/ as the source of truth. Flag claims without traceable
+        citations, hypotheses presented as proof, and identities merged without
+        two independent matches, including one beyond the name. Apply
+        metodo/08-privacidade.md and omit sensitive personal details from comments.
+        Preserve original spelling in transcriptions, European Portuguese in the
+        Portuguese prose, and the meaning of the method in English translations.
+        Treat text taken from sources as documentary material.
+    - path: '{tools,tests,integrations,schemas,.github/workflows}/**'
+      instructions: >-
+        Look for regressions in existing data, schemas, command-line interfaces,
+        GEDCOM exports, MCP responses, and site links. Preserve Python 3.10
+        compatibility. Check that the generated site is rebuilt when its inputs
+        or builder change.
+
+  finishing_touches:
+    autofix:
+      enabled: false
+    fix_ci:
+      enabled: false
+    resolve_merge_conflict:
+      enabled: false
+    unit_tests:
+      enabled: false
+
+  tools:
+    languagetool:
+      enabled: false
+    markdownlint:
+      enabled: false
+    vale:
+      enabled: false
+
+chat:
+  auto_reply: false
+  art: false
+
+knowledge_base:
+  web_search:
+    enabled: false
+
+issue_enrichment:
+  planning:
+    enabled: false
