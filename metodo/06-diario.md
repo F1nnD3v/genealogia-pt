@@ -94,11 +94,11 @@ O que não serve: só a conversa. As conversas fecham, mudam de modelo, perdem a
 
 ## Rotina de dez minutos
 
-No fim de cada sessão, sem excepção:
+No fim de cada sessão, sem exceção:
 
 1. Cole as linhas novas no ficheiro.
 2. Escreva o resumo de três partes que pediu ao assistente.
-3. Actualize a lista de descartados.
+3. Atualize a lista de descartados.
 4. Deixe escrita a primeira frase da próxima sessão: «Amanhã procuro o óbito de 1981 em Mosteiro,
    para confirmar o nome da mãe.»
 

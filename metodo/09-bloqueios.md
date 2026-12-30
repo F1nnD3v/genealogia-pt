@@ -8,7 +8,7 @@ A segunda situação resolve-se. A primeira também, por correio.
 
 ## Tipos de bloqueio
 
-Estes são os que encontrámos a verificar fontes para este projecto, em Dezembro de 2026. Não são
+Estes são os que encontrámos a verificar fontes para este projeto, em Dezembro de 2026. Não são
 teóricos.
 
 | Tipo | Como se reconhece | Exemplo observado |
@@ -23,7 +23,7 @@ teóricos.
 | **Autenticação** | Pedido de conta institucional | Serviços de pedido de reprodução. |
 
 A lição geral: **um código 200 não prova acesso**. Uma página pode abrir e não conter o documento.
-Foi por isso que este projecto passou a registar, para cada fonte, o nível de leitura alcançado e a
+Foi por isso que este projeto passou a registar, para cada fonte, o nível de leitura alcançado e a
 data da verificação — e não apenas se o endereço responde.
 
 ## E se as imagens estiverem no maço?
@@ -49,7 +49,7 @@ O nível `imagem` vale apenas para o que leu. Cite a ficha e a imagem concreta d
 
 Desça um degrau de cada vez. Pare quando funcionar.
 
-1. **Rota alternativa em Portugal.** O Tombo.pt liga ao visualizador actual; o NÓS Portugueses
+1. **Rota alternativa em Portugal.** O Tombo.pt liga ao visualizador atual; o NÓS Portugueses
    conduz pelo livro; o GeneaPT pode ter o assento indexado. Mudar de porta resolve mais do que
    se espera.
 2. **Arquivo web.** `https://arquivo.pt/textsearch?q=%22termo%22&siteSearch=digitarq.arquivos.pt`
@@ -57,13 +57,13 @@ Desça um degrau de cada vez. Pare quando funcionar.
    `https://arquivo.pt/noFrame/replay/AAAAMMDDHHMMSS/https://…` abre a página como estava. Serve
    para ler descrições, cotas e, às vezes, transcrições antigas — não para ver imagens.
 3. **FamilySearch.** Muitos livros foram microfilmados antes de qualquer digitalização. Procure a
-   colecção do distrito e o ano. Registo gratuito.
+   coleção do distrito e o ano. Registo gratuito.
 4. **Pedido ao arquivo.** Um email bem escrito resolve o que nenhum sítio resolve. Modelo abaixo.
 5. **Arquivo diocesano ou mitra.** Para assentos paroquiais, há muitas vezes uma cópia na diocese,
    sobretudo para os livros mais antigos.
 6. **Presencial.** Se o documento é decisivo e o ramo é grande, uma manhã no arquivo distrital
    equivale a meses de tentativa e erro.
-7. **Registar e seguir.** Se nada funcionar, escreva no diário: `bloqueado`, a data, o erro exacto.
+7. **Registar e seguir.** Se nada funcionar, escreva no diário: `bloqueado`, a data, o erro exato.
    Depois mude de pergunta. Há sempre outra pergunta possível.
 
 ## O email que funciona
@@ -107,7 +107,7 @@ Para a rede DGLAB, os pedidos de reprodução fazem-se em `https://crav.arquivos
 
 > Este visualizador não abre em modo automatizado. Não tentes adivinhar o conteúdo. Ajuda-me a
 > escrever um pedido ao arquivo com estes dados: [cota, série, assento, nomes, datas]. Pergunta-me
-> o que faltar, uma coisa de cada vez. No fim, actualiza a linha do diário com `bloqueado`, a data
+> o que faltar, uma coisa de cada vez. No fim, atualiza a linha do diário com `bloqueado`, a data
 > e o motivo.
 
 Isto transforma um bloqueio num resultado. E impede o pior comportamento possível de um assistente:
@@ -127,7 +127,7 @@ a margem, digitalização de 2007 a 72 dpi. Antes de desistir:
 
 - Não inventar uma cota para «preencher» o diário.
 - Não copiar a descrição de um livro e apresentá-la como se tivesse lido o assento.
-- Não contornar protecções técnicas com automatismos. Se um sítio pede verificação, o pedido é para
+- Não contornar proteções técnicas com automatismos. Se um sítio pede verificação, o pedido é para
   uma pessoa; escreva ao arquivo.
 - Não citar uma imagem que não abriu. Se só viu a ficha, cite a ficha e diga isso mesmo.
 

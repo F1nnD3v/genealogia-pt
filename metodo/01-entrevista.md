@@ -22,9 +22,9 @@ horas de pesquisa. Peça para ver, e fotografar:
 - **Fotografias.** Vire todas: o verso costuma ter nomes, datas e «no dia do casamento com…».
   Uma fotografia de grupo sem legenda ainda serve: quem está de pé, quem está sentado, quem usa
   luto.
-- **Objectos com iniciais** — alianças, relógios, terços, louça com monograma.
+- **Objetos com iniciais** — alianças, relógios, terços, louça com monograma.
 
-Fotografie com luz indirecta, sem flash a direito, e registe de onde veio cada papel. A
+Fotografie com luz indireta, sem flash a direito, e registe de onde veio cada papel. A
 proveniência de um documento caseiro é parte da prova: «estava na gaveta da tia Amélia» não é o
 mesmo que «veio num envelope de um primo que não conheço».
 

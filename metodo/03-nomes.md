@@ -33,7 +33,7 @@ Até ao século XX, a ordem era escolhida pela família e variava. Era comum:
 - um exposto receber os apelidos de quem o criou, ou do santo do dia.
 
 A regra moderna — apelidos maternos primeiro, paternos por último — generaliza-se no século XX,
-e mesmo aí com excepções. Portanto:
+e mesmo aí com exceções. Portanto:
 
 > A ordem dos apelidos é uma pista, nunca uma prova. A prova é a frase de filiação no assento.
 
@@ -56,7 +56,7 @@ os avós na ordem marido–mulher.
 | «filho de pais incógnitos» / «exposto» / «enjeitado» | Abandonado à roda. | O assento dá a data da exposição, o enxoval, por vezes uma tira com o nome. Ver [caso do sinal](../casos/sinal.md). |
 | «de pai incógnito» | Só a mãe é nomeada. | A paternidade não está documentada; não a invente a partir do apelido. |
 | «vulgo» / «alcunha» | Nome por que era conhecido. | Excelente para reconhecer a pessoa noutros documentos, mau para indexar. |
-| «morador em» / «natural de» | Residência actual / naturalidade. | São lugares diferentes. Um assento pode ter três: nascimento, morada, batismo. |
+| «morador em» / «natural de» | Residência atual / naturalidade. | São lugares diferentes. Um assento pode ter três: nascimento, morada, batismo. |
 | «assistente» / «presente» | Estava no ato. | Não é parente por definição, mas muitas vezes é. |
 | «padrinho» / «madrinha» / «testemunha» | Função no ato. | Parentes, vizinhos ou patrões. Uma tabela de padrinhos repetidos revela famílias aliadas. |
 | «D.», «Dona», «Licenciado», «Capitão» | Tratamento social. | Indica posição, e por vezes outro fundo documental. |

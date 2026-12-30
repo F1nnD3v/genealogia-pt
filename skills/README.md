@@ -1,7 +1,7 @@
 # Competência para agentes
 
 Uma competência portátil que ensina um agente a conduzir investigação genealógica portuguesa: as
-regras, os níveis de leitura, a sequência de trabalho, o directório de fontes e as ajudas de
+regras, os níveis de leitura, a sequência de trabalho, o diretório de fontes e as ajudas de
 paleografia.
 
 Serve Claude, ChatGPT, Vibe, Cursor e qualquer agente que aceite ficheiros `SKILL.md` com
@@ -13,13 +13,13 @@ frontmatter YAML.
 skills/genealogia-pt/
 ├── SKILL.md                 as regras e o modo de trabalho
 └── referencias/
-    ├── fontes.md            o directório em tabela, com nível de leitura
+    ├── fontes.md            o diretório em tabela, com nível de leitura
     └── paleografia.md       letras, abreviaturas, fórmulas e latim
 ```
 
 ## Instalar
 
-**Claude Code / Vibe (âmbito do projecto):** copie a pasta para `.claude/skills/` ou `.vibe/skills/`.
+**Claude Code / Vibe (âmbito do projeto):** copie a pasta para `.claude/skills/` ou `.vibe/skills/`.
 
 ```bash
 mkdir -p .vibe/skills
@@ -33,7 +33,7 @@ mkdir -p ~/.vibe/skills
 cp -r skills/genealogia-pt ~/.vibe/skills/
 ```
 
-**Claude.ai (projecto ou conta com competências):** carregue `SKILL.md` como instrução de projecto e
+**Claude.ai (projeto ou conta com competências):** carregue `SKILL.md` como instrução de projeto e
 anexe os dois ficheiros de `referencias/`.
 
 **ChatGPT:** as competências não são um formato suportado. Cole o `SKILL.md` como instrução do GPT

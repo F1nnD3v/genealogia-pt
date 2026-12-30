@@ -65,14 +65,14 @@ DNS, e `repositoriohistorico.pt` apresentava erro de certificado. A Travessa e o
 
 O que **não** foi verificado nesta edição, e por isso não é apresentado como facto: quantas
 paróquias de cada ilha estão digitalizadas, e se os registos civis das conservatórias açorianas
-estão publicados. Quem precisar disso deve perguntar directamente à instituição — e, se descobrir,
+estão publicados. Quem precisar disso deve perguntar diretamente à instituição — e, se descobrir,
 corrigir este documento. É para isso que serve um repositório.
 
 ### Porque os Açores são um caso à parte
 
 - **Povoamento tardio e poucos fundadores.** As ilhas foram povoadas entre os séculos XV e XVII por
   um número reduzido de famílias. O resultado é uma endogamia profunda: os mesmos vinte apelidos
-  repetem-se em toda a ilha, e os casamentos entre primos são a regra, não a excepção.
+  repetem-se em toda a ilha, e os casamentos entre primos são a regra, não a exceção.
 - **Consequência para a investigação:** o nome não distingue quase nada. O que distingue é o
   **lugar**, a **casa**, e a **dispensa de impedimento** — porque um casamento entre parentes
   exigia um processo que descreve o parentesco por escrito, com nomes.

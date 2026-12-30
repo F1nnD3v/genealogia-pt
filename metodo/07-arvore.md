@@ -79,7 +79,7 @@ Etiquetas que vai usar:
 | `MARR` / `DIV` | Casamento, divórcio |
 | `DATE` / `PLAC` | Data e lugar de um evento |
 | `FAMC` / `FAMS` | Família como filho / como cônjuge |
-| `SOUR` + `PAGE` | Fonte e local exacto dentro dela |
+| `SOUR` + `PAGE` | Fonte e local exato dentro dela |
 | `NOTE` | Nota livre |
 | `CHAR UTF-8` | Codificação. Sem esta linha, os acentos corrompem. |
 
@@ -89,13 +89,13 @@ O GEDCOM tem modificadores, e usá-los é a diferença entre uma árvore rigoros
 
 | Situação | Escreva | Porquê |
 | --- | --- | --- |
-| Leu a data no documento | `2 DATE 15 JAN 1900` | Data exacta, documentada. |
+| Leu a data no documento | `2 DATE 15 JAN 1900` | Data exata, documentada. |
 | Calculou a partir da idade | `2 DATE ABT 1866` | Aproximada. |
 | Só sabe que é antes de | `2 DATE BEF 1911` | Limite superior. |
 | Só sabe que é depois de | `2 DATE AFT 1893` | Limite inferior. |
 | Intervalo conhecido | `2 DATE BET 1893 AND 1895` | Faixa. |
 
-Nunca escreva uma data exacta que não leu. Um `ABT 1866` é informação; um `12 MAR 1866` inventado
+Nunca escreva uma data exata que não leu. Um `ABT 1866` é informação; um `12 MAR 1866` inventado
 é lixo que se propaga para sempre.
 
 ## Lugares: uma convenção só
@@ -111,7 +111,7 @@ Exemplo: `Vale dos Pinheiros, Oleiros, Oleiros, Castelo Branco, Portugal`. Se o 
 
 ## Fontes dentro do GEDCOM
 
-Cada facto documentado deve levar a sua fonte, com o local exacto:
+Cada facto documentado deve levar a sua fonte, com o local exato:
 
 ```
 1 BAPM

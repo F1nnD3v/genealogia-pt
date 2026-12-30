@@ -74,7 +74,7 @@ guarda. Para publicar:
 - não publique imagens de arquivo cuja reutilização exija autorização — ligue para a página em vez
   de copiar o ficheiro.
 
-É por isso que este projecto **não redistribui imagens de arquivo**. Cita e liga.
+É por isso que este projeto **não redistribui imagens de arquivo**. Cita e liga.
 
 ## Testes de ADN
 
@@ -98,13 +98,13 @@ computador. Em planos gratuitos, pode ser usada para melhorar o serviço. Faça 
 
 ## Checklist antes de publicar
 
-- [ ] Nenhuma pessoa viva identificável, excepto com acordo escrito.
+- [ ] Nenhuma pessoa viva identificável, exceto com acordo escrito.
 - [ ] Nenhum menor, em caso algum.
 - [ ] Sem moradas, telefones, emails ou números de identificação.
 - [ ] Causas de morte omitidas para falecidos depois de 1970, salvo se a família quiser.
 - [ ] Citações completas, com ligação para o arquivo e não cópia da imagem.
 - [ ] Condições de reprodução verificadas para cada imagem usada.
-- [ ] Uma frase clara no sítio a dizer como pedir correcção ou remoção.
+- [ ] Uma frase clara no sítio a dizer como pedir correção ou remoção.
 
 A última linha é a mais importante de todas. Um sítio de genealogia que não tem forma de ser
 corrigido não é um projeto comunitário.

@@ -6,7 +6,7 @@ Uma ficha por assento. Copie o bloco e preencha. O que não se sabe fica em bran
 ## Assento
 
 - **Tipo:** batismo | casamento | óbito | outro
-- **Data do acto:** AAAA-MM-DD (como está no documento: «aos quinze dias do mês de Janeiro de 1900»)
+- **Data do ato:** AAAA-MM-DD (como está no documento: «aos quinze dias do mês de Janeiro de 1900»)
 - **Fólio e face:** fl. 1v
 - **Número do assento:** 2
 - **Livro:** Livro de registo de baptismos de 1900
@@ -57,7 +57,7 @@ Uma ficha por assento. Copie o bloco e preencha. O que não se sabe fica em bran
 
 - `[…]` — omissão ou ilegível.
 - `[ilegível: n palavras]` — sabe-se o tamanho mas não o texto.
-- `[?]` — dúvida de letra, não correcção.
+- `[?]` — dúvida de letra, não correção.
 - `[sic]` — o documento contradiz-se.
 - `[margem:]` — nota marginal.
 - `[averbamento:]` — registo posterior, por outra mão.

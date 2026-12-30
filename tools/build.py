@@ -271,7 +271,7 @@ def guide_markdown() -> str:
     parts.append(sources_directory_markdown())
 
     parts.append('\n---\n\nEste guia foi gerado por `tools/build.py` a partir dos ficheiros do '
-                  'repositório. Se encontrar um erro, a correcção faz-se no ficheiro original.\n')
+                  'repositório. Se encontrar um erro, a correção faz-se no ficheiro original.\n')
     return '\n'.join(parts)
 
 
@@ -520,7 +520,7 @@ def sources_page(shell: str, sources: list[dict]) -> str:
   <p>Escolha o ficheiro em <code>fontes/</code>, preencha todos os campos do esquema
   <code>fontes/../schemas/fonte.schema.json</code>, verifique de facto, e descreva em
   <code>evidence</code> o que viu, com nomes e datas. Se não conseguiu entrar, use
-  <code>level: "blocked"</code> e o erro exacto. Corra os testes antes de propor a alteração.</p>
+  <code>level: "blocked"</code> e o erro exato. Corra os testes antes de propor a alteração.</p>
 </section>
 '''
     return page(shell, title='Fontes verificadas · Raízes',
@@ -662,7 +662,7 @@ def about_page(shell: str, sources: list[dict]) -> str:
 
   <h2>Licença</h2>
   <p>Código e texto sob licença MIT. Ver o ficheiro <code>LICENSE</code> no repositório. As imagens de
-  arquivo citadas pertencem aos respectivos detentores e <strong>não</strong> são redistribuídas: são
+  arquivo citadas pertencem aos respetivos detentores e <strong>não</strong> são redistribuídas: são
   citadas e ligadas, porque as condições de reprodução variam e algumas exigem autorização.</p>
 
   <h2>Estado</h2>
@@ -676,7 +676,7 @@ def about_page(shell: str, sources: list[dict]) -> str:
   do que este documento sobre um arquivo, essa é a contribuição mais valiosa que pode dar.</p>
 
   <h2>Contacto</h2>
-  <p>Correcções e remoções: abra uma issue no <a href="{GITHUB}">repositório</a>. Um projeto de
+  <p>Correções e remoções: abra uma issue no <a href="{GITHUB}">repositório</a>. Um projeto de
   genealogia que não tem forma de ser corrigido não é um projeto comunitário.</p>
 </section>
 '''

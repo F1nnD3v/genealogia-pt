@@ -22,7 +22,7 @@ documentos. Nenhum dos dois é verdade.
 O resultado é sempre o mesmo: uma árvore com trinta nomes, nenhuma citação, e três pessoas que nunca
 existiram.
 
-Este projecto faz o contrário. Ensina um assistente de conversa a conduzir uma investigação
+Este projeto faz o contrário. Ensina um assistente de conversa a conduzir uma investigação
 portuguesa — entrevista, território, nomes, paleografia, prova, diário, GEDCOM — e ensina-o a parar
 quando não sabe.
 
@@ -130,7 +130,7 @@ Uma fonte `bloqueado` fica no ficheiro. Um código 200 não prova acesso, e um v
 resultado, não uma vergonha. Em Dezembro de 2026, várias fichas do DigitArq devolveram apenas «A
 atualizar dados»; isso está registado, com data.
 
-## O que este projecto não faz
+## O que este projeto não faz
 
 - **Não promete registos.** Entre 1911 e hoje perdeu-se muito papel; antes de 1911 perdeu-se mais. O
   método diz «não encontrei», nunca «não existe», sem provas.
@@ -164,5 +164,5 @@ publicado sob licença MIT. A estrutura de trabalho — entrevistar uma pessoa d
 de hipótese, registar o que falhou — vem de lá, e o crédito é dele. O texto português é escrito de
 novo e trata fontes portuguesas.
 
-Código e texto sob [licença MIT](LICENSE). As imagens de arquivo citadas pertencem aos respectivos
+Código e texto sob [licença MIT](LICENSE). As imagens de arquivo citadas pertencem aos respetivos
 detentores e **não** são redistribuídas.

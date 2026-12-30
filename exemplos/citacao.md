@@ -18,7 +18,7 @@ Elementos, por ordem:
 4. **Código de referência**, entre crases.
 5. **Cota**, quando existe.
 6. **Fólio e face**, e **número do assento**.
-7. **Tipo de acto e nome**, e a **data do acto**.
+7. **Tipo de ato e nome**, e a **data do ato**.
 8. **Endereço da imagem**, e a **data de consulta**.
 
 ## Citação curta (para texto corrido)
@@ -49,7 +49,7 @@ Diga sempre **que é um índice**. Uma ficha de índice citada como se fosse o a
 > passaporte n.º 447 MM, 1871-01-02, `PT/TT/AC/GCL/H-D/001/0009/00001`; descrição lida em página
 > preservada, sem acesso à imagem (consultado em 29/12/2026).
 
-Note a frase final: **sem acesso à imagem**. Sem ela, o leitor supõe que se leu o acto.
+Note a frase final: **sem acesso à imagem**. Sem ela, o leitor supõe que se leu o ato.
 
 ## Citação de memória familiar
 
