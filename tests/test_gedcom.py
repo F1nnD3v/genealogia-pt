@@ -91,6 +91,19 @@ class ValidationTests(unittest.TestCase):
         data['families'].append({'id': 'F-0004', 'children': []})
         self.assertTrue(any('without any spouse' in p for p in gedcom.validate(data)))
 
+    def test_detects_missing_source(self):
+        data = json.loads(json.dumps(DATA))
+        data['people'][0]['events'][0]['source'] = '99'
+        data['families'][0]['marriage'] = {'source': '98'}
+        self.assertEqual(['F-0001: cites source 98, which is not in the file',
+                          'P-0001: cites source 99, which is not in the file'],
+                         gedcom.validate(data))
+
+    def test_detects_invalid_marriage_date(self):
+        data = json.loads(json.dumps(DATA))
+        data['families'][0]['marriage'] = {'date': '31/02/1874'}
+        self.assertEqual(['F-0001: invalid day: 31/02/1874'], gedcom.validate(data))
+
 
 class GenerationTests(unittest.TestCase):
     @classmethod
@@ -132,6 +145,11 @@ class GenerationTests(unittest.TestCase):
     def test_source_linked_to_the_baptism(self):
         self.assertIn('2 SOUR @S2@', self.ged)
         self.assertIn('3 PAGE fl. 1v', self.ged)
+
+    def test_marriage_known_only_by_its_source_is_kept(self):
+        data = json.loads(json.dumps(DATA))
+        data['families'][0]['marriage'] = {'source': '1'}
+        self.assertIn('1 MARR\r\n2 SOUR @S1@\r\n', gedcom.generate(data))
 
     def test_repository_file_is_up_to_date(self):
         current = (ROOT / 'exemplos' / 'familia.ged').read_text(encoding='utf-8')

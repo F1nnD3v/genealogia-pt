@@ -130,6 +130,17 @@ def validate(data: dict) -> list[str]:
             problems.append(f'invalid identifier: {i!r}')
 
     known = set(ids)
+    sources = {str(source.get('id')) for source in data.get('sources', [])}
+
+    def check_event(owner: str, event: dict) -> None:
+        if event.get('date'):
+            try:
+                gedcom_date(event['date'], event.get('qualifier', 'exact'))
+            except ValueError as error:
+                problems.append(f'{owner}: {error}')
+        if event.get('source') and str(event['source']) not in sources:
+            problems.append(f'{owner}: cites source {event["source"]}, which is not in the file')
+
     families_per_child: dict[str, int] = {}
     for family in families:
         family_id = family.get('id', '?')
@@ -145,6 +156,7 @@ def validate(data: dict) -> list[str]:
             families_per_child[child] = families_per_child.get(child, 0) + 1
         if not family.get('husband_id') and not family.get('wife_id'):
             problems.append(f'{family_id}: family without any spouse')
+        check_event(family_id, family.get('marriage') or {})
 
     for person, n in families_per_child.items():
         if n > 1:
@@ -152,11 +164,7 @@ def validate(data: dict) -> list[str]:
 
     for person in people:
         for event in person.get('events', []):
-            if 'date' in event:
-                try:
-                    gedcom_date(event['date'], event.get('qualifier', 'exact'))
-                except ValueError as error:
-                    problems.append(f'{person.get("id")}: {error}')
+            check_event(person.get('id'), event)
     return problems
 
 
@@ -226,7 +234,7 @@ def generate(data: dict) -> str:
         for child in family.get('children', []):
             lines.append(f'1 CHIL {_xref(child)}')
         marriage = family.get('marriage') or {}
-        if marriage.get('date') or marriage.get('place'):
+        if marriage.get('date') or marriage.get('place') or marriage.get('source'):
             lines.append('1 MARR')
             if marriage.get('date'):
                 lines.append(f'2 DATE {gedcom_date(marriage["date"])}')
