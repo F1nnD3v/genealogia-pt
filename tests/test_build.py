@@ -140,6 +140,24 @@ class BuildTests(unittest.TestCase):
                 self.assertIn('<meta name="description"', text)
                 self.assertRegex(text, r'<html lang="(pt-PT|en)"')
 
+    def test_translations_link_to_each_other(self):
+        """Search engines ignore the pair unless both pages exist and name each other."""
+        found = {}
+        for page in site_pages():
+            text = page.read_text(encoding='utf-8')
+            links = dict(re.findall(r'<link rel="alternate" hreflang="([^"]+)" href="([^"]+)">', text))
+            if links:
+                own = re.search(r'<link rel="canonical" href="([^"]+)">', text).group(1)
+                language = re.search(r'<html lang="([^"]+)"', text).group(1)
+                self.assertEqual(own, links[language])
+                found[own] = links
+        self.assertEqual(2 * len(list((ROOT / 'metodo').glob('*.md'))) + 2, len(found))
+        for own, links in found.items():
+            with self.subTest(page=own):
+                self.assertEqual({'pt-PT', 'en'}, set(links))
+                for other in links.values():
+                    self.assertEqual(links, found[other])
+
     def test_canonical_version_of_an_index_is_the_folder(self):
         """One page, one address: it is what a share card identifies itself by."""
         for page in site_pages():
