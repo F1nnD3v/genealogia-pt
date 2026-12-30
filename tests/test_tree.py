@@ -92,6 +92,11 @@ class Views(unittest.TestCase):
         self.assertEqual({'P-0001': 'probable', 'P-0002': 'hypothesis', 'P-0004': 'documented'},
                          statuses)
 
+    def test_surname_already_in_the_name_is_not_repeated(self):
+        self.assertEqual('Ana Crespo', tree.name({'name': 'Ana Crespo', 'surname': 'Crespo'}))
+        self.assertEqual('Ana Crespo', tree.name({'name': 'Ana', 'surname': 'Crespo'}))
+        self.assertEqual('Ana', tree.name({'name': 'Ana'}))
+
     def test_fan_centres_on_the_chosen_person(self):
         data = load_json(EXAMPLE)
         family = tree.model(data)
