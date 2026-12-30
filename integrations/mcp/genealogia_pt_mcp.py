@@ -28,6 +28,7 @@ from __future__ import annotations
 
 import json
 import sys
+import unicodedata
 from pathlib import Path
 from typing import Any
 
@@ -148,6 +149,12 @@ TOOLS = [
 ]
 
 
+def _fold(text: Any) -> str:
+    """Lower case without accents, so that «evora» finds «Évora»."""
+    decomposed = unicodedata.normalize('NFD', str(text).lower())
+    return ''.join(c for c in decomposed if not unicodedata.combining(c))
+
+
 def _text(content: str) -> dict[str, Any]:
     return {'content': [{'type': 'text', 'text': content}]}
 
@@ -155,7 +162,7 @@ def _text(content: str) -> dict[str, Any]:
 def tool_list_sources(args: dict[str, Any]) -> dict[str, Any]:
     sources = _sources()
     if args.get('region'):
-        sources = [f for f in sources if f['region'].lower() == str(args['region']).lower()]
+        sources = [f for f in sources if _fold(f['region']) == _fold(args['region']).strip()]
     if args.get('level'):
         sources = [f for f in sources if f['level'] == args['level']]
     if not sources:
@@ -195,7 +202,8 @@ def tool_search_sources(args: dict[str, Any]) -> dict[str, Any]:
     if not term:
         return _text('Provide a term.')
     fields = ('name', 'coverage', 'search', 'access', 'evidence', 'region', 'category')
-    found = [f for f in _sources() if any(term in str(f.get(c, '')).lower() for c in fields)]
+    folded = _fold(term)
+    found = [f for f in _sources() if any(folded in _fold(f.get(c, '')) for c in fields)]
     if not found:
         return _text(f'Nothing found for {term!r}.')
     return _text('\n'.join(
@@ -301,10 +309,14 @@ def error(request_id: Any, code: int, message: str) -> dict[str, Any]:
     return {'jsonrpc': '2.0', 'id': request_id, 'error': {'code': code, 'message': message}}
 
 
-def handle(request: dict[str, Any]) -> dict[str, Any] | None:
+def handle(request: Any) -> dict[str, Any] | None:
+    if not isinstance(request, dict):
+        return error(None, -32600, 'The request must be a JSON object')
     method = request.get('method')
     request_id = request.get('id')
     params = request.get('params') or {}
+    if not isinstance(params, dict):
+        return None if request_id is None else error(request_id, -32602, 'params must be a JSON object')
 
     if method == 'initialize':
         return respond(request_id, {
