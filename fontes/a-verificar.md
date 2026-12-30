@@ -1,10 +1,10 @@
 # A verificar
 
-Pistas recolhidas durante a investigação que **não** foram confirmadas por leitura directa. Ficam
+Pistas recolhidas durante a investigação que **não** foram confirmadas por leitura direta. Ficam
 aqui como trabalho para a próxima contribuição. Não são fontes: são sítios onde uma fonte pode
 estar.
 
-A regra é a do resto do projecto: enquanto não houver uma ficha concreta lida, com data, não entra
+A regra é a do resto do projeto: enquanto não houver uma ficha concreta lida, com data, não entra
 em [`nacional.json`](nacional.json) nem nos outros ficheiros.
 
 ## Arquivos diocesanos e mitras
@@ -24,7 +24,7 @@ em [`nacional.json`](nacional.json) nem nos outros ficheiros.
 
 | Destino | Pista a verificar |
 | --- | --- |
-| Estados Unidos | Listas de passageiros e naturalizações; colecções por estado. |
+| Estados Unidos | Listas de passageiros e naturalizações; coleções por estado. |
 | Havaí | Emigração contratada madeirense e açoriana, 1878–1913; arquivos estaduais e sociedades portuguesas. |
 | Venezuela | Emigração madeirense do século XX; associações regionais. |
 | Guiana e Bermudas | Emigração madeirense oitocentista, sobretudo ligada ao trabalho contratado. |

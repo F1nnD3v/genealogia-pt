@@ -27,7 +27,7 @@ Duas coisas que tornam este fundo diferente de todos os outros, e que quase ning
 
 1. **O catálogo indexa o nome do requerente e o destino.** Ao contrário dos livros paroquiais, os
    registos de passaporte aparecem descritos **item a item**. Isto significa que uma pesquisa por
-   apelido no DigitArq pode devolver, directamente, uma linha como: «Registos de passaporte —
+   apelido no DigitArq pode devolver, diretamente, uma linha como: «Registos de passaporte —
    Requerente: Manuel Rodrigues — Destino: Ilha de São Tomé — Nº de passaporte: 447 MM».
 2. **Há volumes com representação digital.** O livro de registos de passaportes de 1920-02 a
    1922-07 (`PT/ADLSB/AC/GCL/H-D/001/00009`) tem imagens. Outros volumes não têm.
@@ -63,7 +63,7 @@ Havaí, a Guiana e o Brasil.
 
 ### 3. Registos consulares e diplomáticos
 
-Actos praticados em consulados portugueses no estrangeiro — casamentos, óbitos, registos de
+Atos praticados em consulados portugueses no estrangeiro — casamentos, óbitos, registos de
 matrícula de cidadãos. A documentação do Ministério dos Negócios Estrangeiros tem os seus próprios
 instrumentos de descrição, e muitos consulados remetiam cópias ao registo civil em Portugal.
 
@@ -80,18 +80,18 @@ Depende do país, e a qualidade varia muito. O que é comum a todos:
 - **Registos paroquiais e civis do país de destino** — as crianças nascidas lá aparecem, e ligam a
   família ao local.
 
-Roteiros por destino, com o que foi verificado para este projecto e o que ainda não foi:
+Roteiros por destino, com o que foi verificado para este projeto e o que ainda não foi:
 
 | Destino | Onde começar | Estado |
 | --- | --- | --- |
-| Brasil | Museu da Imigração de São Paulo (hospedaria dos imigrantes); colecções brasileiras do FamilySearch | Sítio do Museu abre; base de dados não verificada |
+| Brasil | Museu da Imigração de São Paulo (hospedaria dos imigrantes); coleções brasileiras do FamilySearch | Sítio do Museu abre; base de dados não verificada |
 | Estados Unidos | Listas de passageiros e censos no FamilySearch; naturalizações | Via de acesso profunda, não verificada nesta edição |
 | Havaí | Emigração contratada madeirense e açoriana para as plantações de cana, 1878–1913 | Processos de passaporte na Madeira; arquivos havaianos por verificar |
 | São Tomé e Príncipe | Serviçais contratados, sobretudo entre 1870 e 1910 | Série de passaportes verificada (ver exemplo acima) |
 | Venezuela | Emigração madeirense do século XX | Por verificar |
 | França e Alemanha | Emigração económica dos anos 60 e 70 | Por verificar; dados de pessoas vivas |
 
-Quando um destino está «por verificar», este projecto diz isso em vez de inventar um roteiro. É
+Quando um destino está «por verificar», este projeto diz isso em vez de inventar um roteiro. É
 preferível uma lacuna honesta a um caminho falso.
 
 ## O cartão de travessia

@@ -6,7 +6,7 @@ aqui decide-se o que é verdade.
 ## Pesos diferentes para coisas diferentes
 
 Nem todas as fontes valem o mesmo, e o peso não depende de o sítio ser oficial. Depende de **quem
-escreveu, quando, e com que conhecimento directo**.
+escreveu, quando, e com que conhecimento direto**.
 
 | Ordem | Tipo de fonte | Peso | Cuidado |
 | --- | --- | --- | --- |
@@ -47,12 +47,12 @@ Não escolha o que lhe agrada. Faça a análise por escrito, com estes cinco cri
 
 1. **Proximidade ao facto.** Quem escreveu mais perto do acontecimento? Um batismo escrito no dia
    vale mais do que um óbito escrito sessenta anos depois.
-2. **Conhecimento directo.** O pároco viu a criança e conhecia a mãe. O funcionário do registo
+2. **Conhecimento direto.** O pároco viu a criança e conhecia a mãe. O funcionário do registo
    civil de 1981 copiou o que lhe disseram.
 3. **Interesse do autor.** Um assento de óbito que declara filiação serve para efeitos de herança;
    um assento de batismo serve para provar o sacramento. O interesse molda o que se escreve.
 4. **Independência.** As duas fontes derivam do mesmo original? Se sim, há uma só.
-5. **Coerência com o resto.** A versão que exige três excepções é mais fraca do que a que não
+5. **Coerência com o resto.** A versão que exige três exceções é mais fraca do que a que não
    exige nenhuma.
 
 E depois há o critério que resolve metade dos casos: **nenhum dos dois está errado**. Muitos
@@ -66,7 +66,7 @@ numa tira sobreposta, diz «Não está baptizada», com uma data lida como 12 de
 
 A leitura preguiçosa escolhe uma. A leitura correta pergunta:
 
-- **Quem escreveu cada uma?** Provavelmente mãos diferentes, com objectivos diferentes: quem
+- **Quem escreveu cada uma?** Provavelmente mãos diferentes, com objetivos diferentes: quem
   entregou a criança e quem a recebeu na roda.
 - **Quando?** A tira pode ser posterior, e registar uma verificação feita à chegada.
 - **Para que serve?** A tira pode existir precisamente para corrigir a informação do bilhete.
@@ -77,7 +77,7 @@ pela roda, e procurar uma anotação de batismo «sub conditione» — a fórmul
 se a criança já estava batizada.
 
 Um conflito bem documentado é mais útil do que uma certeza inventada. E é transmissível: quem ler
-o seu diário sabe exactamente o que fazer a seguir.
+o seu diário sabe exatamente o que fazer a seguir.
 
 ## Nascimento não é batismo
 
@@ -113,7 +113,7 @@ Vale a pena dizer isto em voz alta, porque é contra-intuitivo:
 - **O nome igual.** Em Monção, no mesmo livro, no mesmo ano, há dois Manueis. Ver
   [caso](../casos/moncao.md).
 - **A idade igual.** Duas pessoas nascem no mesmo ano em cada freguesia, todos os anos.
-- **A mesma freguesia.** As pessoas casavam dentro da paróquia; é o esperado, não a excepção.
+- **A mesma freguesia.** As pessoas casavam dentro da paróquia; é o esperado, não a exceção.
 - **O apelido raro.** Ajuda muito — um `Bizarro` em Oleiros é quase certamente parente — mas
   `quase` não é `documentado`. Use-o para priorizar, não para concluir.
 - **A coincidência de padrinhos.** É um indício forte de aliança familiar. Indício, não prova.
@@ -165,7 +165,7 @@ A terceira frase é a que quase ninguém escreve, e é a que dá credibilidade �
 
 A exigência de esgotar as fontes, citar com precisão, correlacionar, resolver conflitos e
 fundamentar a conclusão é a mesma da norma genealógica internacional conhecida por *Genealogical
-Proof Standard*. Este método adopta-a por ser a única forma de uma árvore resistir a ser lida por
+Proof Standard*. Este método adota-a por ser a única forma de uma árvore resistir a ser lida por
 um estranho.
 
 ## Próximo passo

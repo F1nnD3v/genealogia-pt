@@ -34,7 +34,7 @@ procura uma pessoa:
 - **Destino** — para onde ia;
 - **Número do passaporte**.
 
-Isto significa que uma pesquisa por apelido no catálogo pode devolver directamente uma linha com o
+Isto significa que uma pesquisa por apelido no catálogo pode devolver diretamente uma linha com o
 seu bisavô. Poucos guias de genealogia portuguesa mencionam este fundo, e menos ainda o facto de
 estar indexado por nome.
 
@@ -68,7 +68,7 @@ antepassado era alfabetizado.
 
 **Isto é o que o ato deve conter. Não é o que foi lido.** Nesta edição não se abriu a imagem do
 livro n.º 7: o catálogo está descrito, o volume não está confirmado como digitalizado. O próximo
-passo é exactamente esse.
+passo é exatamente esse.
 
 ## O contexto: São Tomé em 1871
 

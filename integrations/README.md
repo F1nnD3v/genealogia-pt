@@ -11,7 +11,7 @@ quiser ligar as fontes verificadas a um agente, sem as copiar à mão.
 ## Porque não há mais nada
 
 Não há servidor, base de dados, autenticação nem API paga. O projeto é um repositório de texto e
-dados. Um serviço a correr seria custo recorrente e um ponto de falha — exactamente o que este
+dados. Um serviço a correr seria custo recorrente e um ponto de falha — exatamente o que este
 projeto promete não ter.
 
 É por isso que o caminho principal é copiar e colar, e o caminho avançado é local.
@@ -33,5 +33,5 @@ requisitos:
 
 1. Só biblioteca padrão, ou dependências declaradas e leves.
 2. Nada de escrita fora de uma pasta indicada pelo utilizador.
-3. Nada de contornar protecções técnicas dos arquivos.
+3. Nada de contornar proteções técnicas dos arquivos.
 4. Um teste em `tests/` que corra sem rede.

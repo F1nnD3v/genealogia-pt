@@ -51,7 +51,7 @@ Aproveite a informação e cite-a.
 
 ## O que não se conseguiu
 
-A pesquisa exige interacção no navegador — os campos são submetidos por um formulário que devolve a
+A pesquisa exige interação no navegador — os campos são submetidos por um formulário que devolve a
 página, e não foi possível obter um resultado concreto em modo automatizado. Portanto este caso
 **não apresenta um casal madeirense identificado**. Apresenta o instrumento, verificado, e o
 percurso para o usar.
@@ -63,9 +63,9 @@ percurso para o usar.
 
 1. **Reunir** dois nomes e uma paróquia provável, pela entrevista familiar
    ([01 · Entrevista](../metodo/01-entrevista.md)).
-2. **Pesquisar** no DRABL pela paróquia e por uma década, não por um ano exacto. Grafias variam;
+2. **Pesquisar** no DRABL pela paróquia e por uma década, não por um ano exato. Grafias variam;
    anos também.
-3. **Anotar** os campos exactos da entrada: nomes dos dois, data, livro, e o fólio se aparecer.
+3. **Anotar** os campos exatos da entrada: nomes dos dois, data, livro, e o fólio se aparecer.
 4. **Confirmar** na imagem do livro, através da pesquisa integrada da Travessa
    (`travessa-abm.madeira.gov.pt`), que reúne arquivos e bibliotecas da Madeira, incluindo a área de
    genealogia com batismos, nascimentos, casamentos e **processos de passaportes**.

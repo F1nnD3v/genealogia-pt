@@ -72,14 +72,14 @@ contra os assentos vizinhos**. Um `1` lido como `4` produz uma pessoa a viver at
 
 ## Calendários
 
-Portugal adoptou o calendário gregoriano em **1582**: ao dia 4 de Outubro seguiu-se o dia 15. Um
+Portugal adotou o calendário gregoriano em **1582**: ao dia 4 de Outubro seguiu-se o dia 15. Um
 assento de Outubro de 1582 pode ter uma data que hoje parece impossível. Antes disso, as datas são
 julianas. Não «corrija» a data do documento; anote-a como está e, se precisar, indique a conversão
 à parte.
 
 ## Três passagens, não uma
 
-Não tente ler tudo. Faça três passagens, com objectivos diferentes.
+Não tente ler tudo. Faça três passagens, com objetivos diferentes.
 
 1. **Estrutura.** Onde começa e acaba o assento? Qual é a margem, qual é o corpo? Encontre as
    datas e os nomes próprios, ignore o resto.
@@ -129,7 +129,7 @@ O que não funciona: pedir ao assistente para «encontrar» o assento em bases d
 consegue abrir; aceitar uma transcrição sem a imagem à frente; pedir tradução para português
 moderno e usar essa versão como se fosse o documento.
 
-Sobre a qualidade real: em impressos modernos e em índices dactilografados, um bom assistente de
+Sobre a qualidade real: em impressos modernos e em índices datilografados, um bom assistente de
 visão acerta quase tudo. Em manuscrito do século XVIII, ajuda a decifrar letras e a reconhecer
 fórmulas, mas **erra nomes próprios com frequência**. A regra é simples: ele propõe, você confirma
 na imagem.

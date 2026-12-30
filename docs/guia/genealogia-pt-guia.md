@@ -277,9 +277,9 @@ horas de pesquisa. Peça para ver, e fotografar:
 - **Fotografias.** Vire todas: o verso costuma ter nomes, datas e «no dia do casamento com…».
   Uma fotografia de grupo sem legenda ainda serve: quem está de pé, quem está sentado, quem usa
   luto.
-- **Objectos com iniciais** — alianças, relógios, terços, louça com monograma.
+- **Objetos com iniciais** — alianças, relógios, terços, louça com monograma.
 
-Fotografie com luz indirecta, sem flash a direito, e registe de onde veio cada papel. A
+Fotografie com luz indireta, sem flash a direito, e registe de onde veio cada papel. A
 proveniência de um documento caseiro é parte da prova: «estava na gaveta da tia Amélia» não é o
 mesmo que «veio num envelope de um primo que não conheço».
 
@@ -436,7 +436,7 @@ tem o volume.
 Como pesquisar sem se perder:
 
 1. **Pesquisa avançada → Documentos.** Combine o título da série («Livro de registo de baptismos»)
-   com o arquivo, ou use directamente o **código de referência** quando já o tem.
+   com o arquivo, ou use diretamente o **código de referência** quando já o tem.
 2. **Não pesquise nomes de pessoas no campo geral.** O catálogo descreve volumes, não indexa a
    letra dos assentos. Um resultado para «Maria Fernandes» é quase sempre um livro de que ela é
    produtora ou assunto institucional, não um batismo.
@@ -470,11 +470,11 @@ Duas cautelas:
 ### 4. FamilySearch — o acervo filmado
 
 `https://www.familysearch.org` tem uma parte grande dos registos paroquiais portugueses em
-microfilme, com colecções por distrito (por exemplo Braga, registos paroquiais 1530–1911, e
+microfilme, com coleções por distrito (por exemplo Braga, registos paroquiais 1530–1911, e
 processos de habilitação sacerdotal 1596–1911). Registo gratuito. Muitas imagens só se vêem
 dentro de um centro de história familiar ou com sessão iniciada.
 
-Serve para três coisas: anos que faltam nos arquivos portugueses, colecções que o arquivo
+Serve para três coisas: anos que faltam nos arquivos portugueses, coleções que o arquivo
 nacional não digitalizou, e índices pesquisáveis por nome. Não serve como substituto da citação
 portuguesa: cite sempre o arquivo que detém o original, e o FamilySearch como via de acesso.
 
@@ -514,12 +514,12 @@ antes da pergunta «em que arquivo».
 
 Depois de 2013 muitas freguesias foram agrupadas em «Uniões das freguesias». O nome antigo
 continua a ser o que aparece nos assentos e nas certidões, e é por ele que deve procurar. Se não
-encontrar o nome em listas actuais, procure:
+encontrar o nome em listas atuais, procure:
 
 - no **Tombo.pt**, que mantém as designações históricas;
 - nas **Memórias Paroquiais de 1758**, que descrevem o termo, o orago e as anexas de cada
   paróquia;
-- na **Carta Administrativa Oficial de Portugal**, para a correspondência actual.
+- na **Carta Administrativa Oficial de Portugal**, para a correspondência atual.
 
 Uma nota para o diário: sempre que encontrar uma freguesia com dois nomes, escreva os dois. O
 próximo investigador — ou você daqui a um ano — vai precisar de ambos.
@@ -575,7 +575,7 @@ Até ao século XX, a ordem era escolhida pela família e variava. Era comum:
 - um exposto receber os apelidos de quem o criou, ou do santo do dia.
 
 A regra moderna — apelidos maternos primeiro, paternos por último — generaliza-se no século XX,
-e mesmo aí com excepções. Portanto:
+e mesmo aí com exceções. Portanto:
 
 > A ordem dos apelidos é uma pista, nunca uma prova. A prova é a frase de filiação no assento.
 
@@ -598,7 +598,7 @@ os avós na ordem marido–mulher.
 | «filho de pais incógnitos» / «exposto» / «enjeitado» | Abandonado à roda. | O assento dá a data da exposição, o enxoval, por vezes uma tira com o nome. Ver [caso do sinal](https://github.com/TomasVSantos/genealogia-pt/blob/main/casos/sinal.md). |
 | «de pai incógnito» | Só a mãe é nomeada. | A paternidade não está documentada; não a invente a partir do apelido. |
 | «vulgo» / «alcunha» | Nome por que era conhecido. | Excelente para reconhecer a pessoa noutros documentos, mau para indexar. |
-| «morador em» / «natural de» | Residência actual / naturalidade. | São lugares diferentes. Um assento pode ter três: nascimento, morada, batismo. |
+| «morador em» / «natural de» | Residência atual / naturalidade. | São lugares diferentes. Um assento pode ter três: nascimento, morada, batismo. |
 | «assistente» / «presente» | Estava no ato. | Não é parente por definição, mas muitas vezes é. |
 | «padrinho» / «madrinha» / «testemunha» | Função no ato. | Parentes, vizinhos ou patrões. Uma tabela de padrinhos repetidos revela famílias aliadas. |
 | «D.», «Dona», «Licenciado», «Capitão» | Tratamento social. | Indica posição, e por vezes outro fundo documental. |
@@ -776,14 +776,14 @@ contra os assentos vizinhos**. Um `1` lido como `4` produz uma pessoa a viver at
 
 ## Calendários
 
-Portugal adoptou o calendário gregoriano em **1582**: ao dia 4 de Outubro seguiu-se o dia 15. Um
+Portugal adotou o calendário gregoriano em **1582**: ao dia 4 de Outubro seguiu-se o dia 15. Um
 assento de Outubro de 1582 pode ter uma data que hoje parece impossível. Antes disso, as datas são
 julianas. Não «corrija» a data do documento; anote-a como está e, se precisar, indique a conversão
 à parte.
 
 ## Três passagens, não uma
 
-Não tente ler tudo. Faça três passagens, com objectivos diferentes.
+Não tente ler tudo. Faça três passagens, com objetivos diferentes.
 
 1. **Estrutura.** Onde começa e acaba o assento? Qual é a margem, qual é o corpo? Encontre as
    datas e os nomes próprios, ignore o resto.
@@ -833,7 +833,7 @@ O que não funciona: pedir ao assistente para «encontrar» o assento em bases d
 consegue abrir; aceitar uma transcrição sem a imagem à frente; pedir tradução para português
 moderno e usar essa versão como se fosse o documento.
 
-Sobre a qualidade real: em impressos modernos e em índices dactilografados, um bom assistente de
+Sobre a qualidade real: em impressos modernos e em índices datilografados, um bom assistente de
 visão acerta quase tudo. Em manuscrito do século XVIII, ajuda a decifrar letras e a reconhecer
 fórmulas, mas **erra nomes próprios com frequência**. A regra é simples: ele propõe, você confirma
 na imagem.
@@ -894,7 +894,7 @@ aqui decide-se o que é verdade.
 ## Pesos diferentes para coisas diferentes
 
 Nem todas as fontes valem o mesmo, e o peso não depende de o sítio ser oficial. Depende de **quem
-escreveu, quando, e com que conhecimento directo**.
+escreveu, quando, e com que conhecimento direto**.
 
 | Ordem | Tipo de fonte | Peso | Cuidado |
 | --- | --- | --- | --- |
@@ -935,12 +935,12 @@ Não escolha o que lhe agrada. Faça a análise por escrito, com estes cinco cri
 
 1. **Proximidade ao facto.** Quem escreveu mais perto do acontecimento? Um batismo escrito no dia
    vale mais do que um óbito escrito sessenta anos depois.
-2. **Conhecimento directo.** O pároco viu a criança e conhecia a mãe. O funcionário do registo
+2. **Conhecimento direto.** O pároco viu a criança e conhecia a mãe. O funcionário do registo
    civil de 1981 copiou o que lhe disseram.
 3. **Interesse do autor.** Um assento de óbito que declara filiação serve para efeitos de herança;
    um assento de batismo serve para provar o sacramento. O interesse molda o que se escreve.
 4. **Independência.** As duas fontes derivam do mesmo original? Se sim, há uma só.
-5. **Coerência com o resto.** A versão que exige três excepções é mais fraca do que a que não
+5. **Coerência com o resto.** A versão que exige três exceções é mais fraca do que a que não
    exige nenhuma.
 
 E depois há o critério que resolve metade dos casos: **nenhum dos dois está errado**. Muitos
@@ -954,7 +954,7 @@ numa tira sobreposta, diz «Não está baptizada», com uma data lida como 12 de
 
 A leitura preguiçosa escolhe uma. A leitura correta pergunta:
 
-- **Quem escreveu cada uma?** Provavelmente mãos diferentes, com objectivos diferentes: quem
+- **Quem escreveu cada uma?** Provavelmente mãos diferentes, com objetivos diferentes: quem
   entregou a criança e quem a recebeu na roda.
 - **Quando?** A tira pode ser posterior, e registar uma verificação feita à chegada.
 - **Para que serve?** A tira pode existir precisamente para corrigir a informação do bilhete.
@@ -965,7 +965,7 @@ pela roda, e procurar uma anotação de batismo «sub conditione» — a fórmul
 se a criança já estava batizada.
 
 Um conflito bem documentado é mais útil do que uma certeza inventada. E é transmissível: quem ler
-o seu diário sabe exactamente o que fazer a seguir.
+o seu diário sabe exatamente o que fazer a seguir.
 
 ## Nascimento não é batismo
 
@@ -1001,7 +1001,7 @@ Vale a pena dizer isto em voz alta, porque é contra-intuitivo:
 - **O nome igual.** Em Monção, no mesmo livro, no mesmo ano, há dois Manueis. Ver
   [caso](https://github.com/TomasVSantos/genealogia-pt/blob/main/casos/moncao.md).
 - **A idade igual.** Duas pessoas nascem no mesmo ano em cada freguesia, todos os anos.
-- **A mesma freguesia.** As pessoas casavam dentro da paróquia; é o esperado, não a excepção.
+- **A mesma freguesia.** As pessoas casavam dentro da paróquia; é o esperado, não a exceção.
 - **O apelido raro.** Ajuda muito — um `Bizarro` em Oleiros é quase certamente parente — mas
   `quase` não é `documentado`. Use-o para priorizar, não para concluir.
 - **A coincidência de padrinhos.** É um indício forte de aliança familiar. Indício, não prova.
@@ -1053,7 +1053,7 @@ A terceira frase é a que quase ninguém escreve, e é a que dá credibilidade �
 
 A exigência de esgotar as fontes, citar com precisão, correlacionar, resolver conflitos e
 fundamentar a conclusão é a mesma da norma genealógica internacional conhecida por *Genealogical
-Proof Standard*. Este método adopta-a por ser a única forma de uma árvore resistir a ser lida por
+Proof Standard*. Este método adota-a por ser a única forma de uma árvore resistir a ser lida por
 um estranho.
 
 ## Próximo passo
@@ -1159,11 +1159,11 @@ O que não serve: só a conversa. As conversas fecham, mudam de modelo, perdem a
 
 ## Rotina de dez minutos
 
-No fim de cada sessão, sem excepção:
+No fim de cada sessão, sem exceção:
 
 1. Cole as linhas novas no ficheiro.
 2. Escreva o resumo de três partes que pediu ao assistente.
-3. Actualize a lista de descartados.
+3. Atualize a lista de descartados.
 4. Deixe escrita a primeira frase da próxima sessão: «Amanhã procuro o óbito de 1981 em Mosteiro,
    para confirmar o nome da mãe.»
 
@@ -1258,7 +1258,7 @@ Etiquetas que vai usar:
 | `MARR` / `DIV` | Casamento, divórcio |
 | `DATE` / `PLAC` | Data e lugar de um evento |
 | `FAMC` / `FAMS` | Família como filho / como cônjuge |
-| `SOUR` + `PAGE` | Fonte e local exacto dentro dela |
+| `SOUR` + `PAGE` | Fonte e local exato dentro dela |
 | `NOTE` | Nota livre |
 | `CHAR UTF-8` | Codificação. Sem esta linha, os acentos corrompem. |
 
@@ -1268,13 +1268,13 @@ O GEDCOM tem modificadores, e usá-los é a diferença entre uma árvore rigoros
 
 | Situação | Escreva | Porquê |
 | --- | --- | --- |
-| Leu a data no documento | `2 DATE 15 JAN 1900` | Data exacta, documentada. |
+| Leu a data no documento | `2 DATE 15 JAN 1900` | Data exata, documentada. |
 | Calculou a partir da idade | `2 DATE ABT 1866` | Aproximada. |
 | Só sabe que é antes de | `2 DATE BEF 1911` | Limite superior. |
 | Só sabe que é depois de | `2 DATE AFT 1893` | Limite inferior. |
 | Intervalo conhecido | `2 DATE BET 1893 AND 1895` | Faixa. |
 
-Nunca escreva uma data exacta que não leu. Um `ABT 1866` é informação; um `12 MAR 1866` inventado
+Nunca escreva uma data exata que não leu. Um `ABT 1866` é informação; um `12 MAR 1866` inventado
 é lixo que se propaga para sempre.
 
 ## Lugares: uma convenção só
@@ -1290,7 +1290,7 @@ Exemplo: `Vale dos Pinheiros, Oleiros, Oleiros, Castelo Branco, Portugal`. Se o 
 
 ## Fontes dentro do GEDCOM
 
-Cada facto documentado deve levar a sua fonte, com o local exacto:
+Cada facto documentado deve levar a sua fonte, com o local exato:
 
 ```
 1 BAPM
@@ -1436,7 +1436,7 @@ guarda. Para publicar:
 - não publique imagens de arquivo cuja reutilização exija autorização — ligue para a página em vez
   de copiar o ficheiro.
 
-É por isso que este projecto **não redistribui imagens de arquivo**. Cita e liga.
+É por isso que este projeto **não redistribui imagens de arquivo**. Cita e liga.
 
 ## Testes de ADN
 
@@ -1460,13 +1460,13 @@ computador. Em planos gratuitos, pode ser usada para melhorar o serviço. Faça 
 
 ## Checklist antes de publicar
 
-- [ ] Nenhuma pessoa viva identificável, excepto com acordo escrito.
+- [ ] Nenhuma pessoa viva identificável, exceto com acordo escrito.
 - [ ] Nenhum menor, em caso algum.
 - [ ] Sem moradas, telefones, emails ou números de identificação.
 - [ ] Causas de morte omitidas para falecidos depois de 1970, salvo se a família quiser.
 - [ ] Citações completas, com ligação para o arquivo e não cópia da imagem.
 - [ ] Condições de reprodução verificadas para cada imagem usada.
-- [ ] Uma frase clara no sítio a dizer como pedir correcção ou remoção.
+- [ ] Uma frase clara no sítio a dizer como pedir correção ou remoção.
 
 A última linha é a mais importante de todas. Um sítio de genealogia que não tem forma de ser
 corrigido não é um projeto comunitário.
@@ -1489,7 +1489,7 @@ A segunda situação resolve-se. A primeira também, por correio.
 
 ## Tipos de bloqueio
 
-Estes são os que encontrámos a verificar fontes para este projecto, em Dezembro de 2026. Não são
+Estes são os que encontrámos a verificar fontes para este projeto, em Dezembro de 2026. Não são
 teóricos.
 
 | Tipo | Como se reconhece | Exemplo observado |
@@ -1504,14 +1504,14 @@ teóricos.
 | **Autenticação** | Pedido de conta institucional | Serviços de pedido de reprodução. |
 
 A lição geral: **um código 200 não prova acesso**. Uma página pode abrir e não conter o documento.
-Foi por isso que este projecto passou a registar, para cada fonte, o nível de leitura alcançado e a
+Foi por isso que este projeto passou a registar, para cada fonte, o nível de leitura alcançado e a
 data da verificação — e não apenas se o endereço responde.
 
 ## A escada dos sete degraus
 
 Desça um degrau de cada vez. Pare quando funcionar.
 
-1. **Rota alternativa em Portugal.** O Tombo.pt liga ao visualizador actual; o NÓS Portugueses
+1. **Rota alternativa em Portugal.** O Tombo.pt liga ao visualizador atual; o NÓS Portugueses
    conduz pelo livro; o GeneaPT pode ter o assento indexado. Mudar de porta resolve mais do que
    se espera.
 2. **Arquivo web.** `https://arquivo.pt/textsearch?q=%22termo%22&siteSearch=digitarq.arquivos.pt`
@@ -1519,13 +1519,13 @@ Desça um degrau de cada vez. Pare quando funcionar.
    `https://arquivo.pt/noFrame/replay/AAAAMMDDHHMMSS/https://…` abre a página como estava. Serve
    para ler descrições, cotas e, às vezes, transcrições antigas — não para ver imagens.
 3. **FamilySearch.** Muitos livros foram microfilmados antes de qualquer digitalização. Procure a
-   colecção do distrito e o ano. Registo gratuito.
+   coleção do distrito e o ano. Registo gratuito.
 4. **Pedido ao arquivo.** Um email bem escrito resolve o que nenhum sítio resolve. Modelo abaixo.
 5. **Arquivo diocesano ou mitra.** Para assentos paroquiais, há muitas vezes uma cópia na diocese,
    sobretudo para os livros mais antigos.
 6. **Presencial.** Se o documento é decisivo e o ramo é grande, uma manhã no arquivo distrital
    equivale a meses de tentativa e erro.
-7. **Registar e seguir.** Se nada funcionar, escreva no diário: `bloqueado`, a data, o erro exacto.
+7. **Registar e seguir.** Se nada funcionar, escreva no diário: `bloqueado`, a data, o erro exato.
    Depois mude de pergunta. Há sempre outra pergunta possível.
 
 ## O email que funciona
@@ -1569,7 +1569,7 @@ Para a rede DGLAB, os pedidos de reprodução fazem-se em `https://crav.arquivos
 
 > Este visualizador não abre em modo automatizado. Não tentes adivinhar o conteúdo. Ajuda-me a
 > escrever um pedido ao arquivo com estes dados: [cota, série, assento, nomes, datas]. Pergunta-me
-> o que faltar, uma coisa de cada vez. No fim, actualiza a linha do diário com `bloqueado`, a data
+> o que faltar, uma coisa de cada vez. No fim, atualiza a linha do diário com `bloqueado`, a data
 > e o motivo.
 
 Isto transforma um bloqueio num resultado. E impede o pior comportamento possível de um assistente:
@@ -1589,7 +1589,7 @@ a margem, digitalização de 2007 a 72 dpi. Antes de desistir:
 
 - Não inventar uma cota para «preencher» o diário.
 - Não copiar a descrição de um livro e apresentá-la como se tivesse lido o assento.
-- Não contornar protecções técnicas com automatismos. Se um sítio pede verificação, o pedido é para
+- Não contornar proteções técnicas com automatismos. Se um sítio pede verificação, o pedido é para
   uma pessoa; escreva ao arquivo.
 - Não citar uma imagem que não abriu. Se só viu a ficha, cite a ficha e diga isso mesmo.
 
@@ -1636,7 +1636,7 @@ Duas coisas que tornam este fundo diferente de todos os outros, e que quase ning
 
 1. **O catálogo indexa o nome do requerente e o destino.** Ao contrário dos livros paroquiais, os
    registos de passaporte aparecem descritos **item a item**. Isto significa que uma pesquisa por
-   apelido no DigitArq pode devolver, directamente, uma linha como: «Registos de passaporte —
+   apelido no DigitArq pode devolver, diretamente, uma linha como: «Registos de passaporte —
    Requerente: Manuel Rodrigues — Destino: Ilha de São Tomé — Nº de passaporte: 447 MM».
 2. **Há volumes com representação digital.** O livro de registos de passaportes de 1920-02 a
    1922-07 (`PT/ADLSB/AC/GCL/H-D/001/00009`) tem imagens. Outros volumes não têm.
@@ -1672,7 +1672,7 @@ Havaí, a Guiana e o Brasil.
 
 ### 3. Registos consulares e diplomáticos
 
-Actos praticados em consulados portugueses no estrangeiro — casamentos, óbitos, registos de
+Atos praticados em consulados portugueses no estrangeiro — casamentos, óbitos, registos de
 matrícula de cidadãos. A documentação do Ministério dos Negócios Estrangeiros tem os seus próprios
 instrumentos de descrição, e muitos consulados remetiam cópias ao registo civil em Portugal.
 
@@ -1689,18 +1689,18 @@ Depende do país, e a qualidade varia muito. O que é comum a todos:
 - **Registos paroquiais e civis do país de destino** — as crianças nascidas lá aparecem, e ligam a
   família ao local.
 
-Roteiros por destino, com o que foi verificado para este projecto e o que ainda não foi:
+Roteiros por destino, com o que foi verificado para este projeto e o que ainda não foi:
 
 | Destino | Onde começar | Estado |
 | --- | --- | --- |
-| Brasil | Museu da Imigração de São Paulo (hospedaria dos imigrantes); colecções brasileiras do FamilySearch | Sítio do Museu abre; base de dados não verificada |
+| Brasil | Museu da Imigração de São Paulo (hospedaria dos imigrantes); coleções brasileiras do FamilySearch | Sítio do Museu abre; base de dados não verificada |
 | Estados Unidos | Listas de passageiros e censos no FamilySearch; naturalizações | Via de acesso profunda, não verificada nesta edição |
 | Havaí | Emigração contratada madeirense e açoriana para as plantações de cana, 1878–1913 | Processos de passaporte na Madeira; arquivos havaianos por verificar |
 | São Tomé e Príncipe | Serviçais contratados, sobretudo entre 1870 e 1910 | Série de passaportes verificada (ver exemplo acima) |
 | Venezuela | Emigração madeirense do século XX | Por verificar |
 | França e Alemanha | Emigração económica dos anos 60 e 70 | Por verificar; dados de pessoas vivas |
 
-Quando um destino está «por verificar», este projecto diz isso em vez de inventar um roteiro. É
+Quando um destino está «por verificar», este projeto diz isso em vez de inventar um roteiro. É
 preferível uma lacuna honesta a um caminho falso.
 
 ## O cartão de travessia
@@ -1841,14 +1841,14 @@ DNS, e `repositoriohistorico.pt` apresentava erro de certificado. A Travessa e o
 
 O que **não** foi verificado nesta edição, e por isso não é apresentado como facto: quantas
 paróquias de cada ilha estão digitalizadas, e se os registos civis das conservatórias açorianas
-estão publicados. Quem precisar disso deve perguntar directamente à instituição — e, se descobrir,
+estão publicados. Quem precisar disso deve perguntar diretamente à instituição — e, se descobrir,
 corrigir este documento. É para isso que serve um repositório.
 
 ### Porque os Açores são um caso à parte
 
 - **Povoamento tardio e poucos fundadores.** As ilhas foram povoadas entre os séculos XV e XVII por
   um número reduzido de famílias. O resultado é uma endogamia profunda: os mesmos vinte apelidos
-  repetem-se em toda a ilha, e os casamentos entre primos são a regra, não a excepção.
+  repetem-se em toda a ilha, e os casamentos entre primos são a regra, não a exceção.
 - **Consequência para a investigação:** o nome não distingue quase nada. O que distingue é o
   **lugar**, a **casa**, e a **dispensa de impedimento** — porque um casamento entre parentes
   exigia um processo que descreve o parentesco por escrito, com nomes.
@@ -1968,7 +1968,7 @@ distrital, divididos por ano) e se o ano que quer está dentro de algum interval
 `https://paroquiais.genea.pt` → pesquise o **nome próprio** e o **ano aproximado**, com o distrito.
 
 Se aparecer uma ficha com o nome e a filiação que esperava, copie o endereço. Se aparecerem
-**duas** fichas compatíveis, óptimo: é exactamente o problema do [caso de Monção](https://github.com/TomasVSantos/genealogia-pt/blob/main/casos/moncao.md),
+**duas** fichas compatíveis, ótimo: é exatamente o problema do [caso de Monção](https://github.com/TomasVSantos/genealogia-pt/blob/main/casos/moncao.md),
 e resolve-se com o casamento, não com o nome.
 
 ### 5. Escolha um só objetivo (2 minutos)
@@ -2046,7 +2046,7 @@ leitura.
 ## A décima hora
 
 Vai notar uma coisa: metade das suas buscas começa a ser em livros que já abriu, à procura de
-irmãos, padrinhos e vizinhos. Isso não é distracção — é o método a funcionar. As famílias
+irmãos, padrinhos e vizinhos. Isso não é distração — é o método a funcionar. As famílias
 portuguesas casavam dentro da mesma rede de vizinhança, e é essa rede que confirma as ligações que
 um único assento só sugere.
 
@@ -2121,7 +2121,7 @@ documento que não tens, pede-mo.
 ## Nenhuma afirmação sem etiqueta
 
 - **documentado** — leste o documento que o diz, e sabes onde está.
-- **provável** — vários indícios independentes apontam para o mesmo, mas falta o documento directo.
+- **provável** — vários indícios independentes apontam para o mesmo, mas falta o documento direto.
 - **hipótese** — uma explicação possível, ainda sem indícios suficientes.
 - **descartado** — foi testado e falhou. Diz sempre o que excluíste, e porquê.
 
@@ -2418,7 +2418,7 @@ Aproveite a informação e cite-a.
 
 ## O que não se conseguiu
 
-A pesquisa exige interacção no navegador — os campos são submetidos por um formulário que devolve a
+A pesquisa exige interação no navegador — os campos são submetidos por um formulário que devolve a
 página, e não foi possível obter um resultado concreto em modo automatizado. Portanto este caso
 **não apresenta um casal madeirense identificado**. Apresenta o instrumento, verificado, e o
 percurso para o usar.
@@ -2430,9 +2430,9 @@ percurso para o usar.
 
 1. **Reunir** dois nomes e uma paróquia provável, pela entrevista familiar
    ([01 · Entrevista](https://github.com/TomasVSantos/genealogia-pt/blob/main/metodo/01-entrevista.md)).
-2. **Pesquisar** no DRABL pela paróquia e por uma década, não por um ano exacto. Grafias variam;
+2. **Pesquisar** no DRABL pela paróquia e por uma década, não por um ano exato. Grafias variam;
    anos também.
-3. **Anotar** os campos exactos da entrada: nomes dos dois, data, livro, e o fólio se aparecer.
+3. **Anotar** os campos exatos da entrada: nomes dos dois, data, livro, e o fólio se aparecer.
 4. **Confirmar** na imagem do livro, através da pesquisa integrada da Travessa
    (`travessa-abm.madeira.gov.pt`), que reúne arquivos e bibliotecas da Madeira, incluindo a área de
    genealogia com batismos, nascimentos, casamentos e **processos de passaportes**.
@@ -2495,7 +2495,7 @@ procura uma pessoa:
 - **Destino** — para onde ia;
 - **Número do passaporte**.
 
-Isto significa que uma pesquisa por apelido no catálogo pode devolver directamente uma linha com o
+Isto significa que uma pesquisa por apelido no catálogo pode devolver diretamente uma linha com o
 seu bisavô. Poucos guias de genealogia portuguesa mencionam este fundo, e menos ainda o facto de
 estar indexado por nome.
 
@@ -2529,7 +2529,7 @@ antepassado era alfabetizado.
 
 **Isto é o que o ato deve conter. Não é o que foi lido.** Nesta edição não se abriu a imagem do
 livro n.º 7: o catálogo está descrito, o volume não está confirmado como digitalizado. O próximo
-passo é exactamente esse.
+passo é exatamente esse.
 
 ## O contexto: São Tomé em 1871
 
@@ -2592,7 +2592,7 @@ Uma ficha por assento. Copie o bloco e preencha. O que não se sabe fica em bran
 ## Assento
 
 - **Tipo:** batismo | casamento | óbito | outro
-- **Data do acto:** AAAA-MM-DD (como está no documento: «aos quinze dias do mês de Janeiro de 1900»)
+- **Data do ato:** AAAA-MM-DD (como está no documento: «aos quinze dias do mês de Janeiro de 1900»)
 - **Fólio e face:** fl. 1v
 - **Número do assento:** 2
 - **Livro:** Livro de registo de baptismos de 1900
@@ -2643,7 +2643,7 @@ Uma ficha por assento. Copie o bloco e preencha. O que não se sabe fica em bran
 
 - `[…]` — omissão ou ilegível.
 - `[ilegível: n palavras]` — sabe-se o tamanho mas não o texto.
-- `[?]` — dúvida de letra, não correcção.
+- `[?]` — dúvida de letra, não correção.
 - `[sic]` — o documento contradiz-se.
 - `[margem:]` — nota marginal.
 - `[averbamento:]` — registo posterior, por outra mão.
@@ -2889,7 +2889,7 @@ deste repositório.
 | 2026-12-29 | moncao | batismos 1875 | geneapt /ato/ae2xqs1waqw6a | registo | Manuel Augusto, n.20/03, b.27/03, pais Luciano Crespo e Maria do Carmo | comparar com o casamento do adulto |
 | 2026-12-29 | moncao | casamento do Manuel adulto | — | nada | não pesquisado | perguntar à avó em que ano casou |
 | 2026-12-29 | lisboa | óbito de Fernando Pessoa | digitarq 5b59b684abce4e31aa68df2a2e64e7d6 | bloqueado | visualizador em «A atualizar dados»; livro localizado, assento não lido | pedir referência por email ou tentar noutra rede |
-| 2026-12-29 | emigrantes | passaporte de Manuel Rodrigues | PT/TT/AC/GCL/H-D/001/0009/00001 | catálogo | requerente Manuel Rodrigues, destino Ilha de São Tomé, passaporte 447 MM, 1871-01-02 | confirmar no acto antes de qualquer conclusão |
+| 2026-12-29 | emigrantes | passaporte de Manuel Rodrigues | PT/TT/AC/GCL/H-D/001/0009/00001 | catálogo | requerente Manuel Rodrigues, destino Ilha de São Tomé, passaporte 447 MM, 1871-01-02 | confirmar no ato antes de qualquer conclusão |
 ```
 
 ## Regras
@@ -2938,7 +2938,7 @@ Elementos, por ordem:
 4. **Código de referência**, entre crases.
 5. **Cota**, quando existe.
 6. **Fólio e face**, e **número do assento**.
-7. **Tipo de acto e nome**, e a **data do acto**.
+7. **Tipo de ato e nome**, e a **data do ato**.
 8. **Endereço da imagem**, e a **data de consulta**.
 
 ## Citação curta (para texto corrido)
@@ -2969,7 +2969,7 @@ Diga sempre **que é um índice**. Uma ficha de índice citada como se fosse o a
 > passaporte n.º 447 MM, 1871-01-02, `PT/TT/AC/GCL/H-D/001/0009/00001`; descrição lida em página
 > preservada, sem acesso à imagem (consultado em 29/12/2026).
 
-Note a frase final: **sem acesso à imagem**. Sem ela, o leitor supõe que se leu o acto.
+Note a frase final: **sem acesso à imagem**. Sem ela, o leitor supõe que se leu o ato.
 
 ## Citação de memória familiar
 
@@ -3069,4 +3069,4 @@ Nível de leitura: `imagem` (leu-se a digitalização), `registo` (índice ou tr
 
 ---
 
-Este guia foi gerado por `tools/build.py` a partir dos ficheiros do repositório. Se encontrar um erro, a correcção faz-se no ficheiro original.
+Este guia foi gerado por `tools/build.py` a partir dos ficheiros do repositório. Se encontrar um erro, a correção faz-se no ficheiro original.

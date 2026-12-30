@@ -62,7 +62,7 @@ distrital, divididos por ano) e se o ano que quer está dentro de algum interval
 `https://paroquiais.genea.pt` → pesquise o **nome próprio** e o **ano aproximado**, com o distrito.
 
 Se aparecer uma ficha com o nome e a filiação que esperava, copie o endereço. Se aparecerem
-**duas** fichas compatíveis, óptimo: é exactamente o problema do [caso de Monção](../casos/moncao.md),
+**duas** fichas compatíveis, ótimo: é exatamente o problema do [caso de Monção](../casos/moncao.md),
 e resolve-se com o casamento, não com o nome.
 
 ### 5. Escolha um só objetivo (2 minutos)
@@ -140,6 +140,6 @@ leitura.
 ## A décima hora
 
 Vai notar uma coisa: metade das suas buscas começa a ser em livros que já abriu, à procura de
-irmãos, padrinhos e vizinhos. Isso não é distracção — é o método a funcionar. As famílias
+irmãos, padrinhos e vizinhos. Isso não é distração — é o método a funcionar. As famílias
 portuguesas casavam dentro da mesma rede de vizinhança, e é essa rede que confirma as ligações que
 um único assento só sugere.

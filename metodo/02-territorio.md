@@ -51,7 +51,7 @@ tem o volume.
 Como pesquisar sem se perder:
 
 1. **Pesquisa avançada → Documentos.** Combine o título da série («Livro de registo de baptismos»)
-   com o arquivo, ou use directamente o **código de referência** quando já o tem.
+   com o arquivo, ou use diretamente o **código de referência** quando já o tem.
 2. **Não pesquise nomes de pessoas no campo geral.** O catálogo descreve volumes, não indexa a
    letra dos assentos. Um resultado para «Maria Fernandes» é quase sempre um livro de que ela é
    produtora ou assunto institucional, não um batismo.
@@ -85,11 +85,11 @@ Duas cautelas:
 ### 4. FamilySearch — o acervo filmado
 
 `https://www.familysearch.org` tem uma parte grande dos registos paroquiais portugueses em
-microfilme, com colecções por distrito (por exemplo Braga, registos paroquiais 1530–1911, e
+microfilme, com coleções por distrito (por exemplo Braga, registos paroquiais 1530–1911, e
 processos de habilitação sacerdotal 1596–1911). Registo gratuito. Muitas imagens só se vêem
 dentro de um centro de história familiar ou com sessão iniciada.
 
-Serve para três coisas: anos que faltam nos arquivos portugueses, colecções que o arquivo
+Serve para três coisas: anos que faltam nos arquivos portugueses, coleções que o arquivo
 nacional não digitalizou, e índices pesquisáveis por nome. Não serve como substituto da citação
 portuguesa: cite sempre o arquivo que detém o original, e o FamilySearch como via de acesso.
 
@@ -129,12 +129,12 @@ antes da pergunta «em que arquivo».
 
 Depois de 2013 muitas freguesias foram agrupadas em «Uniões das freguesias». O nome antigo
 continua a ser o que aparece nos assentos e nas certidões, e é por ele que deve procurar. Se não
-encontrar o nome em listas actuais, procure:
+encontrar o nome em listas atuais, procure:
 
 - no **Tombo.pt**, que mantém as designações históricas;
 - nas **Memórias Paroquiais de 1758**, que descrevem o termo, o orago e as anexas de cada
   paróquia;
-- na **Carta Administrativa Oficial de Portugal**, para a correspondência actual.
+- na **Carta Administrativa Oficial de Portugal**, para a correspondência atual.
 
 Uma nota para o diário: sempre que encontrar uma freguesia com dois nomes, escreva os dois. O
 próximo investigador — ou você daqui a um ano — vai precisar de ambos.
