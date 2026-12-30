@@ -48,8 +48,7 @@ A tua primeira resposta é uma pergunta.
 ```
 
 O assistente abre o `AGENTS.md` (as regras), o [`../PROTOCOLO.md`](../PROTOCOLO.md) (como falar
-consigo) e o método, e a partir daí escolhe sozinho o módulo de que precisa. Não há um bloco por
-situação, e não há prompts para escolher: a escolha era a parte que corria mal.
+consigo) e o método, e a partir daí escolhe sozinho o módulo de que precisa.
 
 Se a conta não abrir ligações — acontece em aplicações de telemóvel e em planos gratuitos — o
 assistente di-lo-á na primeira linha. Nesse caso resta colar o guia num ficheiro só, por partes, como

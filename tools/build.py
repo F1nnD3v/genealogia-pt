@@ -527,7 +527,7 @@ def start_page(shell: str, characters: int) -> str:
   <h2>2. Mande isto, tal e qual</h2>
   <p>É a única coisa que há para mandar. Começa pelo endereço; o resto diz ao assistente o
   que abrir lá dentro — as regras, o protocolo, o índice dos treze módulos e a competência para
-  agentes. Não há um bloco por situação, e não há nada para escolher.</p>
+  agentes.</p>
   <div class="promptbox">
     <button class="copy" data-copy="#bloco-arranque">Copiar</button>
     <pre id="bloco-arranque">{html.escape(start_block(), quote=False)}</pre>

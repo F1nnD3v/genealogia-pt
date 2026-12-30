@@ -10,7 +10,7 @@
 ### O que ficou feito
 
 - **Método em treze módulos** (`metodo/`), em português europeu, com a escala de níveis — `imagem`, `registo`, `catálogo`, `informação`, `bloqueado` — como vocabulário comum entre método, fontes, casos e citações. Treze edições inglesas de trabalho em `metodo/en/`.
-- **Um bloco de arranque**, no `README.md`, mais o `PROTOCOLO.md`: o endereço do repositório e quatro ficheiros por ordem. Proíbe referências inventadas e pede uma pergunta de cada vez. Não há menus de prompts.
+- **Um bloco de arranque**, no `README.md`, mais o `PROTOCOLO.md`: o endereço do repositório e quatro ficheiros por ordem. Proíbe referências inventadas e pede uma pergunta de cada vez.
 - **Seis casos** (`casos/`): Oleiros (rural), Lisboa (urbano), Monção (identidade ambígua), sinal de exposto (documento contraditório), Madeira e Açores (índices insulares), passaporte (emigrante). Os quatro primeiros já existiam; os dois últimos foram escritos nesta sessão.
 - **Sessenta e três fontes verificadas** (`fontes/`), em cinco ficheiros, cada uma com cobertura, pesquisa, acesso, alternativa, nível e data. `fontes/a-verificar.md` lista as pistas por confirmar.
 - **Esquemas, exemplos e ferramentas**: cinco esquemas JSON, GEDCOM 5.5.1 gerado e validado a partir de `exemplos/familia.json`, transcrição, diário e citações.

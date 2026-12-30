@@ -72,13 +72,9 @@ class MethodTests(unittest.TestCase):
 
 
 class StartBlockTests(unittest.TestCase):
-    """One block, and the assistant fetches the rest from the repository. There is no menu."""
+    """One block, and the assistant fetches the rest from the repository."""
 
     TARGETS = ('AGENTS.md', 'PROTOCOLO.md', 'metodo/README.md', 'skills/genealogia-pt/SKILL.md')
-
-    def test_there_is_no_prompts_folder(self):
-        self.assertFalse((ROOT / 'prompts').exists(),
-                         'the prompts/ folder was a menu; the block lives in the README')
 
     def test_each_readme_has_exactly_one_block(self):
         for path in READMES:
