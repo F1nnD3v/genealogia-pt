@@ -17,6 +17,10 @@ class DateTests(unittest.TestCase):
     def test_date_with_slashes(self):
         self.assertEqual('26 NOV 1899', gedcom.gedcom_date('26/11/1899'))
 
+    def test_range_cannot_end_before_it_starts(self):
+        with self.assertRaises(ValueError):
+            gedcom.gedcom_date('1895-1893')
+
     def test_iso_date(self):
         self.assertEqual('27 MAR 1875', gedcom.gedcom_date('1875-03-27'))
 

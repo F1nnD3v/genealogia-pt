@@ -166,6 +166,20 @@ class Data(unittest.TestCase):
         self.assertEqual((1893, 1895, '1893–1895'), tree.read_date('1893-1895'))
         self.assertEqual((None, None, ''), tree.read_date(''))
 
+    def test_impossible_date_is_an_error(self):
+        def problems(date):
+            data = test_family(families=[{'id': 'F-0001', 'husband_id': 'P-0001',
+                                          'marriage': {'date': date}}])
+            data['people'][0]['events'][0]['date'] = date
+            return tree.validate(data)
+        for date in ('31/02/1900', '1900-02-29', '1875-13-01', '00/05/1875', '1895-1893'):
+            with self.subTest(date=date):
+                self.assertEqual([f'P-0001: impossible date {date}',
+                                  f'F-0001: impossible date {date}'], problems(date))
+        for date in ('29/02/1896', '29/02/1500', '1893-1895', '1893-1893', '1875', 'Março de 1875'):
+            with self.subTest(date=date):
+                self.assertEqual([], problems(date))
+
     def test_reference_to_missing_source_is_an_error(self):
         data = {'people': [{'id': 'P-0001', 'name': 'Bento', 'events': [
             {'type': 'birth', 'gedcom': 'BIRT', 'date': '1880', 'source': '99'}]}],
