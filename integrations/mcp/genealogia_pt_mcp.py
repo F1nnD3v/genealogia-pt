@@ -301,10 +301,14 @@ def error(request_id: Any, code: int, message: str) -> dict[str, Any]:
     return {'jsonrpc': '2.0', 'id': request_id, 'error': {'code': code, 'message': message}}
 
 
-def handle(request: dict[str, Any]) -> dict[str, Any] | None:
+def handle(request: Any) -> dict[str, Any] | None:
+    if not isinstance(request, dict):
+        return error(None, -32600, 'The request must be a JSON object')
     method = request.get('method')
     request_id = request.get('id')
     params = request.get('params') or {}
+    if not isinstance(params, dict):
+        return None if request_id is None else error(request_id, -32602, 'params must be a JSON object')
 
     if method == 'initialize':
         return respond(request_id, {

@@ -99,6 +99,17 @@ class MCPTests(unittest.TestCase):
         self.assertEqual(-32700, lines[0]['error']['code'])
         self.assertEqual({}, lines[1]['result'])
 
+    def test_valid_json_that_is_not_a_request_does_not_crash(self):
+        responses = converse([
+            [], 5,
+            {'jsonrpc': '2.0', 'id': 1, 'method': 'tools/call', 'params': ['list_sources']},
+            {'jsonrpc': '2.0', 'method': 'notifications/cancelled', 'params': [1]},
+            {'jsonrpc': '2.0', 'id': 2, 'method': 'ping'},
+        ])
+        self.assertEqual([-32600, -32600, -32602],
+                         [response['error']['code'] for response in responses[:3]])
+        self.assertEqual([{'jsonrpc': '2.0', 'id': 2, 'result': {}}], responses[3:])
+
 
 if __name__ == '__main__':
     unittest.main()
