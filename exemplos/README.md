@@ -7,6 +7,7 @@ Ficheiros prontos a copiar. Servem para não inventar formatos.
 | [`familia.json`](familia.json) | Duas famílias de exemplo, com fontes. Entrada do gerador de GEDCOM. |
 | [`familia.ged`](familia.ged) | O GEDCOM 5.5.1 gerado a partir do ficheiro acima. |
 | [`transcricao.md`](transcricao.md) | Modelo de ficha de transcrição de um assento. |
+| [`ler-um-assento.md`](ler-um-assento.md) | Da paróquia e do ano até uma transcrição conferida, com o caso de Oleiros. |
 | [`diario.md`](diario.md) | Modelo de diário de pesquisa, com linhas reais. |
 | [`citacao.md`](citacao.md) | Modelos de citação, do estilo curto ao completo. |
 

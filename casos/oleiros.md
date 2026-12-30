@@ -20,6 +20,9 @@ Li os três assentos manuscritos nos impressos do livro. As datas de batismo est
 - **N.º 2, folha 1 verso**, à esquerda na [imagem 4, ficheiro 39126217](https://digitarq.arquivos.pt/api/rdigital/dissemination?fileId=39126217). João, nascido a 26 de novembro de 1899 e batizado a 15 de janeiro de 1900. A margem diz «Valle dos Pinheiros». O texto volta a indicar esse lugar ao identificar a mãe, «Anna de Jesus», solteira e jornaleira, natural e moradora ali.
 - **N.º 3, folha 2 frente**, à direita na [mesma imagem 4](https://digitarq.arquivos.pt/api/rdigital/dissemination?fileId=39126217). João, nascido a 14 de outubro de 1899 e batizado a 22 de janeiro de 1900. A margem volta a indicar «Oleiros».
 
+O caminho da paróquia até à transcrição deste assento, passo a passo, está em
+[Ler um assento sem saber ler a letra](../exemplos/ler-um-assento.md).
+
 ## O que falta confirmar
 
 A comparação limita-se a estes três assentos. O n.º 2 não identifica o pai. Um averbamento menciona um óbito na freguesia de Mosteiro, concelho de Oleiros. Leio 2 de abril de 1981 como data do averbamento, mas a indicação do dia da morte é menos nítida. Não consultei o assento civil.
