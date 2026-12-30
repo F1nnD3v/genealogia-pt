@@ -171,6 +171,10 @@ def validate(data: dict) -> list[str]:
         for fact in person.get('events') or []:
             if fact.get('source') and fact['source'] not in sources:
                 problems.append(f"{person.get('id')}: the fact cites source {fact['source']}, which is not in the file")
+    for family in data.get('families') or []:
+        source = (family.get('marriage') or {}).get('source')
+        if source and source not in sources:
+            problems.append(f"{family.get('id')}: the marriage cites source {source}, which is not in the file")
     return problems
 
 
@@ -197,6 +201,24 @@ def model(data: dict) -> dict:
         for person, items_ in family[key].items():
             family[key][person] = list(dict.fromkeys(items_))
     return family
+
+
+def add_marriages(family: dict, unions: list[dict], show: list[str]) -> None:
+    """Give both spouses the marriage recorded in their family, before death and burial.
+
+    If one of them is left out for possibly being alive, the marriage is left out too.
+    """
+    for union in unions:
+        couple = [pid for pid in (union.get('husband_id'), union.get('wife_id')) if pid]
+        if not union.get('marriage') or any(pid not in show for pid in couple):
+            continue
+        marriage = {'type': 'marriage', **union['marriage']}
+        for pid in couple:
+            events = list(family['people'][pid].get('events', []))
+            position = next((i for i, fact in enumerate(events)
+                             if fact.get('type') in ('death', 'burial')), len(events))
+            events.insert(position, marriage)
+            family['people'][pid] = {**family['people'][pid], 'events': events}
 
 
 def visible(family: dict, today: dt.date, include_living: bool = False) -> tuple[list[str], int]:
@@ -589,9 +611,12 @@ def generate(data: dict, today: dt.date, root: str | None = None,
     if chosen_root not in show:
         raise SystemExit(f'{chosen_root}: that root was requested, but the person is living or not in the file.')
 
+    add_marriages(family, data.get('families') or [], show)
     lives_list, control = timeline(family, show)
     title = data.get('title', '').split(':')[0].strip()[:90] or 'A história da nossa família'
-    facts = [fact for pid in show for fact in family['people'][pid].get('events', [])]
+    # A marriage is on two cards and counts once.
+    facts = list({id(fact): fact for pid in show
+                  for fact in family['people'][pid].get('events', [])}.values())
     places = {fact['place'] for fact in facts if fact.get('place')}
     sources = {fact['source'] for fact in facts if fact.get('source') in family['sources']}
     body = f"""<section id="home">

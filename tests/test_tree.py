@@ -110,6 +110,23 @@ class Views(unittest.TestCase):
         self.assertRegex(text, r'<input type="range" id="year" min="\d{4}" max="\d{4}"')
         self.assertIn('data-birth="1875"', text)
 
+    def test_marriage_is_on_both_cards_and_counts_once(self):
+        data = test_family(
+            [{'id': 'P-0002', 'name': 'Rita', 'events': [
+                {'type': 'death', 'gedcom': 'DEAT', 'date': '1950'}]}],
+            [{'id': 'F-0001', 'husband_id': 'P-0001', 'wife_id': 'P-0002',
+              'marriage': {'date': '1905-06-07', 'place': 'Oleiros', 'source': '1'}}])
+        data['sources'] = [{'id': '1', 'title': 'Livro de casamentos', 'note': 'Nível: imagem'}]
+        self.assertEqual([], tree.validate(data))
+        text = tree.generate(data, TODAY)
+        self.assertEqual(2, text.count('<td>07/06/1905</td>'))
+        self.assertEqual(2, text.count('Livro de casamentos'))
+        self.assertLess(text.index('<th>Casamento</th>', text.index('id="P-0002"')),
+                        text.index('<th>Óbito</th>'))
+        self.assertEqual(['2', '3', '1', '1'], re.findall(r'<dd>([0-9]+)</dd>', text))
+        data['sources'] = []
+        self.assertTrue(any('F-0001' in problem for problem in tree.validate(data)))
+
     def test_no_map_because_there_are_no_coordinates(self):
         """There is no map view: the schema does not store coordinates."""
         family_schema = json.dumps(schema('familia.schema.json'), ensure_ascii=False)
@@ -140,6 +157,16 @@ class Privacy(unittest.TestCase):
         self.assertIn('1 pessoa viva não é mostrada', text)
         with_living = tree.generate(data, TODAY, include_living=True)
         self.assertIn('Rita', with_living)
+
+    def test_marriage_to_someone_left_out_is_left_out(self):
+        data = test_family(
+            [{'id': 'P-0002', 'name': 'Rita', 'events': []}],
+            [{'id': 'F-0001', 'husband_id': 'P-0001', 'wife_id': 'P-0002',
+              'marriage': {'date': '1955', 'place': 'Local privado', 'source': '1'}}])
+        data['sources'] = [{'id': '1', 'title': 'Casamento de Bento e Rita'}]
+        self.assertNotIn('Local privado', tree.generate(data, TODAY))
+        self.assertNotIn('Rita', tree.generate(data, TODAY))
+        self.assertIn('Local privado', tree.generate(data, TODAY, include_living=True))
 
     def test_parent_of_someone_born_over_the_limit_counts_as_deceased(self):
         data = test_family([{'id': 'P-0002', 'name': 'Rita', 'sex': 'F', 'events': []}],
