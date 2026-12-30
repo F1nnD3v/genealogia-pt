@@ -2538,6 +2538,8 @@ consulta. Sem o quarto, o caso envelhece mal. Ver <a href="https://github.com/To
 <li><strong>N.º 2, folha 1 verso</strong>, à esquerda na <a href="https://digitarq.arquivos.pt/api/rdigital/dissemination?fileId=39126217">imagem 4, ficheiro 39126217</a>. João, nascido a 26 de novembro de 1899 e batizado a 15 de janeiro de 1900. A margem diz «Valle dos Pinheiros». O texto volta a indicar esse lugar ao identificar a mãe, «Anna de Jesus», solteira e jornaleira, natural e moradora ali.</li>
 <li><strong>N.º 3, folha 2 frente</strong>, à direita na <a href="https://digitarq.arquivos.pt/api/rdigital/dissemination?fileId=39126217">mesma imagem 4</a>. João, nascido a 14 de outubro de 1899 e batizado a 22 de janeiro de 1900. A margem volta a indicar «Oleiros».</li>
 </ul>
+<p>O caminho da paróquia até à transcrição deste assento, passo a passo, está em
+<a href="https://github.com/TomasVSantos/genealogia-pt/blob/main/exemplos/ler-um-assento.md">Ler um assento sem saber ler a letra</a>.</p>
 <h2>O que falta confirmar</h2>
 <p>A comparação limita-se a estes três assentos. O n.º 2 não identifica o pai. Um averbamento menciona um óbito na freguesia de Mosteiro, concelho de Oleiros. Leio 2 de abril de 1981 como data do averbamento, mas a indicação do dia da morte é menos nítida. Não consultei o assento civil.</p>
 <p>O próximo passo é localizar o óbito em Mosteiro no início de abril de 1981 e conferir o nome da mãe, a naturalidade e a idade esperada de 81 anos. Até lá, fica em aberto qual o apelido que João usou em adulto.</p>
@@ -2856,19 +2858,20 @@ pergunta «é o meu Manuel Rodrigues?» continua sem resposta, e escrever o cont
 | Mãe | Anna de Jesus | alta |
 | Pai | não nomeado | alta (o assento não o refere) |
 | Naturalidade | Vale dos Pinheiros, Oleiros | alta |
-| Avós | não nomeados | alta |
-| Padrinhos | [ilegível: 2 palavras] | baixa |
+| Avós paternos | «incognitos» | alta |
+| Avós maternos | José Matheus da Serra e Carlota de Jesus | alta |
+| Padrinhos | João Alves e Camilla da Conceição | alta para os nomes |
 
 ## Notas de margem e averbamentos
 
-- `[margem:]` «Valle dos Pinheiros» — outra mão, provavelmente posterior.
-- `[averbamento:]` referência a óbito na freguesia de Mosteiro, lida como 2 de Abril de 1981.
+- `[margem:]` «Valle dos Pinheiros».
+- `[averbamento:]` referência a óbito na freguesia de Mosteiro. O averbamento está datado de 2 de abril de 1981; o dia do óbito é menos nítido.
 
 ## O que esta transcrição não permite concluir
 
 1. Quem era o pai.
 2. Que apelido o João usou em adulto.
-3. Se sobreviveu à infância.
+3. Qual foi a data exata do óbito.
 
 ## Diário
 
@@ -2884,6 +2887,258 @@ pergunta «é o meu Manuel Rodrigues?» continua sem resposta, e escrever o cont
 <li><code>[averbamento:]</code> — registo posterior, por outra mão.</li>
 <li>Grafia original sempre; normalização nunca dentro da transcrição.</li>
 </ul>
+<hr />
+<h1>Ler um assento sem saber ler a letra</h1>
+<p>Esta página é para quem sabe a paróquia e um ano aproximado, mas não consegue ler a letra antiga.
+Mostra o caminho até uma transcrição conferida: encontrar o livro, encontrar a imagem, dá-la ao
+ChatGPT ou ao Claude, pedir a transcrição linha a linha, conferi-la e registá-la. O exemplo é o
+<a href="https://github.com/TomasVSantos/genealogia-pt/blob/main/casos/oleiros.md">caso de Oleiros</a>.</p>
+<p>A conversa começa sempre pelo bloco de <a href="https://tomasvsantos.github.io/genealogia-pt/comecar/">Começar</a>.
+O pedido de transcrição desta página usa-se mais tarde, dentro dessa conversa, quando já tem a imagem.</p>
+<h2>O que vai precisar</h2>
+<ul>
+<li>O nome da paróquia e o distrito. «Oleiros» sozinho não chega: há paróquias com esse nome em Vila
+Verde, Guimarães e Ponte da Barca.</li>
+<li>Um ano aproximado, e o tipo de assento: batismo, casamento ou óbito.</li>
+<li>Um telemóvel ou um computador, com uma conta gratuita do ChatGPT ou do Claude.</li>
+</ul>
+<h2>1. Encontrar o livro</h2>
+<ol>
+<li>Abra o <a href="https://tombo.pt">Tombo.pt</a> e escolha o distrito, depois o concelho, depois a freguesia.
+Em Oleiros, o caminho é <a href="https://tombo.pt/d/castelo-branco">Castelo Branco</a>,
+<a href="https://tombo.pt/m/olr">concelho de Oleiros</a> e <a href="https://tombo.pt/f/olr08">freguesia de Oleiros</a>.</li>
+<li>Na página da freguesia, veja os anos de cada série e em que arquivo está. O ano decide o arquivo.
+A mesma paróquia de Oleiros tem um fundo na
+<a href="https://digitarq.arquivos.pt/documentDetails/f2d52ffebb3446f1a6c7d1733b5d2348">Torre do Tombo, 1581–1856</a>
+e outro no
+<a href="https://digitarq.arquivos.pt/documentDetails/89c162ab365647ea8ba2f9ca9d2cc627">Arquivo Distrital de Castelo Branco, 1842–1904</a>.
+Um batismo de 1900 está no segundo.</li>
+<li>Siga a série do tipo de assento. Para 1900, a
+<a href="https://digitarq.arquivos.pt/documentDetails/4c4f2167eb584fa9929e365deff9ee6e">série de batismos, 1852–1904</a>.</li>
+<li>Abra a ficha do livro e confirme o título, o código de referência e a cota. A
+<a href="https://digitarq.arquivos.pt/documentDetails/835306d600b4479d80e1be2bff0a6104">ficha do Livro de Registo de Baptismos de 1900</a>
+dá o código <code>PT/ADCTB/PRQ/POLR08/001/00012</code> e a cota <code>POLR08/1/Liv12B Cx 10</code>.</li>
+</ol>
+<p>Se o visualizador não abrir, a cota já serve para escrever ao arquivo. Veja
+<a href="https://github.com/TomasVSantos/genealogia-pt/blob/main/metodo/09-bloqueios.md">09 · Bloqueios</a>.</p>
+<h2>2. Encontrar a imagem</h2>
+<p>O <a href="https://digitarq.arquivos.pt/fileViewer/835306d600b4479d80e1be2bff0a6104?isRepresentation=false">leitor do DigitArq</a>
+deste livro tem 35 imagens. O número da imagem não é o número da folha: cite sempre a folha escrita
+no livro.</p>
+<ul>
+<li>A <a href="https://digitarq.arquivos.pt/api/rdigital/dissemination?fileId=39126200">imagem 2</a> é o termo de
+abertura, manuscrito.</li>
+<li>A <a href="https://digitarq.arquivos.pt/api/rdigital/dissemination?fileId=39126199">imagem 3</a> tem, à
+direita, a folha 1 frente, com o assento n.º 1.</li>
+<li>A <a href="https://digitarq.arquivos.pt/api/rdigital/dissemination?fileId=39126217">imagem 4</a> tem duas
+páginas: à esquerda a folha 1 verso, com o assento n.º 2; à direita a folha 2 frente, com o
+assento n.º 3.</li>
+</ul>
+<p>Para outro ano, avance imagem a imagem e leia a data no alto de cada página, que está em letra maior.
+Os assentos seguem a ordem das datas de batismo.</p>
+<p>No telemóvel, abra a ligação da imagem, guarde-a e junte-a à conversa como fotografia. Se a imagem
+tiver duas páginas, recorte a página do assento antes de a enviar. As imagens são do arquivo: ligue
+para elas, não as publique.</p>
+<h2>3. Pedir a transcrição</h2>
+<p>Um assento de cada vez. Cole este pedido junto com a imagem:</p>
+<pre><code>Transcreve o assento da imagem que te envio. É um registo paroquial português.
+
+1. Diz primeiro, em duas ou três linhas, o que vês: se a página é impressa ou manuscrita, onde está
+   a margem, quantos assentos há e onde começa e acaba o que vou transcrever.
+2. Depois transcreve linha a linha, uma linha da tua resposta por cada linha da página, pela mesma
+   ordem.
+3. Mantém a grafia original. Não corrijas nomes, não acrescentes nem tires acentos, não completes
+   abreviaturas.
+4. Não adivinhes. Se não conseguires ler uma palavra, escreve [ilegível]. Se souberes quantas
+   palavras faltam, escreve [ilegível: n palavras]. Se tiveres dúvidas numa palavra, escreve-a
+   seguida de [?].
+5. Separa o que está na margem e os averbamentos do corpo do assento, com [margem:] e
+   [averbamento:].
+6. No fim, faz uma tabela com cada nome, data e lugar: a tua leitura, uma alternativa possível e a
+   confiança (alta, média ou baixa).
+7. Diz o que esta transcrição não permite concluir.
+8. Não inventes cotas, folhas, nomes nem datas que não estejam na imagem.
+
+Se a imagem estiver cortada, desfocada ou escura demais para ler, diz isso e não tentes completar.
+</code></pre>
+<h2>4. O assento n.º 2 de Oleiros</h2>
+<p>O que o caso já dava como lido, na folha 1 verso:</p>
+<blockquote>
+<p>«[…] aos quinze dias do mês de Janeiro de mil novecentos […], batizei solenemente um menino a
+quem dei o nome de <strong>João</strong>, nascido a vinte e seis de Novembro de mil oitocentos e noventa e
+nove, filho de mãe solteira, <strong>Anna de Jesus</strong>, jornaleira, natural e moradora no lugar de
+<strong>Valle dos Pinheiros</strong>, desta freguesia […].»</p>
+</blockquote>
+<p>Para esta página, a imagem 4 foi aberta outra vez a 30 de dezembro de 2026, na cópia que o DigitArq
+serve (2007 × 1500 píxeis), ampliada por partes. A página é um impresso preenchido à mão. Esta é a
+leitura linha a linha, com a grafia do documento:</p>
+<pre><code>[alto:]  fls. 1 verso        (Baptismos)
+[margem:] Nº 2 / João / Valle dos / Pinheiros
+
+Ao quinze ___ dias ___ do mez de janeiro
+do anno de mil e novecentos ___ n'esta Egreja parochial de
+Nossa Senhora da Conceição d'esta villa e Concelho de Oleiros
+Diocese de Portalegre, baptizei solemnemente
+um individuo do sexo masculino
+
+a quem dei o nome de João ___ e que nasceu
+em esta mencionada ___ freguesia de Nossa Se-
+nhora da Conceição da villa e concelho de Oleiros
+às tres ___ horas da tarde ___ do dia vinte e seis
+do ___ mez de novembro do anno passado de mil e
+oitocentos noventa e nove
+filho natural, primeiro ___ d'este nome, de Anna
+de Jesus, solteira, jornaleira, natural e moradora no lo-
+gar do Valle dos Pinheiros, desta freguesia, filha
+[ilegível] da mesma ___
+___; neto paterno de avós incognitos
+___ e materno
+de José Matheus da Serra e de Carlota de Jesus, de Valle dos Pinheiros
+Foi padrinho João Alves, solteiro, morador do logar da Forja
+Coutada [?], desta freguesia
+e madrinha Camilla da Conceição, solteira, de occupação
+domestica, moradora no referido logar da Forja da Coutteira [?]
+os quaes s.___ serem os proprios. E, para constar, lancei ___ em
+duplicado este assento, que, depois de ser lido e conferido perante os pa-
+drinhos, ___ o assigno não assignando os padri-
+nho[s] por não saberem escrever [?]
+
+[margem, mais abaixo, outra mão:]
+1 - Faleceu na / freguesia de / Mosteiro, con- / celho de Oleiros / no dia 3. Assen- / to nº 31 de hoj[e] [?] /
+Em dois de Abril / de mil novecen- / tos e oitenta e / um.
+</code></pre>
+<p>Os traços <code>___</code> são as linhas do impresso que ficaram por preencher, não palavras em falta. A
+assinatura no fim da página não foi lida para esta página.</p>
+<table>
+<thead>
+<tr>
+<th>Leitura</th>
+<th>Confiança</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>«Nº 2», «João», «Valle dos Pinheiros» na margem</td>
+<td>alta</td>
+</tr>
+<tr>
+<td>«quinze dias do mez de janeiro», «mil e novecentos»</td>
+<td>alta</td>
+</tr>
+<tr>
+<td>«Nossa Senhora da Conceição», «Oleiros», «Portalegre»</td>
+<td>alta</td>
+</tr>
+<tr>
+<td>«dei o nome de João»</td>
+<td>alta</td>
+</tr>
+<tr>
+<td>«tres horas da tarde», «vinte e seis», «novembro», «oitocentos noventa e nove»</td>
+<td>alta</td>
+</tr>
+<tr>
+<td>«filho natural»</td>
+<td>alta</td>
+</tr>
+<tr>
+<td>«primeiro d'este nome»</td>
+<td>alta</td>
+</tr>
+<tr>
+<td>«Anna de Jesus, solteira, jornaleira», «Valle dos Pinheiros»</td>
+<td>alta</td>
+</tr>
+<tr>
+<td>«filha [ilegível] da mesma»</td>
+<td>baixa</td>
+</tr>
+<tr>
+<td>«neto paterno de avós incognitos»</td>
+<td>alta</td>
+</tr>
+<tr>
+<td>«José Matheus da Serra», «Carlota de Jesus», «Valle dos Pinheiros»</td>
+<td>alta</td>
+</tr>
+<tr>
+<td>«João Alves, solteiro»</td>
+<td>alta</td>
+</tr>
+<tr>
+<td>«Camilla da Conceição, solteira»</td>
+<td>alta</td>
+</tr>
+<tr>
+<td>«Forja Coutada [?]» no padrinho e «Forja da Coutteira [?]» na madrinha</td>
+<td>baixa</td>
+</tr>
+<tr>
+<td>«Faleceu na freguesia de Mosteiro, concelho de Oleiros»</td>
+<td>alta</td>
+</tr>
+<tr>
+<td>«no dia 3», «Assento nº 31»</td>
+<td>média</td>
+</tr>
+<tr>
+<td>«Em dois de Abril de mil novecentos e oitenta e um»</td>
+<td>alta</td>
+</tr>
+</tbody>
+</table>
+<p>O <a href="https://github.com/TomasVSantos/genealogia-pt/blob/main/exemplos/transcricao.md">modelo de transcrição</a> distingue os avós paternos, indicados como
+«incognitos», dos avós maternos, que estão nomeados. Regista também os nomes dos padrinhos, deixando
+em aberto a leitura do lugar onde moravam.</p>
+<h2>5. Conferir a transcrição</h2>
+<p>O assistente propõe; quem confere é você, com a imagem à frente.</p>
+<ol>
+<li><strong>Segunda leitura.</strong> Noutra conversa, ou noutro dia, peça a transcrição outra vez e compare as
+duas. Onde discordarem, olhe para a letra.</li>
+<li><strong>Compare letras na mesma página.</strong> Uma letra duvidosa num nome costuma aparecer noutra palavra
+impressa ou escrita pela mesma mão. O «C» de «Concelho» ajuda a ler outros «C».</li>
+<li><strong>Use as fórmulas.</strong> Os assentos repetem as mesmas frases. No assento n.º 3, na mesma imagem, a
+linha da filiação diz «filho legitimo, do primeiro matrimonio». Isso ajuda a perceber a linha
+correspondente do n.º 2, mas não a substitui.</li>
+<li><strong>Leia a margem.</strong> No n.º 2, a margem diz «Valle dos Pinheiros». Nos n.º 1 e n.º 3 diz
+«Oleiros». É a margem que distingue os três Joões.</li>
+<li><strong>Compare com os vizinhos.</strong> O assento anterior e o seguinte são do mesmo pároco e repetem a
+letra. Um índice, se existir, é uma leitura de outra pessoa: serve de comparação, não de prova.</li>
+<li><strong>Confira as datas</strong> com os assentos vizinhos e com os anos do livro.</li>
+</ol>
+<p>Marque o que continua duvidoso com [?]. Uma dúvida escrita vale mais do que uma palavra inventada.</p>
+<h2>6. Se o assistente não conseguir ler</h2>
+<ul>
+<li>Recorte só o assento, endireite a imagem e aumente o contraste. Depois volte a enviar.</li>
+<li>Envie uma linha de cada vez, ampliada.</li>
+<li>Peça que descreva as letras sem as interpretar: «quantas hastes tem esta letra?».</li>
+<li>Se responder com um nome que não consegue justificar, não o aceite. Escreva [ilegível].</li>
+<li>Se a imagem for má, peça ao arquivo uma cópia melhor, ou escreva com a cota. Veja
+<a href="https://github.com/TomasVSantos/genealogia-pt/blob/main/metodo/09-bloqueios.md">09 · Bloqueios</a>.</li>
+<li>Pode pedir ajuda a quem lê manuscritos, com a ligação da imagem e a sua transcrição com as
+dúvidas marcadas.</li>
+</ul>
+<h2>7. Registar</h2>
+<p>Copie a transcrição conferida para uma ficha como o <a href="https://github.com/TomasVSantos/genealogia-pt/blob/main/exemplos/transcricao.md">modelo de transcrição</a>,
+com a folha, o número do assento, o código de referência e a ligação da imagem.</p>
+<p>Escreva a linha do diário, com o próximo passo:</p>
+<pre><code>2026-12-29 | oleiros | batismos 1900 | PT/ADCTB/PRQ/POLR08/001/00012 | imagem | fl.1v assento 2 | próximo: óbito 1981 em Mosteiro
+</code></pre>
+<p>E a citação, como no <a href="https://github.com/TomasVSantos/genealogia-pt/blob/main/exemplos/citacao.md">modelo de citação</a>:</p>
+<blockquote>
+<p>Arquivo Distrital de Castelo Branco, Paróquia de Oleiros, <em>Livro de registo de baptismos de 1900</em>,
+<code>PT/ADCTB/PRQ/POLR08/001/00012</code>, cota <code>POLR08/1/Liv12B Cx 10</code>, fl. 1v, assento n.º 2.</p>
+</blockquote>
+<p>Não registe dados de pessoas vivas. Veja <a href="https://github.com/TomasVSantos/genealogia-pt/blob/main/metodo/08-privacidade.md">08 · Privacidade</a>.</p>
+<h2>O que falta confirmar</h2>
+<ul>
+<li>A palavra depois de «filha» na linha da mãe.</li>
+<li>O lugar dos padrinhos, lido de duas maneiras.</li>
+<li>O dia da morte no averbamento da margem, e a que livro se refere «Assento nº 31».</li>
+<li>O óbito em Mosteiro, que o caso deixa como próximo passo.</li>
+</ul>
+<p>Para decidir o que um assento prova, leia <a href="https://github.com/TomasVSantos/genealogia-pt/blob/main/metodo/05-prova.md">05 · Prova</a>. Para a letra, leia
+<a href="https://github.com/TomasVSantos/genealogia-pt/blob/main/metodo/04-paleografia.md">04 · Paleografia</a>.</p>
 <hr />
 <h1>Modelo de diário</h1>
 <p>Uma linha por consulta, incluindo as que não deram nada. As linhas abaixo são reais, tiradas dos casos

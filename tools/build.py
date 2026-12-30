@@ -231,6 +231,7 @@ def guide_markdown() -> str:
         ('casos/ilhas.md', ''),
         ('casos/emigrantes.md', ''),
         ('exemplos/transcricao.md', 'Parte IV — Exemplos'),
+        ('exemplos/ler-um-assento.md', ''),
         ('exemplos/diario.md', ''),
         ('exemplos/citacao.md', ''),
     ]
@@ -371,6 +372,8 @@ def home(shell: str, sources: list[dict]) -> str:
     <a class="btn btn--seal" href="PROTOCOLO.html">Ver o protocolo que ele segue</a>
     <a class="btn-text" href="guia/genealogia-pt-guia.md">ou descarregar o guia em Markdown</a>
   </div>
+  <p class="more">Sabe a paróquia e um ano aproximado, mas não lê a letra antiga?
+  <a href="exemplos/ler-um-assento.html">Veja como chegar a uma transcrição conferida</a>.</p>
 </section>
 
 <section class="wrap section" aria-labelledby="metodo">
@@ -559,6 +562,9 @@ def start_page(shell: str, characters: int) -> str:
   Faz-me uma pergunta de cada vez.</p></blockquote>
 
   <h2>Depois disso</h2>
+  <p>Se já sabe a paróquia e um ano aproximado, mas não consegue ler a letra antiga, siga
+  <a href="../exemplos/ler-um-assento.html">o percurso até uma transcrição conferida</a>, feito com o
+  caso de Oleiros.</p>
   <p>Siga o <a href="../metodo/12-roteiro.html">roteiro da primeira hora</a>: dez passos, uma hora, e
   no fim tem um nome documentado e um próximo passo escrito. Se quiser o método completo antes de
   começar, o <a href="../metodo/index.html">método</a> tem treze módulos, e o
@@ -770,7 +776,8 @@ def build(destination: Path = DOCS) -> dict:
     ]
     markdown_sources += [f'metodo/{slug}.md' for slug, _ in MODULES]
     markdown_sources += [f'casos/{slug}.md' for slug, _, _ in CASES]
-    markdown_sources += ['exemplos/transcricao.md', 'exemplos/diario.md', 'exemplos/citacao.md']
+    markdown_sources += ['exemplos/transcricao.md', 'exemplos/diario.md', 'exemplos/citacao.md',
+                  'exemplos/ler-um-assento.md']
     markdown_sources += ['integrations/README.md', 'integrations/mcp/README.md', 'skills/README.md',
                   'skills/genealogia-pt/SKILL.md',
                   'skills/genealogia-pt/referencias/fontes.md',
