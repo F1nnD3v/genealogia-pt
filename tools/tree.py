@@ -273,7 +273,11 @@ def choose_root(family: dict, show: list[str], requested: str | None) -> str:
 
 
 def name(person: dict) -> str:
-    return ' '.join(part for part in (person.get('name'), person.get('surname')) if part)
+    """Full name. The surname may also be written in the name, as in the GEDCOM generator."""
+    full, surname = person.get('name') or '', person.get('surname') or ''
+    if full.endswith(f' {surname}'):
+        return full
+    return ' '.join(part for part in (full, surname) if part)
 
 
 # --------------------------------------------------------------------------- fan
