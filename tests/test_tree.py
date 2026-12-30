@@ -105,6 +105,23 @@ class Views(unittest.TestCase):
         self.assertIn('Leque dos ascendentes de João', text)
         self.assertIn('Ana de Jesus — ligação documentado', text)
 
+    def test_timeline_axis_reaches_the_last_document(self):
+        data = test_family()
+        data['people'][0]['events'].append({'type': 'other', 'gedcom': 'EVEN', 'date': '1950'})
+        text = tree.generate(data, TODAY)
+        left, width = map(float, re.search(r'left:([\d.]+)%;width:([\d.]+)%', text).groups())
+        self.assertLessEqual(left + width, 100)
+        self.assertIn('max="1952"', text)
+
+    def test_dated_baptism_counts_when_the_birth_has_no_date(self):
+        data = test_family()
+        data['people'][0]['events'] = [
+            {'type': 'birth', 'gedcom': 'BIRT', 'place': 'Oleiros'},
+            {'type': 'baptism', 'gedcom': 'BAPM', 'date': '1880-05-09'}]
+        text = tree.generate(data, TODAY)
+        self.assertIn('data-birth="1880"', text)
+        self.assertNotIn('Sem datas conhecidas', text)
+
     def test_timeline_has_a_year_control(self):
         text = COMMITTED.read_text(encoding='utf-8')
         self.assertRegex(text, r'<input type="range" id="year" min="\d{4}" max="\d{4}"')
