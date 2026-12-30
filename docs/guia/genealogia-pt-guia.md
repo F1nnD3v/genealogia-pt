@@ -1,4 +1,4 @@
-# Genealogia PT — guia completo
+# Raízes — guia completo
 
 Versão portátil de ficheiro único. Pode ser lida num editor de texto, impressa, ou colada numa
 conversa com o ChatGPT ou o Claude (em partes, porque é longa).
@@ -659,8 +659,7 @@ do país de destino, é frequente:
 
 - a ordem dos apelidos inverter-se («Ferreira Santos» em vez de «Santos Ferreira»);
 - um apelido cair e outro ficar («Manuel dos Santos» passa a «Manuel Santos»);
-- a grafia simplificar-se («Rodrigues» → «Rodrigues», «Gonçalves» → «Goncalves», «Simões» →
-  «Simoens»);
+- a grafia simplificar-se («Gonçalves» → «Goncalves», «Simões» → «Simoens»);
 - o nome ser traduzido («João» → «John», «José» → «Joseph», «Manuel» → «Emanuel»);
 - a idade declarada variar em três ou quatro anos.
 
@@ -972,7 +971,7 @@ o seu diário sabe exactamente o que fazer a seguir.
 
 Confusão permanente, e que estraga idades em toda a árvore.
 
-- O **assento de batismo** registra a data do sacramento. Nos livros antigos, essa é muitas vezes
+- O **assento de batismo** regista a data do sacramento. Nos livros antigos, essa é muitas vezes
   a única data.
 - A **data de nascimento** só aparece com regularidade a partir do século XIX. Nos assentos de
   Oleiros de 1900, aparece: «nascido a vinte e seis de Novembro».
@@ -1596,7 +1595,7 @@ a margem, digitalização de 2007 a 72 dpi. Antes de desistir:
 
 ## Lição de método
 
-Três dos quatro casos deste projecto tropeçaram num bloqueio real: um visualizador parado, uma
+Três dos quatro primeiros casos deste projeto tropeçaram num bloqueio real: um visualizador parado, uma
 notícia com a data repartida no fim da linha, e duas inscrições que se contradizem. Nos três, a
 conclusão honesta foi mais estreita do que a pergunta inicial — e nos três ficou escrito **o que
 falta fazer**. É isso que torna o trabalho transmissível.
@@ -1756,7 +1755,7 @@ casos especialmente difíceis:
   conditione» por dúvida sobre o batismo anterior.
 - A mulher aparece em Portugal como casada e no Brasil como viúva — de outro marido.
 
-O método não muda: etiquetas, duas coincidências independentes, e registro do conflito. Só o
+O método não muda: etiquetas, duas coincidências independentes, e registo do conflito. Só o
 espaço de pesquisa é maior.
 
 ## A pergunta que orienta tudo
@@ -1860,7 +1859,7 @@ corrigir este documento. É para isso que serve um repositório.
 
 ## O que muda no método
 
-O método dos doze módulos aplica-se igual. Três adaptações:
+O método dos treze módulos aplica-se igual. Três adaptações:
 
 1. **Comece pelo índice, não pelo livro.** Nas ilhas há índices por nome que no continente não
    existem. Inverta a ordem: índice → ficha → livro.
