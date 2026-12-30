@@ -21,6 +21,9 @@ from pathlib import Path
 MONTHS = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN',
          'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC']
 
+# EVEN says nothing about what happened: GEDCOM 5.5.1 asks for a TYPE below it.
+EVENT_TYPES = {'exposure': 'exposição', 'other': 'outro'}
+
 QUALIFIERS = {
     'exact': '',
     'approximate': 'ABT ',
@@ -214,6 +217,9 @@ def generate(data: dict) -> str:
             lines.append(f'1 SEX {person["sex"]}')
         for event in person.get('events', []):
             lines.append(f'1 {event["gedcom"]}')
+            if event['gedcom'] == 'EVEN':
+                kind = event.get('type', 'other')
+                lines.append(f'2 TYPE {EVENT_TYPES.get(kind, kind)}')
             if event.get('date'):
                 lines.append(f'2 DATE {gedcom_date(event["date"], event.get("qualifier", "exact"))}')
             if event.get('place'):
