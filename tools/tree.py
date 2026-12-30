@@ -6,9 +6,7 @@ Usage:
     python tools/tree.py minha-familia.json -o arvore.html --root P-0007
     python tools/tree.py minha-familia.json -o arvore.html --include-living
 
-The file has four views (cover, fan, cards and timeline), with the CSS and
-JavaScript embedded and no external requests. There is no map: the schema does not
-store coordinates and no latitude is invented.
+The offline file embeds the viewer and municipal outlines. No external requests are needed.
 
 Every link and every fact carries the status the method gives it: documented
 when the source was read from the image, probable when only an index or a
@@ -316,14 +314,14 @@ def fan_label(full_name: str, x: float, y: float, limit: int) -> str:
     return ''.join(parts)
 
 
-def fan(family: dict, root: str, show: list[str], width: int = 780) -> str:
+def fan(family: dict, root: str, show: list[str], width: int = 780, generations: int = GENERATIONS) -> str:
     """The fan of ancestors, in SVG generated here: no borrowed chart.
 
     The line of a slice says what is known about the link to the child one
     generation below, not about the person's record: it is the child's entry that names them as
     father or mother, and it is that entry that has to be read.
     """
-    slots = ancestors(family, root)
+    slots = ancestors(family, root, generations)
     radius0, step = 54.0, 64.0
     center_x, center_y = width / 2, 356.0
     depth = max(slot.bit_length() - 1 for slot, pid in slots.items() if pid in show)
@@ -350,7 +348,14 @@ def fan(family: dict, root: str, show: list[str], width: int = 780) -> str:
         angle = (a0 + a1) / 2
         radius = (inner + outer) / 2
         x, y = center_x + radius * math.cos(angle), center_y + radius * math.sin(angle)
-        pieces.append(fan_label(name(person), x, y, 7))
+        if generation >= 4:
+            rotation = math.degrees(angle) - (180 if angle < 1.5 * math.pi else 360)
+            pieces.append(f'<g transform="translate({x:.1f} {y:.1f}) rotate({rotation:.1f})">')
+            label = person['name'].split()[0] if generation >= 5 else name(person)
+            pieces.append(fan_label(label, 0, 0, 7))
+            pieces.append('</g>')
+        else:
+            pieces.append(fan_label(name(person), x, y, 7))
         pieces.append('</a>')
 
     person = family['people'][root]
@@ -576,9 +581,133 @@ if (year) {
 """
 
 
-def page(title: str, body: str, footer: str) -> str:
+def pedigree(family, show, root):
+    nodes = []
+    for pid in show:
+        person = family['people'][pid]
+        parents = [family[key].get(pid) for key in ('father', 'mother')]
+        dates = []
+        for kind in ('birth', 'death'):
+            fact = event(person, (kind,)) or {}
+            first, last, text = read_date(fact.get('date', ''), fact.get('qualifier', 'exact'))
+            dates.append(str(first) if first and first == last and fact.get('qualifier', 'exact') == 'exact'
+                         else text or '?')
+        label = ' – '.join(dates)
+        nodes.append(f'<a href="#{esc(pid)}" data-parents="{esc(" ".join(p if p in show else "" for p in parents))}">'
+                     f'{esc(name(person))}<small>{esc(label)}</small></a>')
+    return f"""<section id="tree" hidden>
+<div class="tree-tools"><h2>Árvore</h2>
+<select aria-label="Pessoa de partida" id="origin">
+{''.join(f'<option value="{esc(pid)}"{" selected" if pid == root else ""}>{esc(name(family["people"][pid]))} · {esc(pid)}</option>' for pid in show)}
+</select>
+<button id="less" aria-label="Reduzir">−</button><button id="fit">Ver tudo</button>
+<button id="more" aria-label="Ampliar">+</button></div>
+<div class="canvas" tabindex="0"><div class="branches"><svg aria-hidden="true"></svg>{''.join(nodes)}</div></div>
+</section>"""
+
+
+def birth_map(family, show):
+    """Use only the explicit country at the end of a birthplace."""
+    world = json.loads((THEME / 'world.json').read_text(encoding='utf-8'))
+    names = {label.casefold(): row[0] for row in world for label in row[:2]}
+    groups, portuguese = {}, []
+    for pid in show:
+        person = family['people'][pid]
+        birth = event(person, ('birth',)) or {}
+        place = birth.get('place', '')
+        country = names.get(place.split(',')[-1].strip().casefold(), 'Sem país identificado')
+        if country == 'Portugal':
+            portuguese.append(pid)
+        date = read_date(birth.get('date', ''), birth.get('qualifier', 'exact'))[2]
+        detail = ' · '.join(item for item in (date, place) if item)
+        groups.setdefault(country, []).append(
+            f'<a href="#{esc(pid)}">{esc(name(person))}<small>{esc(detail)}</small></a>')
+    places = sorted(groups, key=lambda town: -len(groups[town]))
+    layers, pins, rows = [], [], []
+    for country, _, x, y, path in world:
+        attr = ''
+        if country in groups:
+            i = places.index(country)
+            attr = f' data-region="{i}"'
+            pins.append(f'<button data-town="{i}" aria-label="{esc(country)}" '
+                        f'style="left:{x/14.4:.3f}%;top:{y/7.2:.3f}%">{len(groups[country])}'
+                        f'<span>{esc(country)}</span></button>')
+        layers.append(f'<path{attr} d="{path}"/>')
+    for country in places:
+        rows.append(f'<details><summary>{esc(country)} <b>{len(groups[country])}</b></summary>'
+                    f'{"".join(groups[country])}</details>')
+    local = municipalities(family, portuguese) if portuguese else ''
+    switch = '<button id="scope">Concelhos de Portugal</button>' if local else ''
+    return f"""<section id="map" hidden><div class="tree-tools"><h2>Onde nasceram</h2>{switch}</div>
+<div class="atlas"><aside>{''.join(rows)}</aside>
+<div><div class="terrain world"><svg viewBox="0 0 1440 720">{''.join(layers)}</svg>{''.join(pins)}</div>
+<small>Países atuais · Natural Earth · os números indicam pessoas</small></div></div>{local}</section>"""
+
+
+def municipalities(family, show):
+    """Match only named municipalities, never infer a birth from a baptism."""
+    import unicodedata
+
+    def key(text):
+        return unicodedata.normalize('NFD', text.casefold()).encode('ascii', 'ignore').decode()
+
+    areas = json.loads((THEME / 'municipalities.json').read_text(encoding='utf-8'))
+    index = {}
+    for area in areas:
+        index.setdefault(key(area[0]), []).append(area)
+    groups, unknown = {}, []
+    for pid in show:
+        person = family['people'][pid]
+        birth = event(person, ('birth',)) or {}
+        place = birth.get('place', '')
+        parts = [part.strip() for part in place.split(',')]
+        town = (parts[-3] if len(parts) >= 3 and parts[-1] == 'Portugal' else '')
+        matches = index.get(key(town), [])
+        date = read_date(birth.get('date', ''), birth.get('qualifier', 'exact'))[2]
+        link = f'<a href="#{esc(pid)}">{esc(name(person))}<small>{esc(date)}</small></a>'
+        if len(matches) == 1:
+            groups.setdefault(town, []).append(link)
+        else:
+            unknown.append(link)
+    places = sorted(groups, key=lambda town: -len(groups[town]))
+    layers, pins, rows = [], [], []
+    if places:
+        points = [index[key(t)][0][1] for t in places]
+        xs, ys = zip(*points)
+        span = max(50, max(xs)-min(xs), (max(ys)-min(ys))*1.35) * 1.65
+        x, y = (min(xs)+max(xs)-span)/2, (min(ys)+max(ys)-span/1.35)/2
+        selected = {key(t): i for i,t in enumerate(places)}
+        for title, _, rings in areas:
+            for ring in rings:
+                if not any(x-30 <= a <= x+span+30 and y-30 <= b <= y+span/1.35+30 for a,b in ring):
+                    continue
+                path = 'M' + ' '.join(f'{a},{b}' for a,b in ring) + 'Z'
+                region = selected.get(key(title))
+                attr = f' data-region="{region}"' if region is not None else ''
+                layers.append(f'<path{attr} d="{path}"/>')
+        for i, (a,b) in enumerate(points):
+            pins.append(f'<button data-town="{i}" aria-label="{esc(places[i])}" '
+                        f'style="left:{100*(a-x)/span:.2f}%;top:{135*(b-y)/span:.2f}%">'
+                        f'{len(groups[places[i]])}<span>{esc(places[i])}</span></button>')
+        chart = f'<svg viewBox="{x} {y} {span} {span/1.35}">{"".join(layers)}</svg>'
+    else:
+        chart = '<p>Sem concelhos identificados.</p>'
+    if unknown:
+        places.append('Sem concelho identificado')
+        groups[places[-1]] = unknown
+    for i, town in enumerate(places):
+        rows.append(f'<details><summary>{esc(town)} <b>{len(groups[town])}</b></summary>'
+                    f'{"".join(groups[town])}</details>')
+    return f"""<div class="atlas" hidden><aside>{''.join(rows)}</aside>
+<div><div class="terrain">{chart}{''.join(pins)}</div>
+<small>Concelhos de Portugal · limites aproximados de 2020 · geoBoundaries (CC0)</small></div></div>"""
+
+
+def page(title: str, body: str, footer: str, fictional: bool = False) -> str:
     icons = {
         'home': 'M3 10 12 3l9 7v11h-7v-7h-4v7H3Z',
+        'tree': 'M4 5h5v4H4zM15 5h5v4h-5zM6 9v4h12V9M12 13v4M9 17h6v4H9z',
+        'map': 'M3 5l6-2 6 2 6-2v16l-6 2-6-2-6 2zM9 3v16M15 5v16',
         'fan': 'M12 5v5M5 15v-5h14v5M9 2h6v4H9zM2 15h6v6H2zM16 15h6v6h-6z',
         'cards': 'M3 4h18v16H3zM7 9h10M7 14h6',
         'timeline': 'M2 12h20M6 8v8M12 5v14M18 9v6',
@@ -587,8 +716,17 @@ def page(title: str, body: str, footer: str) -> str:
         f'<a href="#{key}"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" '
         f'stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true">'
         f'<path d="{icons[key]}"/></svg>{label}</a>'
-        for key, label in [('home', 'Início'), ('fan', 'Leque'), ('cards', 'Fichas'), ('timeline', 'Cronologia')]
+        for key, label in [('home', 'Início'), ('fan', 'Leque'), ('tree', 'Árvore'), ('map', 'Mapa'), ('cards', 'Fichas'), ('timeline', 'Cronologia')]
     )
+    demo_style = '''
+.fan { max-height: 65dvh; max-width: 100% }
+.legend { margin-top: 6rem }
+@media (max-width: 420px) {
+  header { gap: 4px }
+  header small { font-size: 11px }
+  header a:last-child { padding: 6px; font-size: 12px }
+}
+''' if fictional else ''
     return f"""<!doctype html>
 <html lang="pt-PT">
 <head>
@@ -596,7 +734,7 @@ def page(title: str, body: str, footer: str) -> str:
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="{esc(title)}: árvore de ficheiro único, gerada por tools/tree.py, que abre sem internet.">
 <title>{esc(title)}</title>
-<style>{stylesheet()}</style>
+<style>{stylesheet()}{demo_style}</style>
 <noscript><style>main section[hidden] {{ display: block }}</style></noscript>
 </head>
 <body>
@@ -604,7 +742,7 @@ def page(title: str, body: str, footer: str) -> str:
 <a href="#home" class="brand"><svg viewBox="0 0 42 46" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
 <path d="M21 43C21 32 19 24 22 5M21 34Q8 31 4 22M21 25Q32 21 37 10M20 21L8 9M21 38Q30 34 36 25"/>
 <path fill="currentColor" d="M22 14Q16 7 24 0Q28 9 22 14M15 16Q6 16 5 5Q15 7 15 16M28 20Q27 10 39 7Q38 16 28 20M14 31Q4 32 1 19Q11 20 14 31M27 36Q28 26 39 22Q39 34 27 36"/>
-</svg>Raízes</a>
+</svg>Raízes</a>{'<small>Família fictícia</small>' if fictional else ''}
 <a href="#cards">Ver pessoas</a>
 </header>
 <nav class="views" aria-label="Vistas da árvore">
@@ -616,14 +754,15 @@ def page(title: str, body: str, footer: str) -> str:
 <footer>
 {footer}
 </footer>
-<script>{JS}</script>
+<dialog aria-label="Ficha individual">{'<small>Família fictícia</small>' if fictional else ''}<button id="dismiss">Fechar ×</button><div></div></dialog>
+<script>{JS}{(THEME / 'explore.js').read_text(encoding='utf-8')}</script>
 </body>
 </html>
 """
 
 
 def generate(data: dict, today: dt.date, root: str | None = None,
-          include_living: bool = False) -> str:
+          include_living: bool = False, *, fictional: bool = False) -> str:
     family = model(data)
     show, omitted = visible(family, today, include_living)
     if not show:
@@ -664,9 +803,11 @@ def generate(data: dict, today: dt.date, root: str | None = None,
 </section>
 <section id="fan" hidden>
 <h2>Leque dos ascendentes de {esc(name(family['people'][chosen_root]))}</h2>
-{fan(family, chosen_root, show)}
+{fan(family, chosen_root, show, generations=6 if fictional else GENERATIONS)}
 {legend()}
 </section>
+{pedigree(family, show, chosen_root)}
+{birth_map(family, show)}
 <section id="cards" hidden>
 <h2>Fichas</h2>
 <p class="small">Cada facto com a sua citação e o nível que se alcançou. Um parentesco sem
@@ -690,7 +831,9 @@ documento não entra na árvore; fica na lista de pistas.</p>
               f'geocodificação e sem dados inventados. Nenhum pedido externo: o CSS e o '
               f'JavaScript estão neste ficheiro.</p>'
               '<p>Um leque não é uma prova. Abra a ficha, leia a citação, e vá à imagem.</p>')
-    return page(title, body, footer)
+    if fictional:
+        footer = '<p>Os nomes, as datas e as relações foram gerados aleatoriamente. Não há fontes associadas.</p>'
+    return page(title, body, footer, fictional)
 
 
 def main(argv: list[str] | None = None) -> int:
