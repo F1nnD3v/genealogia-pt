@@ -31,14 +31,15 @@ when it does not know.
 ## Start in three minutes
 
 1. **Open a new chat** in ChatGPT or Claude.
-2. **Send this, as it is.** The first line is the address; the rest tells the assistant what to open
+2. **Send this, as it is.** It starts with the address; the rest tells the assistant what to open
    there.
 3. **Answer one question.** Only one.
 
 ```
+Follow the method in this repository:
 https://github.com/TomasVSantos/genealogia-pt
 
-Follow this repository's method. Open these files, in this order:
+Open these files, in this order:
 
 1. AGENTS.md — the rules, and where the truth lives.
 2. PROTOCOLO.md — how to talk to me.

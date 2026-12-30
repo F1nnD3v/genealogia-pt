@@ -288,7 +288,7 @@ def start_block() -> str:
     reliability.
     """
     text = (ROOT / 'README.md').read_text(encoding='utf-8')
-    pattern = r'```\n(https://github\.com/TomasVSantos/genealogia-pt\n.*?)```'
+    pattern = r'```\n([^\n`]+\nhttps://github\.com/TomasVSantos/genealogia-pt\n.*?)```'
     found = re.search(pattern, text, re.S)
     if not found:
         raise ValueError('README.md no longer has the fenced getting-started block')
@@ -525,7 +525,7 @@ def start_page(shell: str, characters: int) -> str:
   as conversas longas começam a confundir pessoas com o mesmo nome.</p>
 
   <h2>2. Mande isto, tal e qual</h2>
-  <p>É a única coisa que há para mandar. A primeira linha é o endereço; o resto diz ao assistente o
+  <p>É a única coisa que há para mandar. Começa pelo endereço; o resto diz ao assistente o
   que abrir lá dentro — as regras, o protocolo, o índice dos treze módulos e a competência para
   agentes. Não há um bloco por situação, e não há nada para escolher.</p>
   <div class="promptbox">

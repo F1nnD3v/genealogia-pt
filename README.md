@@ -32,14 +32,15 @@ quando não sabe.
 ## Começar em três minutos
 
 1. **Abra uma conversa nova** no ChatGPT ou no Claude.
-2. **Mande isto, tal e qual.** A primeira linha é o endereço; o resto diz ao assistente o que abrir
+2. **Mande isto, tal e qual.** Começa pelo endereço; o resto diz ao assistente o que abrir
    lá dentro.
 3. **Responda a uma pergunta.** Só a uma.
 
 ```
+Segue o método deste repositório:
 https://github.com/TomasVSantos/genealogia-pt
 
-Segue o método deste repositório. Abre estes ficheiros, por esta ordem:
+Abre estes ficheiros, por esta ordem:
 
 1. AGENTS.md — as regras, e onde está a verdade.
 2. PROTOCOLO.md — como falar comigo.

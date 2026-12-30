@@ -13,7 +13,7 @@ MODULES = sorted((ROOT / 'metodo').glob('[0-9][0-9]-*.md'))
 CASES = [f for f in sorted((ROOT / 'casos').glob('*.md')) if f.stem != 'README']
 PROTOCOL = ROOT / 'PROTOCOLO.md'
 READMES = (ROOT / 'README.md', ROOT / 'README.en.md')
-BLOCKS = re.compile(r'```\n(https://github\.com/TomasVSantos/genealogia-pt\n.*?)```', re.S)
+BLOCKS = re.compile(r'```\n([^\n`]+\nhttps://github\.com/TomasVSantos/genealogia-pt\n.*?)```', re.S)
 
 
 def block(path) -> str:
@@ -84,6 +84,12 @@ class StartBlockTests(unittest.TestCase):
         for path in READMES:
             with self.subTest(readme=path.name):
                 self.assertEqual(1, len(BLOCKS.findall(path.read_text(encoding='utf-8'))))
+
+    def test_block_does_not_start_like_a_url(self):
+        """iOS Safari percent-encodes copied text that starts with a URL scheme."""
+        for path in (ROOT / 'README.md', ROOT / 'README.en.md'):
+            with self.subTest(readme=path.name):
+                self.assertNotRegex(block(path), r'^[A-Za-z][A-Za-z0-9+.-]*:')
 
     def test_block_points_to_existing_files(self):
         text = block(ROOT / 'README.md')
