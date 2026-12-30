@@ -5,8 +5,8 @@ Mostra o caminho até uma transcrição conferida: encontrar o livro, encontrar 
 ChatGPT ou ao Claude, pedir a transcrição linha a linha, conferi-la e registá-la. O exemplo é o
 [caso de Oleiros](../casos/oleiros.md).
 
-A conversa começa sempre pelo bloco de [Começar](../comecar/). O pedido de transcrição desta página
-usa-se mais tarde, dentro dessa conversa, quando já tem a imagem.
+A conversa começa sempre pelo bloco de [Começar](https://tomasvsantos.github.io/genealogia-pt/comecar/).
+O pedido de transcrição desta página usa-se mais tarde, dentro dessa conversa, quando já tem a imagem.
 
 ## O que vai precisar
 
@@ -112,7 +112,7 @@ nhora da Conceição da villa e concelho de Oleiros
 às tres ___ horas da tarde ___ do dia vinte e seis
 do ___ mez de novembro do anno passado de mil e
 oitocentos noventa e nove
-filho natural, fallecido [?] ___ d'este nome, de Anna
+filho natural, primeiro ___ d'este nome, de Anna
 de Jesus, solteira, jornaleira, natural e moradora no lo-
 gar do Valle dos Pinheiros, desta freguesia, filha
 [ilegível] da mesma ___
@@ -144,7 +144,7 @@ assinatura no fim da página não foi lida para esta página.
 | «dei o nome de João» | alta |
 | «tres horas da tarde», «vinte e seis», «novembro», «oitocentos noventa e nove» | alta |
 | «filho natural» | alta |
-| «fallecido [?] d'este nome» | baixa: a palavra lê-se, o sentido não é claro |
+| «primeiro d'este nome» | alta |
 | «Anna de Jesus, solteira, jornaleira», «Valle dos Pinheiros» | alta |
 | «filha [ilegível] da mesma» | baixa |
 | «neto paterno de avós incognitos» | alta |
@@ -156,9 +156,9 @@ assinatura no fim da página não foi lida para esta página.
 | «no dia 3», «Assento nº 31» | média |
 | «Em dois de Abril de mil novecentos e oitenta e um» | alta |
 
-Duas coisas não batem com o [modelo de transcrição](../exemplos/transcricao.md), que dá os avós como
-«não nomeados» e os padrinhos como «[ilegível: 2 palavras]». Na imagem, os avós maternos estão
-nomeados e os padrinhos leem-se. O modelo não foi alterado: fica para rever com a imagem à frente.
+O [modelo de transcrição](../exemplos/transcricao.md) distingue os avós paternos, indicados como
+«incognitos», dos avós maternos, que estão nomeados. Regista também os nomes dos padrinhos, deixando
+em aberto a leitura do lugar onde moravam.
 
 ## 5. Conferir a transcrição
 
@@ -210,7 +210,6 @@ Não registe dados de pessoas vivas. Veja [08 · Privacidade](../metodo/08-priva
 
 ## O que falta confirmar
 
-- O sentido de «fallecido [?]» na linha da filiação.
 - A palavra depois de «filha» na linha da mãe.
 - O lugar dos padrinhos, lido de duas maneiras.
 - O dia da morte no averbamento da margem, e a que livro se refere «Assento nº 31».

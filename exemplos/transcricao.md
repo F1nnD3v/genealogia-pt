@@ -33,19 +33,20 @@ Uma ficha por assento. Copie o bloco e preencha. O que não se sabe fica em bran
 | Mãe | Anna de Jesus | alta |
 | Pai | não nomeado | alta (o assento não o refere) |
 | Naturalidade | Vale dos Pinheiros, Oleiros | alta |
-| Avós | não nomeados | alta |
-| Padrinhos | [ilegível: 2 palavras] | baixa |
+| Avós paternos | «incognitos» | alta |
+| Avós maternos | José Matheus da Serra e Carlota de Jesus | alta |
+| Padrinhos | João Alves e Camilla da Conceição | alta para os nomes |
 
 ## Notas de margem e averbamentos
 
-- `[margem:]` «Valle dos Pinheiros» — outra mão, provavelmente posterior.
-- `[averbamento:]` referência a óbito na freguesia de Mosteiro, lida como 2 de Abril de 1981.
+- `[margem:]` «Valle dos Pinheiros».
+- `[averbamento:]` referência a óbito na freguesia de Mosteiro. O averbamento está datado de 2 de abril de 1981; o dia do óbito é menos nítido.
 
 ## O que esta transcrição não permite concluir
 
 1. Quem era o pai.
 2. Que apelido o João usou em adulto.
-3. Se sobreviveu à infância.
+3. Qual foi a data exata do óbito.
 
 ## Diário
 
