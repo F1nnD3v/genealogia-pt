@@ -72,6 +72,8 @@ def gedcom_date(text: str, qualifier: str = 'exact') -> str:
     # Explicit range: "1893-1895"
     m = re.fullmatch(r'(\d{4})\s*[–-]\s*(\d{4})', text)
     if m:
+        if m.group(1) > m.group(2):
+            raise ValueError(f'range ends before it starts: {text}')
         return f'BET {m.group(1)} AND {m.group(2)}'
 
     raise ValueError(f'unrecognised date: {text!r}')
