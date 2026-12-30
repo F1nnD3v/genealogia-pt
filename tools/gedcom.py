@@ -163,7 +163,9 @@ def generate(data: dict) -> str:
         '2 VERS 5.5.1',
         '2 FORM LINEAGE-LINKED',
         '1 CHAR UTF-8',
-        f'1 DATE {gedcom_date("2026-12-29")}',
+        '1 SUBM @U1@',
+        '0 @U1@ SUBM',
+        '1 NAME genealogia-pt',
     ]
 
     for source in sources:

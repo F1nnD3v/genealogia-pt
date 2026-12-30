@@ -104,6 +104,12 @@ class GenerationTests(unittest.TestCase):
         self.assertIn('1 CHAR UTF-8', self.lines)
         self.assertIn('2 VERS 5.5.1', self.lines)
 
+    def test_header_names_a_submitter_and_no_made_up_date(self):
+        header = self.ged.split('\r\n0 ')[0]
+        self.assertIn('1 SUBM @U1@', header)
+        self.assertIn('0 @U1@ SUBM\r\n1 NAME ', self.ged)
+        self.assertNotIn('1 DATE', header)
+
     def test_levels_are_consecutive(self):
         previous = 0
         for line in self.lines:
