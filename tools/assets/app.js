@@ -65,23 +65,26 @@
       };
       var failed = function () {
         button.textContent = labels.failed;
+        var panel = target.closest("details");
+        if (panel) panel.open = true;
+        window.getSelection().selectAllChildren(target);
+        target.scrollIntoView({ block: "nearest" });
       };
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(done, function () {
-          var area = document.createElement("textarea");
-          area.value = text;
-          document.body.appendChild(area);
-          area.select();
-          try { document.execCommand("copy"); done(); } catch (e) { failed(); }
-          document.body.removeChild(area);
-        });
-      } else {
+      function fallback() {
         var area = document.createElement("textarea");
         area.value = text;
         document.body.appendChild(area);
         area.select();
-        try { document.execCommand("copy"); done(); } catch (e) { failed(); }
-        document.body.removeChild(area);
+        var copied = false;
+        try { copied = document.execCommand("copy"); } catch (e) { /* Manual selection below. */ }
+        area.remove();
+        if (copied) done();
+        else failed();
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done, fallback);
+      } else {
+        fallback();
       }
     });
   });
@@ -113,7 +116,8 @@
   // Mark the current link in the menu
   var here = location.pathname.replace(/index\.html$/, "");
   document.querySelectorAll("nav.menu a").forEach(function (a) {
-    var destination = new URL(a.href, location.origin).pathname.replace(/index\.html$/, "");
+    if (a.hash) return;
+    var destination = a.pathname.replace(/index\.html$/, "");
     if (destination === here) a.setAttribute("aria-current", "page");
   });
 })();
