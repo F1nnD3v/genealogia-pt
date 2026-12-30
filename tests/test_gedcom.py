@@ -129,6 +129,14 @@ class GenerationTests(unittest.TestCase):
         self.assertNotIn('1 HUSB', block)
         self.assertNotIn('UNKNOWN', self.ged)
 
+    def test_generic_event_says_what_it_is(self):
+        data = {'people': [{'id': 'P-0001', 'name': 'Ana', 'events': [
+            {'type': 'exposure', 'gedcom': 'EVEN', 'date': '1790-10-12'},
+            {'type': 'baptism', 'gedcom': 'BAPM', 'date': '1790-10-13'}]}]}
+        ged = gedcom.generate(data)
+        self.assertIn('1 EVEN\r\n2 TYPE exposição\r\n2 DATE 12 OCT 1790\r\n', ged)
+        self.assertEqual(1, ged.count('2 TYPE'))
+
     def test_source_linked_to_the_baptism(self):
         self.assertIn('2 SOUR @S2@', self.ged)
         self.assertIn('3 PAGE fl. 1v', self.ged)
