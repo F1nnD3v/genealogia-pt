@@ -103,10 +103,9 @@ def impossible_date(text: str) -> bool:
 
 
 def event(person: dict, types: tuple[str, ...]) -> dict | None:
-    for current in person.get('events', []):
-        if current.get('type') in types:
-            return current
-    return None
+    """The first event of these types, or the first with a date if there is one."""
+    found = [current for current in person.get('events', []) if current.get('type') in types]
+    return next((current for current in found if current.get('date')), found[0] if found else None)
 
 
 def years(person: dict, types: tuple[str, ...]) -> tuple[int | None, int | None]:
@@ -460,12 +459,12 @@ def timeline(family: dict, show: list[str]) -> tuple[str, str]:
     document: a bar running to the end of the axis would say the person was living there.
     """
     births = [years(family['people'][pid], ('birth', 'baptism'))[0] for pid in show]
-    deaths = [years(family['people'][pid], ('death', 'burial'))[1] for pid in show]
+    ends = [last_year(family['people'][pid]) for pid in show]
     with_date = [year for year in births if year]
     if not with_date:
         return '<p class="empty">Nenhuma pessoa desta árvore tem data de nascimento.</p>', ''
     start = min(with_date) - 2
-    end = max([year for year in deaths if year] + with_date) + 2
+    end = max(year for year in ends if year) + 2
     wide = max(1, end - start)
 
     lines, undated = [], []
