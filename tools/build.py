@@ -149,6 +149,24 @@ def page(shell: str, *, title: str, description: str, body: str, depth: int,
             .replace('{{base}}', BASE_URL))
 
 
+def address(rel: str) -> str:
+    """The canonical version of an index page is the folder, with a trailing slash. That is the one
+    that gets shared, and the one a social network card identifies itself by:
+    pointing at index.html gives the same page three addresses."""
+    return BASE_URL + (rel[:-len('index.html')] if rel.endswith('index.html') else rel)
+
+
+def alternates(rel: str) -> str:
+    """Links between a page and its translation. A page with no translation gets none."""
+    pairs = {'index.html': 'en/index.html', 'metodo/index.html': 'metodo/en/index.html'}
+    pairs.update({f'metodo/{slug}.html': f'metodo/en/{slug}.html' for slug, _ in MODULES})
+    for portuguese, english in pairs.items():
+        if rel in (portuguese, english):
+            return (f'<link rel="alternate" hreflang="pt-PT" href="{address(portuguese)}">\n'
+                    f'<link rel="alternate" hreflang="en" href="{address(english)}">\n')
+    return ''
+
+
 def index_row(file: str, number: str, title: str, text: str) -> str:
     """An index entry: number, title, dotted rule, description."""
     return (f'<li><a href="{html.escape(file)}">'
@@ -743,11 +761,7 @@ def build(destination: Path = DOCS) -> dict:
 
     def emit(rel: str, text: str) -> None:
         path = destination / rel
-        # The canonical version of an index page is the folder, with a trailing slash. That is the one
-        # that gets shared, and the one a social network card identifies itself by:
-        # pointing at index.html gives the same page three addresses.
-        absolute = BASE_URL + (rel[:-len('index.html')] if rel.endswith('index.html') else rel)
-        write(path, text.replace('{{absolute}}', absolute))
+        write(path, text.replace('{{absolute}}', address(rel)).replace('{{alternates}}', alternates(rel)))
         generated.append(path)
 
     if destination.exists():
