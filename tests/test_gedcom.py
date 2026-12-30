@@ -156,6 +156,24 @@ class GenerationTests(unittest.TestCase):
         self.assertEqual(self.ged.replace(chr(13), ''), current.replace(chr(13), ''),
                          'exemplos/familia.ged desactualizado: corra tools/gedcom.py')
 
+    def test_long_note_is_continued_without_losing_text(self):
+        note = 'Assento lido na imagem, com o nome da avó materna. ' * 12 + 'arquivo@exemplo.pt ' * 30
+        data = json.loads(json.dumps(DATA))
+        data['sources'][0]['note'] = note
+        lines = gedcom.generate(data).split('\r\n')
+        self.assertLessEqual(max(map(len, lines)), 255)
+        start = next(i for i, line in enumerate(lines) if line.startswith('1 NOTE'))
+        parts = [lines[start].removeprefix('1 NOTE ')]
+        for line in lines[start + 1:]:
+            if not line.startswith('2 CONC '):
+                break
+            parts.append(line.removeprefix('2 CONC '))
+        self.assertGreater(len(parts), 2)
+        for part in parts:
+            self.assertEqual(part.strip(), part)
+            self.assertEqual(0, part.count('@') % 2)
+        self.assertEqual(note.strip(), ''.join(parts).replace('@@', '@'))
+
 
 if __name__ == '__main__':
     unittest.main()
