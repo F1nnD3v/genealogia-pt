@@ -29,11 +29,11 @@
 <link rel="icon" href="../assets/marca.svg" type="image/svg+xml">
 </head>
 <body>
-<a class="salta" href="#conteudo">Saltar para o conteúdo</a>
-<div class="azulejo" aria-hidden="true"></div>
+<a class="skip" href="#content">Saltar para o conteúdo</a>
+<div class="tile" aria-hidden="true"></div>
 <header class="site">
   <div class="wrap bar">
-    <a class="marca" href="../index.html"><b>Caderneta</b><span>genealogia portuguesa</span></a>
+    <a class="brand" href="../index.html"><b>Caderneta</b><span>genealogia portuguesa</span></a>
     <button class="menu-toggle" aria-expanded="false" aria-controls="menu">Menu</button>
     <nav class="menu" id="menu" aria-label="Principal">
       <a href="../comecar/index.html">Começar</a>
@@ -46,7 +46,7 @@
     </nav>
   </div>
 </header>
-<main id="conteudo">
+<main id="content">
 <section class="wrap doc"><h1>07 · Árvore e GEDCOM</h1>
 <p>A árvore é o resultado; o diário é o processo. Não os misture. Uma árvore só deve conter o que
 está documentado ou provável — as hipóteses ficam na lista de pistas, à espera.</p>
@@ -220,7 +220,7 @@ sua árvore sem lhe telefonar.</p>
 <p>O GEDCOM guarda; não mostra. Para ver o resultado — os ascendentes num leque, cada ficha com a
 citação de cada facto e o nível alcançado, uma linha do tempo com as vidas sobrepostas — há um
 segundo ficheiro, gerado do mesmo JSON:</p>
-<pre><code class="language-bash">python tools/arvore.py exemplos/familia.json -o exemplos/arvore.html
+<pre><code class="language-bash">python tools/tree.py exemplos/familia.json -o exemplos/arvore.html
 </code></pre>
 <p>Sai um HTML único, com o CSS e o JavaScript lá dentro: abre com dois cliques, sem internet e sem
 conta. A linha de cada ligação diz o que se sabe — cheia para documento lido na imagem, tracejada
@@ -255,10 +255,10 @@ história é o que a sua mãe vai querer ler.</p>
 com pessoas vivas é irreversível.</p>
 </section>
 </main>
-<div class="azulejo" aria-hidden="true"></div>
+<div class="tile" aria-hidden="true"></div>
 <footer class="site">
   <div class="wrap">
-    <div class="colunas">
+    <div class="columns">
       <div>
         <h4>Caderneta</h4>
         <p>Nenhum nome entra na árvore sem rasto. Um método para descobrir a ascendência portuguesa com

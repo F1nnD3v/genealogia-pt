@@ -1,4 +1,4 @@
-"""Testes do gerador e validador de GEDCOM."""
+"""Tests of the GEDCOM generator and validator."""
 
 from __future__ import annotations
 
@@ -6,136 +6,136 @@ import json
 import re
 import unittest
 
-from comum import RAIZ
+from common import ROOT
 
 import tools.gedcom as gedcom
 
-DADOS = json.loads((RAIZ / 'exemplos' / 'familia.json').read_text(encoding='utf-8'))
+DATA = json.loads((ROOT / 'exemplos' / 'familia.json').read_text(encoding='utf-8'))
 
 
-class TestesDatas(unittest.TestCase):
-    def test_data_com_barras(self):
-        self.assertEqual('26 NOV 1899', gedcom.data_gedcom('26/11/1899'))
+class DateTests(unittest.TestCase):
+    def test_date_with_slashes(self):
+        self.assertEqual('26 NOV 1899', gedcom.gedcom_date('26/11/1899'))
 
-    def test_data_iso(self):
-        self.assertEqual('27 MAR 1875', gedcom.data_gedcom('1875-03-27'))
+    def test_iso_date(self):
+        self.assertEqual('27 MAR 1875', gedcom.gedcom_date('1875-03-27'))
 
-    def test_aproximada(self):
-        self.assertEqual('ABT 1866', gedcom.data_gedcom('1866', 'aproximada'))
+    def test_approximate(self):
+        self.assertEqual('ABT 1866', gedcom.gedcom_date('1866', 'approximate'))
 
-    def test_limites(self):
-        self.assertEqual('BEF 1911', gedcom.data_gedcom('1911', 'antes'))
-        self.assertEqual('AFT 1893', gedcom.data_gedcom('1893', 'depois'))
+    def test_bounds(self):
+        self.assertEqual('BEF 1911', gedcom.gedcom_date('1911', 'before'))
+        self.assertEqual('AFT 1893', gedcom.gedcom_date('1893', 'after'))
 
-    def test_intervalo(self):
-        self.assertEqual('BET 1893 AND 1895', gedcom.data_gedcom('1893-1895'))
+    def test_range(self):
+        self.assertEqual('BET 1893 AND 1895', gedcom.gedcom_date('1893-1895'))
 
-    def test_data_invalida_falha(self):
+    def test_invalid_date_fails(self):
         with self.assertRaises(ValueError):
-            gedcom.data_gedcom('39 do segundo mês')
+            gedcom.gedcom_date('39 do segundo mês')
 
-    def test_mes_invalido_falha(self):
+    def test_invalid_month_fails(self):
         with self.assertRaises(ValueError):
-            gedcom.data_gedcom('01/13/1900')
+            gedcom.gedcom_date('01/13/1900')
 
-    def test_dia_inexistente_falha(self):
+    def test_nonexistent_day_fails(self):
         for data in ('45/01/1900', '1900-02-31', '29/02/1900', '00/05/1880'):
             with self.subTest(data), self.assertRaises(ValueError):
-                gedcom.data_gedcom(data)
+                gedcom.gedcom_date(data)
 
-    def test_ano_bissexto(self):
-        self.assertEqual('29 FEB 1896', gedcom.data_gedcom('29/02/1896'))
+    def test_leap_year(self):
+        self.assertEqual('29 FEB 1896', gedcom.gedcom_date('29/02/1896'))
 
-    def test_ano_bissexto_juliano(self):
-        """1500 foi bissexto no calendário juliano, em uso em Portugal até 1582."""
-        self.assertEqual('29 FEB 1500', gedcom.data_gedcom('29/02/1500'))
+    def test_julian_leap_year(self):
+        """1500 was a leap year in the Julian calendar, used in Portugal until 1582."""
+        self.assertEqual('29 FEB 1500', gedcom.gedcom_date('29/02/1500'))
 
 
-class TestesNomes(unittest.TestCase):
-    def test_nao_inventa_apelido(self):
-        self.assertEqual('Maria da Conceição', gedcom._nome_gedcom({'nome': 'Maria da Conceição'}))
+class NameTests(unittest.TestCase):
+    def test_does_not_invent_a_surname(self):
+        self.assertEqual('Maria da Conceição', gedcom._gedcom_name({'name': 'Maria da Conceição'}))
 
-    def test_apelido_composto_fica_inteiro(self):
-        for nome in ('João', 'João Dias Antunes'):
-            with self.subTest(nome):
+    def test_compound_surname_stays_whole(self):
+        for name in ('João', 'João Dias Antunes'):
+            with self.subTest(name):
                 self.assertEqual('João /Dias Antunes/',
-                                 gedcom._nome_gedcom({'nome': nome, 'apelido': 'Dias Antunes'}))
+                                 gedcom._gedcom_name({'name': name, 'surname': 'Dias Antunes'}))
 
-    def test_nome_ja_com_barras(self):
-        self.assertEqual('João /Ferreira/', gedcom._nome_gedcom({'nome': 'João /Ferreira/'}))
-
-
-class TestesValidacao(unittest.TestCase):
-    def test_exemplo_e_valido(self):
-        self.assertEqual([], gedcom.validar(DADOS))
-
-    def test_detecta_referencia_inexistente(self):
-        dados = json.loads(json.dumps(DADOS))
-        dados['familias'][0]['marido_id'] = 'P-9999'
-        problemas = gedcom.validar(dados)
-        self.assertTrue(any('inexistente' in p for p in problemas))
-
-    def test_detecta_identificadores_repetidos(self):
-        dados = json.loads(json.dumps(DADOS))
-        dados['pessoas'][1]['id'] = dados['pessoas'][0]['id']
-        self.assertTrue(any('repetidos' in p for p in gedcom.validar(dados)))
-
-    def test_detecta_filho_em_duas_familias(self):
-        dados = json.loads(json.dumps(DADOS))
-        dados['familias'].append({'id': 'F-0003', 'marido_id': 'P-0002',
-                                  'filhos': ['P-0001']})
-        self.assertTrue(any('filho em' in p for p in gedcom.validar(dados)))
-
-    def test_detecta_familia_sem_conjuges(self):
-        dados = json.loads(json.dumps(DADOS))
-        dados['familias'].append({'id': 'F-0004', 'filhos': []})
-        self.assertTrue(any('sem nenhum cônjuge' in p for p in gedcom.validar(dados)))
+    def test_name_already_with_slashes(self):
+        self.assertEqual('João /Ferreira/', gedcom._gedcom_name({'name': 'João /Ferreira/'}))
 
 
-class TestesGeracao(unittest.TestCase):
+class ValidationTests(unittest.TestCase):
+    def test_example_is_valid(self):
+        self.assertEqual([], gedcom.validate(DATA))
+
+    def test_detects_missing_reference(self):
+        data = json.loads(json.dumps(DATA))
+        data['families'][0]['husband_id'] = 'P-9999'
+        problems = gedcom.validate(data)
+        self.assertTrue(any('does not exist' in p for p in problems))
+
+    def test_detects_duplicate_identifiers(self):
+        data = json.loads(json.dumps(DATA))
+        data['people'][1]['id'] = data['people'][0]['id']
+        self.assertTrue(any('duplicate' in p for p in gedcom.validate(data)))
+
+    def test_detects_child_in_two_families(self):
+        data = json.loads(json.dumps(DATA))
+        data['families'].append({'id': 'F-0003', 'husband_id': 'P-0002',
+                                  'children': ['P-0001']})
+        self.assertTrue(any('as a child in' in p for p in gedcom.validate(data)))
+
+    def test_detects_family_without_spouses(self):
+        data = json.loads(json.dumps(DATA))
+        data['families'].append({'id': 'F-0004', 'children': []})
+        self.assertTrue(any('without any spouse' in p for p in gedcom.validate(data)))
+
+
+class GenerationTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.ged = gedcom.gerar(DADOS)
-        cls.linhas = cls.ged.replace('\r\n', '\n').split('\n')
+        cls.ged = gedcom.generate(DATA)
+        cls.lines = cls.ged.replace('\r\n', '\n').split('\n')
 
-    def test_estrutura_minima(self):
+    def test_minimal_structure(self):
         self.assertTrue(self.ged.startswith('0 HEAD'))
-        self.assertEqual('0 TRLR', self.linhas[-2])
-        self.assertIn('1 CHAR UTF-8', self.linhas)
-        self.assertIn('2 VERS 5.5.1', self.linhas)
+        self.assertEqual('0 TRLR', self.lines[-2])
+        self.assertIn('1 CHAR UTF-8', self.lines)
+        self.assertIn('2 VERS 5.5.1', self.lines)
 
-    def test_niveis_consecutivos(self):
-        anterior = 0
-        for linha in self.linhas:
-            if not linha.strip():
+    def test_levels_are_consecutive(self):
+        previous = 0
+        for line in self.lines:
+            if not line.strip():
                 continue
-            nivel = int(linha.split(' ', 1)[0])
-            self.assertLessEqual(nivel - anterior, 1, f'salto de nível em: {linha!r}')
-            anterior = nivel
+            level = int(line.split(' ', 1)[0])
+            self.assertLessEqual(level - previous, 1, f'level jump in: {line!r}')
+            previous = level
 
-    def test_todas_as_referencias_estao_definidas(self):
-        definidos = set(re.findall(r'^0 @([A-Za-z0-9_]+)@', self.ged, re.M))
-        usados = set(re.findall(r'@([A-Za-z0-9_]+)@', self.ged))
-        self.assertEqual(set(), usados - definidos, 'referência para objecto não definido')
+    def test_all_references_are_defined(self):
+        defined = set(re.findall(r'^0 @([A-Za-z0-9_]+)@', self.ged, re.M))
+        used = set(re.findall(r'@([A-Za-z0-9_]+)@', self.ged))
+        self.assertEqual(set(), used - defined, 'reference to an undefined object')
 
-    def test_uma_linha_por_pessoa(self):
-        individuos = re.findall(r'^0 @(P[0-9]+)@ INDI', self.ged, re.M)
-        self.assertEqual(len(DADOS['pessoas']), len(individuos))
+    def test_one_record_per_person(self):
+        individuals = re.findall(r'^0 @(P[0-9]+)@ INDI', self.ged, re.M)
+        self.assertEqual(len(DATA['people']), len(individuals))
 
-    def test_nao_inventa_pai(self):
-        """A família de João tem apenas mulher e filho: o gerador não pode criar um marido."""
-        bloco = self.ged.split('0 @F0002@ FAM')[1].split('0 @')[0]
-        self.assertIn('1 WIFE', bloco)
-        self.assertNotIn('1 HUSB', bloco)
+    def test_does_not_invent_a_father(self):
+        """João's family has only a wife and a child: the generator must not create a husband."""
+        block = self.ged.split('0 @F0002@ FAM')[1].split('0 @')[0]
+        self.assertIn('1 WIFE', block)
+        self.assertNotIn('1 HUSB', block)
         self.assertNotIn('UNKNOWN', self.ged)
 
-    def test_fonte_ligada_ao_batismo(self):
+    def test_source_linked_to_the_baptism(self):
         self.assertIn('2 SOUR @S2@', self.ged)
         self.assertIn('3 PAGE fl. 1v', self.ged)
 
-    def test_ficheiro_do_repositorio_esta_actualizado(self):
-        actual = (RAIZ / 'exemplos' / 'familia.ged').read_text(encoding='utf-8')
-        self.assertEqual(self.ged.replace(chr(13), ''), actual.replace(chr(13), ''),
+    def test_repository_file_is_up_to_date(self):
+        current = (ROOT / 'exemplos' / 'familia.ged').read_text(encoding='utf-8')
+        self.assertEqual(self.ged.replace(chr(13), ''), current.replace(chr(13), ''),
                          'exemplos/familia.ged desactualizado: corra tools/gedcom.py')
 
 

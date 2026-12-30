@@ -40,20 +40,20 @@ localização.
 
 | Ferramenta | Argumentos | Devolve |
 | --- | --- | --- |
-| `listar_fontes` | `regiao?`, `nivel?` | Lista com identificador, região, nível e data. |
-| `obter_fonte` | `id` | Ficha completa: cobertura, pesquisa, acesso, alternativa, evidência. |
-| `pesquisar_fontes` | `termo` | Fontes cujo texto contém o termo. |
-| `listar_modulos` | — | Os treze módulos. |
-| `obter_modulo` | `slug` | Texto completo do módulo. |
-| `listar_casos` | — | Os seis casos. |
-| `obter_caso` | `slug` | Texto completo do caso. |
+| `list_sources` | `region?`, `level?` | Lista com identificador, região, nível e data. |
+| `get_source` | `id` | Ficha completa: cobertura, pesquisa, acesso, alternativa, evidência. |
+| `search_sources` | `term` | Fontes cujo texto contém o termo. |
+| `list_modules` | — | Os treze módulos. |
+| `get_module` | `slug` | Texto completo do módulo. |
+| `list_cases` | — | Os seis casos. |
+| `get_case` | `slug` | Texto completo do caso. |
 
 ## Recursos
 
 | URI | Conteúdo |
 | --- | --- |
-| `genealogia://fontes` | Diretório completo, em JSON. |
-| `genealogia://guia` | Guia de ficheiro único, em Markdown (requer `tools/build.py`). |
+| `genealogia://sources` | Diretório completo, em JSON. |
+| `genealogia://guide` | Guia de ficheiro único, em Markdown (requer `tools/build.py`). |
 | `genealogia://metodo/<slug>` | Um módulo. |
 | `genealogia://casos/<slug>` | Um caso. |
 
@@ -63,7 +63,7 @@ localização.
 printf '%s\n' \
   '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{}}' \
   '{"jsonrpc":"2.0","id":2,"method":"tools/list"}' \
-  '{"jsonrpc":"2.0","id":3,"method":"tools/call","params":{"name":"listar_fontes","arguments":{"regiao":"Madeira"}}}' \
+  '{"jsonrpc":"2.0","id":3,"method":"tools/call","params":{"name":"list_sources","arguments":{"region":"Madeira"}}}' \
   | python integrations/mcp/genealogia_pt_mcp.py
 ```
 

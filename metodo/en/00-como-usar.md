@@ -21,7 +21,7 @@
 
 One thing: the block in
 [the repository README](https://github.com/TomasVSantos/genealogia-pt/blob/main/README.en.md).
-The first line is the repository address; the rest tells the assistant what to open there.
+It starts with the repository address; the rest tells the assistant what to open there.
 
 The assistant opens `AGENTS.md` (the rules), `PROTOCOLO.md` (how to talk to you) and the method, and
 from then on picks the module it needs. There is no block per situation, and no prompt to choose:

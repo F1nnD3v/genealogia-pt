@@ -3,7 +3,7 @@
     "id": "passaportes",
     "name": "Registos de passaportes · Governo Civil de Lisboa (ANTT)",
     "region": "Portugal",
-    "category": "Emigração",
+    "category": "Emigration",
     "url": "https://digitarq.arquivos.pt/details?id=5782943",
     "coverage": "Série «Mobilidade demográfica» do fundo do Governo Civil de Lisboa, 1839-08-28 a 1984-11. Inclui «Registos de passaportes» (1839-08-28 a 1949-08-30) e «Registos de vistos em passaportes» (1914-03 a 1944-05). Há equivalentes nos fundos dos governos civis de outros distritos.",
     "search": "No DigitArq, pesquise o apelido e leia os itens com o título «Registos de passaporte». A descrição de cada pedido indica três campos: Requerente, Destino e Nº de passaporte — o que permite encontrar uma pessoa no catálogo, ao contrário do que acontece nos livros paroquiais.",
@@ -11,7 +11,7 @@
     "api": "Não confirmada. As páginas não servem o conteúdo sem execução de scripts; o Arquivo.pt preserva algumas descrições em texto.",
     "fallback": "Se o item não abrir, use a página preservada no Arquivo.pt (textsearch com siteSearch=digitarq.arquivos.pt) e peça a reprodução em crav.arquivos.pt com a cota e o número do passaporte.",
     "checked": "2026-12-29",
-    "level": "catálogo",
+    "level": "catalog",
     "evidence": "Item lido em página preservada: Requerente Manuel Rodrigues, Destino Ilha de São Tomé, Nº de passaporte 447 MM, 1871-01-02, referência PT/TT/AC/GCL/H-D/001/0009/00001, localização «Livro de Registos de Passaportes n.º 7, Sala 1; Corpo 40». A mesma instalação aparece com a referência antiga PT/ADLSB/AC/GCL/H-D/001/00009.",
     "links": [
       "https://digitarq.arquivos.pt/details?id=5782943",
@@ -22,7 +22,7 @@
     "id": "crav",
     "name": "CRAV · pedidos de reprodução da rede DGLAB",
     "region": "Portugal",
-    "category": "Serviços",
+    "category": "Services",
     "url": "https://crav.arquivos.pt/",
     "coverage": "Serviço de submissão de pedidos de reprodução e de consulta antecipada dos arquivos da rede DGLAB. Aparece como «Available services — Reproduction request» nas fichas do DigitArq.",
     "search": "Não é um catálogo. Serve para pedir cópias depois de ter a referência completa.",
@@ -30,7 +30,7 @@
     "api": "Não aplicável.",
     "fallback": "Se o serviço não funcionar, escreva ao arquivo indicando o código de referência, a cota e o fólio. Modelo de pedido em metodo/09-bloqueios.md.",
     "checked": "2026-12-29",
-    "level": "informação",
+    "level": "information",
     "evidence": "A ficha «Registos de passaporte» e a ficha das Memórias Paroquiais indicam a submissão de pedidos em crav.arquivos.pt.",
     "links": [
       "https://crav.arquivos.pt/"
@@ -40,7 +40,7 @@
     "id": "museu-imigracao",
     "name": "Museu da Imigração do Estado de São Paulo",
     "region": "Brasil",
-    "category": "Emigração",
+    "category": "Emigration",
     "url": "https://museudaimigracao.org.br/",
     "coverage": "Instituição que detém a memória da Hospedaria dos Imigrantes de São Paulo, por onde passou uma parte muito grande da emigração portuguesa para o Brasil. Relevante para passageiros e registos de entrada.",
     "search": "Pesquisa por nome e por navio no sítio do Museu. A base de dados não foi verificada nesta sessão.",
@@ -48,7 +48,7 @@
     "api": "Não confirmada.",
     "fallback": "Procure também as colecções brasileiras do FamilySearch e os registos civis do município de destino.",
     "checked": "2026-12-29",
-    "level": "informação",
+    "level": "information",
     "evidence": "Apenas a página inicial foi lida. Não se confirmou a cobertura da base de dados nem a existência de índices por nome.",
     "links": [
       "https://museudaimigracao.org.br/"
@@ -58,7 +58,7 @@
     "id": "purl",
     "name": "Biblioteca Nacional Digital (bloqueado)",
     "region": "Portugal",
-    "category": "Bloqueio",
+    "category": "Blocked",
     "url": "https://purl.pt/",
     "coverage": "Colecções digitalizadas da Biblioteca Nacional de Portugal: periódicos, cartografia, iconografia. Potencialmente útil para imprensa e para retratos.",
     "search": "Não verificado.",
@@ -66,7 +66,7 @@
     "api": "Não confirmada.",
     "fallback": "Tente noutra rede ou fora de horas. Para imprensa, a Hemeroteca Digital e a Casa Comum cobrem parte do mesmo período.",
     "checked": "2026-12-29",
-    "level": "bloqueado",
+    "level": "blocked",
     "evidence": "ConnectTimeoutError em purl.pt e em bnd.bnportugal.gov.pt.",
     "links": []
   },
@@ -74,7 +74,7 @@
     "id": "arca-retornos",
     "name": "ARCA · Arquivo Digital dos Retornos",
     "region": "Portugal",
-    "category": "Emigração",
+    "category": "Emigration",
     "url": "https://www.arca-arquivo-digital-retornos-colonias-africanas.com/arquivo-distrital-porto-1976",
     "coverage": "Seleção de documentos sobre o retorno das antigas colónias africanas, incluindo o Instituto de Apoio ao Retorno de Nacionais no Porto.",
     "search": "Escolha o arquivo e o ano. Copie a cota completa da legenda para localizar o processo de origem.",
@@ -82,14 +82,14 @@
     "api": "Não foi confirmada uma API pública.",
     "fallback": "Peça a unidade de instalação ao Arquivo Distrital do Porto com a cota indicada.",
     "checked": "2026-12-29",
-    "level": "catálogo",
+    "level": "catalog",
     "evidence": "A seleção de 1976 identifica a ata de 9 de julho da delegação do Porto em PT/ADPRT/AC/IARN-IARNPRT/ALJ/006/0091, cota G/21/2/2-8.5."
   },
   {
     "id": "mozdata",
     "name": "INE de Moçambique · divisões administrativas dos censos",
     "region": "Moçambique",
-    "category": "Território",
+    "category": "Territory",
     "url": "https://mozdata.ine.gov.mz/index.php/catalog/97/download/782",
     "coverage": "Divisão político-administrativa nos censos de 1960 a 1997. Ajuda a identificar o concelho ou a circunscrição de uma localidade à data do documento.",
     "search": "Procure o ano do censo e depois o distrito. Leia a coluna correspondente e as alterações face ao censo anterior.",
@@ -97,14 +97,14 @@
     "api": "Não foi confirmada uma API pública.",
     "fallback": "Peça ao INE o quadro da divisão administrativa para o censo mais próximo da data procurada.",
     "checked": "2026-12-29",
-    "level": "imagem",
+    "level": "image",
     "evidence": "Na página 1, o quadro de 1960 coloca o concelho do Baixo Limpopo e a circunscrição do Guijá no distrito de Gaza."
   },
   {
     "id": "ahm-mz",
     "name": "Arquivo Histórico de Moçambique",
     "region": "Moçambique",
-    "category": "Arquivos",
+    "category": "Archives",
     "url": "https://ahm.uem.mz/",
     "coverage": "Instrumentos de pesquisa e serviços do arquivo para localizar documentação em Moçambique.",
     "search": "Em Inventários, distinga Arquivos Permanentes de Iconoteca. Para uma pesquisa no catálogo, siga a ligação para o sistema ICA-AtoM.",
@@ -112,7 +112,7 @@
     "api": "Não foi confirmada uma API pública.",
     "fallback": "Contacte o serviço de certidões com o local, a data aproximada e o tipo de documento pretendido.",
     "checked": "2026-12-29",
-    "level": "informação",
+    "level": "information",
     "evidence": "A página distingue os serviços de certidões e de reprografia e apresenta entradas para o sistema ICA-AtoM, os inventários e a iconoteca."
   }
 ]

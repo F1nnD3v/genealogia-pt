@@ -1,105 +1,105 @@
 {
-  "titulo": "Duas famílias de exemplo, sem ligação entre si: uma com filiação documentada por índice, outra com pai não nomeado no assento.",
-  "fontes": [
+  "title": "Duas famílias de exemplo, sem ligação entre si: uma com filiação documentada por índice, outra com pai não nomeado no assento.",
+  "sources": [
     {
       "id": "1",
-      "titulo": "Assentos de baptismos de 1875, Paróquia de Monção (Santa Maria dos Anjos)",
-      "autor": "Arquivo Distrital de Viana do Castelo",
-      "publicacao": "PT/ADVCT/PRQ/PMNC17/001/00026/000018",
-      "nota": "Assento n.º 18/1875. Dados lidos na ficha do GeneaPT, https://paroquiais.genea.pt/pt/ato/ae2xqs1waqw6a/ (consultado em 2026-12-29). Nível: registo. Imagem não lida."
+      "title": "Assentos de baptismos de 1875, Paróquia de Monção (Santa Maria dos Anjos)",
+      "author": "Arquivo Distrital de Viana do Castelo",
+      "publication": "PT/ADVCT/PRQ/PMNC17/001/00026/000018",
+      "note": "Assento n.º 18/1875. Dados lidos na ficha do GeneaPT, https://paroquiais.genea.pt/pt/ato/ae2xqs1waqw6a/ (consultado em 2026-12-29). Nível: registo. Imagem não lida."
     },
     {
       "id": "2",
-      "titulo": "Livro de registo de baptismos de 1900, Paróquia de Oleiros",
-      "autor": "Arquivo Distrital de Castelo Branco",
-      "publicacao": "PT/ADCTB/PRQ/POLR08/001/00012",
-      "nota": "Cota POLR08/1/Liv12B Cx 10. Assento n.º 2, fl. 1v. Imagem: https://digitarq.arquivos.pt/api/rdigital/dissemination?fileId=39126217 (consultado em 2026-12-29). Nível: imagem."
+      "title": "Livro de registo de baptismos de 1900, Paróquia de Oleiros",
+      "author": "Arquivo Distrital de Castelo Branco",
+      "publication": "PT/ADCTB/PRQ/POLR08/001/00012",
+      "note": "Cota POLR08/1/Liv12B Cx 10. Assento n.º 2, fl. 1v. Imagem: https://digitarq.arquivos.pt/api/rdigital/dissemination?fileId=39126217 (consultado em 2026-12-29). Nível: imagem."
     }
   ],
-  "pessoas": [
+  "people": [
     {
       "id": "P-0001",
-      "nome": "Manuel Augusto",
-      "apelido": "Crespo",
-      "sexo": "M",
-      "eventos": [
+      "name": "Manuel Augusto",
+      "surname": "Crespo",
+      "sex": "M",
+      "events": [
         {
-          "tipo": "nascimento",
+          "type": "birth",
           "gedcom": "BIRT",
-          "data": "1875-03-20",
-          "qualificador": "exata",
-          "lugar": "Monção, Viana do Castelo, Portugal",
-          "fonte": "1"
+          "date": "1875-03-20",
+          "qualifier": "exact",
+          "place": "Monção, Viana do Castelo, Portugal",
+          "source": "1"
         },
         {
-          "tipo": "batismo",
+          "type": "baptism",
           "gedcom": "BAPM",
-          "data": "1875-03-27",
-          "qualificador": "exata",
-          "lugar": "Santa Maria dos Anjos, Monção, Viana do Castelo, Portugal",
-          "fonte": "1",
-          "pagina": "assento n.º 18/1875"
+          "date": "1875-03-27",
+          "qualifier": "exact",
+          "place": "Santa Maria dos Anjos, Monção, Viana do Castelo, Portugal",
+          "source": "1",
+          "page": "assento n.º 18/1875"
         }
       ]
     },
     {
       "id": "P-0002",
-      "nome": "Luciano António",
-      "apelido": "Crespo",
-      "sexo": "M",
-      "eventos": []
+      "name": "Luciano António",
+      "surname": "Crespo",
+      "sex": "M",
+      "events": []
     },
     {
       "id": "P-0003",
-      "nome": "Maria do Carmo",
-      "apelido": "da Cruz",
-      "sexo": "F",
-      "eventos": []
+      "name": "Maria do Carmo",
+      "surname": "da Cruz",
+      "sex": "F",
+      "events": []
     },
     {
       "id": "P-0004",
-      "nome": "João",
-      "sexo": "M",
-      "eventos": [
+      "name": "João",
+      "sex": "M",
+      "events": [
         {
-          "tipo": "nascimento",
+          "type": "birth",
           "gedcom": "BIRT",
-          "data": "26/11/1899",
-          "qualificador": "exata",
-          "lugar": "Vale dos Pinheiros, Oleiros, Castelo Branco, Portugal",
-          "fonte": "2",
-          "pagina": "fl. 1v, assento n.º 2"
+          "date": "26/11/1899",
+          "qualifier": "exact",
+          "place": "Vale dos Pinheiros, Oleiros, Castelo Branco, Portugal",
+          "source": "2",
+          "page": "fl. 1v, assento n.º 2"
         },
         {
-          "tipo": "batismo",
+          "type": "baptism",
           "gedcom": "BAPM",
-          "data": "15/01/1900",
-          "qualificador": "exata",
-          "lugar": "Oleiros, Castelo Branco, Portugal",
-          "fonte": "2",
-          "pagina": "fl. 1v, assento n.º 2"
+          "date": "15/01/1900",
+          "qualifier": "exact",
+          "place": "Oleiros, Castelo Branco, Portugal",
+          "source": "2",
+          "page": "fl. 1v, assento n.º 2"
         }
       ]
     },
     {
       "id": "P-0005",
-      "nome": "Ana",
-      "apelido": "de Jesus",
-      "sexo": "F",
-      "eventos": []
+      "name": "Ana",
+      "surname": "de Jesus",
+      "sex": "F",
+      "events": []
     }
   ],
-  "familias": [
+  "families": [
     {
       "id": "F-0001",
-      "marido_id": "P-0002",
-      "mulher_id": "P-0003",
-      "filhos": ["P-0001"]
+      "husband_id": "P-0002",
+      "wife_id": "P-0003",
+      "children": ["P-0001"]
     },
     {
       "id": "F-0002",
-      "mulher_id": "P-0005",
-      "filhos": ["P-0004"]
+      "wife_id": "P-0005",
+      "children": ["P-0004"]
     }
   ]
 }

@@ -1,27 +1,27 @@
 #!/usr/bin/env python3
-"""Servidor MCP mínimo para a Genealogia PT.
+"""Minimal MCP server for Genealogia PT.
 
-Transporte: stdio, mensagens JSON-RPC 2.0 delimitadas por linha.
-Só usa a biblioteca padrão do Python — não precisa de instalar o SDK do MCP.
+Transport: stdio, newline-delimited JSON-RPC 2.0 messages.
+Uses only the Python standard library, so the MCP SDK does not need to be installed.
 
-Expõe as fontes verificadas, os casos e o método como ferramentas e recursos, para que um agente
-possa consultar o diretório sem o copiar e colar.
+Exposes the verified sources, the cases and the method as tools and resources, so that an agent
+can consult the directory without copying and pasting it.
 
-Uso:
+Usage:
     python integrations/mcp/genealogia_pt_mcp.py
 
-Registo num cliente MCP (exemplo genérico):
+Registration in an MCP client (generic example):
     {
       "mcpServers": {
         "genealogia-pt": {
           "command": "python",
-          "args": ["/caminho/para/genealogia-pt/integrations/mcp/genealogia_pt_mcp.py"]
+          "args": ["/path/to/genealogia-pt/integrations/mcp/genealogia_pt_mcp.py"]
         }
       }
     }
 
-Este servidor é de leitura. Não escreve ficheiros, não acede à rede, e não substitui a verificação
-das fontes: devolve o que está no repositório, com a data de verificação de cada entrada.
+This server is read-only. It does not write files, does not access the network, and does not replace checking
+the sources: it returns what is in the repository, with the check date of each entry.
 """
 
 from __future__ import annotations
@@ -31,338 +31,338 @@ import sys
 from pathlib import Path
 from typing import Any
 
-RAIZ = Path(__file__).resolve().parents[2]
-VERSAO_PROTOCOLO = '2025-06-18'
-NOME = 'genealogia-pt'
+ROOT = Path(__file__).resolve().parents[2]
+PROTOCOL_VERSION = '2025-06-18'
+NAME = 'genealogia-pt'
 
 
-# --------------------------------------------------------------------------- dados
+# --------------------------------------------------------------------------- data
 
-def _fontes() -> list[dict[str, Any]]:
-    entradas: list[dict[str, Any]] = []
-    for ficheiro in sorted((RAIZ / 'fontes').glob('*.json')):
-        entradas.extend(json.loads(ficheiro.read_text(encoding='utf-8')))
-    return entradas
-
-
-def _fontes_por_id() -> dict[str, dict[str, Any]]:
-    return {f['id']: f for f in _fontes()}
+def _sources() -> list[dict[str, Any]]:
+    entries: list[dict[str, Any]] = []
+    for file in sorted((ROOT / 'fontes').glob('*.json')):
+        entries.extend(json.loads(file.read_text(encoding='utf-8')))
+    return entries
 
 
-def _casos() -> list[dict[str, str]]:
-    casos = []
-    for ficheiro in sorted((RAIZ / 'casos').glob('*.md')):
-        if ficheiro.stem == 'README':
+def _sources_by_id() -> dict[str, dict[str, Any]]:
+    return {f['id']: f for f in _sources()}
+
+
+def _cases() -> list[dict[str, str]]:
+    cases = []
+    for file in sorted((ROOT / 'casos').glob('*.md')):
+        if file.stem == 'README':
             continue
-        texto = ficheiro.read_text(encoding='utf-8')
-        titulo = next((l[2:].strip() for l in texto.splitlines() if l.startswith('# ')), ficheiro.stem)
-        casos.append({'slug': ficheiro.stem, 'titulo': titulo, 'ficheiro': str(ficheiro)})
-    return casos
+        text = file.read_text(encoding='utf-8')
+        title = next((l[2:].strip() for l in text.splitlines() if l.startswith('# ')), file.stem)
+        cases.append({'slug': file.stem, 'title': title, 'file': str(file)})
+    return cases
 
 
-def _modulos() -> list[dict[str, str]]:
-    modulos = []
-    for ficheiro in sorted((RAIZ / 'metodo').glob('[0-9][0-9]-*.md')):
-        texto = ficheiro.read_text(encoding='utf-8')
-        titulo = next((l[2:].strip() for l in texto.splitlines() if l.startswith('# ')), ficheiro.stem)
-        modulos.append({'slug': ficheiro.stem, 'titulo': titulo, 'ficheiro': str(ficheiro)})
-    return modulos
+def _modules() -> list[dict[str, str]]:
+    modules = []
+    for file in sorted((ROOT / 'metodo').glob('[0-9][0-9]-*.md')):
+        text = file.read_text(encoding='utf-8')
+        title = next((l[2:].strip() for l in text.splitlines() if l.startswith('# ')), file.stem)
+        modules.append({'slug': file.stem, 'title': title, 'file': str(file)})
+    return modules
 
 
-# --------------------------------------------------------------------------- ferramentas
+# --------------------------------------------------------------------------- tools
 
-FERRAMENTAS = [
+TOOLS = [
     {
-        'name': 'listar_fontes',
-        'title': 'Listar fontes verificadas',
-        'description': 'Lista as fontes portuguesas verificadas, com nível de leitura e data. '
-                       'Filtra por região e por nível.',
+        'name': 'list_sources',
+        'title': 'List verified sources',
+        'description': 'List the verified Portuguese sources, with reading level and date. '
+                       'Filter by region and by level.',
         'inputSchema': {
             'type': 'object',
             'properties': {
-                'regiao': {'type': 'string', 'description': 'Ex.: Portugal, Madeira, Açores, Lisboa.'},
-                'nivel': {'type': 'string',
-                          'enum': ['imagem', 'registo', 'catálogo', 'informação', 'bloqueado']},
+                'region': {'type': 'string', 'description': 'E.g. Portugal, Madeira, Açores, Lisboa.'},
+                'level': {'type': 'string',
+                          'enum': ['image', 'record', 'catalog', 'information', 'blocked']},
             },
             'additionalProperties': False,
         },
     },
     {
-        'name': 'obter_fonte',
-        'title': 'Obter uma fonte',
-        'description': 'Devolve a ficha completa de uma fonte: cobertura, como pesquisar, acesso, '
-                       'alternativa e o que se verificou.',
+        'name': 'get_source',
+        'title': 'Get a source',
+        'description': 'Return the full record of a source: coverage, how to search, access, '
+                       'fallback and what was checked.',
         'inputSchema': {
             'type': 'object',
             'required': ['id'],
-            'properties': {'id': {'type': 'string', 'description': 'Identificador da fonte.'}},
+            'properties': {'id': {'type': 'string', 'description': 'Source identifier.'}},
             'additionalProperties': False,
         },
     },
     {
-        'name': 'pesquisar_fontes',
-        'title': 'Pesquisar fontes',
-        'description': 'Procura um termo no nome, cobertura, pesquisa e evidência das fontes.',
+        'name': 'search_sources',
+        'title': 'Search sources',
+        'description': 'Search for a term in the name, coverage, search and evidence of the sources.',
         'inputSchema': {
             'type': 'object',
-            'required': ['termo'],
-            'properties': {'termo': {'type': 'string'}},
+            'required': ['term'],
+            'properties': {'term': {'type': 'string'}},
             'additionalProperties': False,
         },
     },
     {
-        'name': 'listar_modulos',
-        'title': 'Listar módulos do método',
-        'description': 'Lista os treze módulos do método, com título e caminho.',
+        'name': 'list_modules',
+        'title': 'List method modules',
+        'description': 'List the thirteen method modules, with title and path.',
         'inputSchema': {'type': 'object', 'properties': {}, 'additionalProperties': False},
     },
     {
-        'name': 'obter_modulo',
-        'title': 'Obter um módulo do método',
-        'description': 'Devolve o texto completo de um módulo do método (Markdown).',
+        'name': 'get_module',
+        'title': 'Get a method module',
+        'description': 'Return the full text of a method module (Markdown).',
         'inputSchema': {
             'type': 'object',
             'required': ['slug'],
-            'properties': {'slug': {'type': 'string', 'description': 'Ex.: 02-territorio.'}},
+            'properties': {'slug': {'type': 'string', 'description': 'E.g. 02-territorio.'}},
             'additionalProperties': False,
         },
     },
     {
-        'name': 'listar_casos',
-        'title': 'Listar casos',
-        'description': 'Lista as investigações reais incluídas no repositório.',
+        'name': 'list_cases',
+        'title': 'List cases',
+        'description': 'List the real investigations included in the repository.',
         'inputSchema': {'type': 'object', 'properties': {}, 'additionalProperties': False},
     },
     {
-        'name': 'obter_caso',
-        'title': 'Obter um caso',
-        'description': 'Devolve o texto completo de um caso (Markdown), incluindo o que ficou por '
-                       'confirmar.',
+        'name': 'get_case',
+        'title': 'Get a case',
+        'description': 'Return the full text of a case (Markdown), including what remains '
+                       'unconfirmed.',
         'inputSchema': {
             'type': 'object',
             'required': ['slug'],
-            'properties': {'slug': {'type': 'string', 'description': 'Ex.: oleiros, lisboa, ilhas.'}},
+            'properties': {'slug': {'type': 'string', 'description': 'E.g. oleiros, lisboa, ilhas.'}},
             'additionalProperties': False,
         },
     },
 ]
 
 
-def _texto(conteudo: str) -> dict[str, Any]:
-    return {'content': [{'type': 'text', 'text': conteudo}]}
+def _text(content: str) -> dict[str, Any]:
+    return {'content': [{'type': 'text', 'text': content}]}
 
 
-def ferramenta_listar_fontes(args: dict[str, Any]) -> dict[str, Any]:
-    fontes = _fontes()
-    if args.get('regiao'):
-        fontes = [f for f in fontes if f['region'].lower() == str(args['regiao']).lower()]
-    if args.get('nivel'):
-        fontes = [f for f in fontes if f['level'] == args['nivel']]
-    if not fontes:
-        return _texto('Nenhuma fonte corresponde aos filtros.')
-    linhas = [f"{len(fontes)} fontes:", '']
-    for f in sorted(fontes, key=lambda x: x['name']):
-        linhas.append(f"- `{f['id']}` — {f['name']} ({f['region']}, nível `{f['level']}`, "
-                      f"verificada em {f['checked']})")
-    return _texto('\n'.join(linhas))
+def tool_list_sources(args: dict[str, Any]) -> dict[str, Any]:
+    sources = _sources()
+    if args.get('region'):
+        sources = [f for f in sources if f['region'].lower() == str(args['region']).lower()]
+    if args.get('level'):
+        sources = [f for f in sources if f['level'] == args['level']]
+    if not sources:
+        return _text('No source matches the filters.')
+    lines = [f"{len(sources)} fontes:", '']
+    for f in sorted(sources, key=lambda x: x['name']):
+        lines.append(f"- `{f['id']}` — {f['name']} ({f['region']}, level `{f['level']}`, "
+                      f"checked on {f['checked']})")
+    return _text('\n'.join(lines))
 
 
-def ferramenta_obter_fonte(args: dict[str, Any]) -> dict[str, Any]:
-    fonte = _fontes_por_id().get(str(args.get('id', '')))
-    if not fonte:
-        return _texto(f"Fonte não encontrada: {args.get('id')!r}. Use `listar_fontes`.")
-    partes = [
-        f"# {fonte['name']}",
-        f"Identificador: `{fonte['id']}`",
-        f"Região: {fonte['region']} · Categoria: {fonte['category']}",
-        f"Nível de leitura: `{fonte['level']}` · Verificada em: {fonte['checked']}",
-        f"Endereço: {fonte['url']}",
+def tool_get_source(args: dict[str, Any]) -> dict[str, Any]:
+    source = _sources_by_id().get(str(args.get('id', '')))
+    if not source:
+        return _text(f"Source not found: {args.get('id')!r}. Use `list_sources`.")
+    parts = [
+        f"# {source['name']}",
+        f"Identifier: `{source['id']}`",
+        f"Region: {source['region']} · Category: {source['category']}",
+        f"Reading level: `{source['level']}` · Checked on: {source['checked']}",
+        f"Address: {source['url']}",
         '',
-        f"Cobertura: {fonte['coverage']}",
-        f"Como pesquisar: {fonte['search']}",
-        f"Acesso: {fonte['access']}",
-        f"API: {fonte['api']}",
-        f"Se falhar: {fonte['fallback']}",
-        f"O que se verificou: {fonte['evidence']}",
+        f"Coverage: {source['coverage']}",
+        f"How to search: {source['search']}",
+        f"Access: {source['access']}",
+        f"API: {source['api']}",
+        f"If it fails: {source['fallback']}",
+        f"What was checked: {source['evidence']}",
     ]
-    if fonte.get('links'):
-        partes.append('Ligações: ' + ' '.join(fonte['links']))
-    return _texto('\n'.join(partes))
+    if source.get('links'):
+        parts.append('Links: ' + ' '.join(source['links']))
+    return _text('\n'.join(parts))
 
 
-def ferramenta_pesquisar_fontes(args: dict[str, Any]) -> dict[str, Any]:
-    termo = str(args.get('termo', '')).strip().lower()
-    if not termo:
-        return _texto('Indique um termo.')
-    campos = ('name', 'coverage', 'search', 'access', 'evidence', 'region', 'category')
-    achadas = [f for f in _fontes() if any(termo in str(f.get(c, '')).lower() for c in campos)]
-    if not achadas:
-        return _texto(f'Nada encontrado para {termo!r}.')
-    return _texto('\n'.join(
-        [f"{len(achadas)} resultados para {termo!r}:", ''] +
-        [f"- `{f['id']}` — {f['name']} ({f['region']}, `{f['level']}`)" for f in achadas]
+def tool_search_sources(args: dict[str, Any]) -> dict[str, Any]:
+    term = str(args.get('term', '')).strip().lower()
+    if not term:
+        return _text('Provide a term.')
+    fields = ('name', 'coverage', 'search', 'access', 'evidence', 'region', 'category')
+    found = [f for f in _sources() if any(term in str(f.get(c, '')).lower() for c in fields)]
+    if not found:
+        return _text(f'Nothing found for {term!r}.')
+    return _text('\n'.join(
+        [f"{len(found)} results for {term!r}:", ''] +
+        [f"- `{f['id']}` — {f['name']} ({f['region']}, `{f['level']}`)" for f in found]
     ))
 
 
-def ferramenta_listar_modulos(_: dict[str, Any]) -> dict[str, Any]:
-    return _texto('\n'.join(
-        [f"{len(_modulos())} módulos:", ''] +
-        [f"- `{m['slug']}` — {m['titulo']}" for m in _modulos()]
+def tool_list_modules(_: dict[str, Any]) -> dict[str, Any]:
+    return _text('\n'.join(
+        [f"{len(_modules())} modules:", ''] +
+        [f"- `{m['slug']}` — {m['title']}" for m in _modules()]
     ))
 
 
-def ferramenta_obter_modulo(args: dict[str, Any]) -> dict[str, Any]:
+def tool_get_module(args: dict[str, Any]) -> dict[str, Any]:
     slug = str(args.get('slug', ''))
-    for modulo in _modulos():
-        if modulo['slug'] == slug:
-            return _texto(Path(modulo['ficheiro']).read_text(encoding='utf-8'))
-    return _texto(f"Módulo não encontrado: {slug!r}. Use `listar_modulos`.")
+    for module in _modules():
+        if module['slug'] == slug:
+            return _text(Path(module['file']).read_text(encoding='utf-8'))
+    return _text(f"Module not found: {slug!r}. Use `list_modules`.")
 
 
-def ferramenta_listar_casos(_: dict[str, Any]) -> dict[str, Any]:
-    return _texto('\n'.join(
-        [f"{len(_casos())} casos:", ''] +
-        [f"- `{c['slug']}` — {c['titulo']}" for c in _casos()]
+def tool_list_cases(_: dict[str, Any]) -> dict[str, Any]:
+    return _text('\n'.join(
+        [f"{len(_cases())} cases:", ''] +
+        [f"- `{c['slug']}` — {c['title']}" for c in _cases()]
     ))
 
 
-def ferramenta_obter_caso(args: dict[str, Any]) -> dict[str, Any]:
+def tool_get_case(args: dict[str, Any]) -> dict[str, Any]:
     slug = str(args.get('slug', ''))
-    for caso in _casos():
-        if caso['slug'] == slug:
-            return _texto(Path(caso['ficheiro']).read_text(encoding='utf-8'))
-    return _texto(f"Caso não encontrado: {slug!r}. Use `listar_casos`.")
+    for case in _cases():
+        if case['slug'] == slug:
+            return _text(Path(case['file']).read_text(encoding='utf-8'))
+    return _text(f"Case not found: {slug!r}. Use `list_cases`.")
 
 
-EXECUTORES = {
-    'listar_fontes': ferramenta_listar_fontes,
-    'obter_fonte': ferramenta_obter_fonte,
-    'pesquisar_fontes': ferramenta_pesquisar_fontes,
-    'listar_modulos': ferramenta_listar_modulos,
-    'obter_modulo': ferramenta_obter_modulo,
-    'listar_casos': ferramenta_listar_casos,
-    'obter_caso': ferramenta_obter_caso,
+HANDLERS = {
+    'list_sources': tool_list_sources,
+    'get_source': tool_get_source,
+    'search_sources': tool_search_sources,
+    'list_modules': tool_list_modules,
+    'get_module': tool_get_module,
+    'list_cases': tool_list_cases,
+    'get_case': tool_get_case,
 }
 
 
-# --------------------------------------------------------------------------- recursos
+# --------------------------------------------------------------------------- resources
 
-def _recursos() -> list[dict[str, str]]:
-    recursos = [
-        {'uri': 'genealogia://fontes', 'name': 'Directório de fontes',
-         'description': 'Todas as fontes verificadas, com nível e data.',
+def _resources() -> list[dict[str, str]]:
+    resources = [
+        {'uri': 'genealogia://sources', 'name': 'Source directory',
+         'description': 'All verified sources, with level and date.',
          'mimeType': 'application/json'},
-        {'uri': 'genealogia://guia', 'name': 'Guia completo',
-         'description': 'O guia de ficheiro único, em Markdown.',
+        {'uri': 'genealogia://guide', 'name': 'Guia completo',
+         'description': 'The single-file guide, in Markdown.',
          'mimeType': 'text/markdown'},
     ]
-    for m in _modulos():
-        recursos.append({'uri': f"genealogia://metodo/{m['slug']}", 'name': m['titulo'],
-                         'description': 'Módulo do método.', 'mimeType': 'text/markdown'})
-    for c in _casos():
-        recursos.append({'uri': f"genealogia://casos/{c['slug']}", 'name': c['titulo'],
-                         'description': 'Caso de investigação.', 'mimeType': 'text/markdown'})
-    return recursos
+    for m in _modules():
+        resources.append({'uri': f"genealogia://metodo/{m['slug']}", 'name': m['title'],
+                         'description': 'Method module.', 'mimeType': 'text/markdown'})
+    for c in _cases():
+        resources.append({'uri': f"genealogia://casos/{c['slug']}", 'name': c['title'],
+                         'description': 'Investigation case.', 'mimeType': 'text/markdown'})
+    return resources
 
 
-def ler_recurso(uri: str) -> dict[str, Any]:
-    if uri == 'genealogia://fontes':
+def read_resource(uri: str) -> dict[str, Any]:
+    if uri == 'genealogia://sources':
         return {'contents': [{'uri': uri, 'mimeType': 'application/json',
-                              'text': json.dumps(_fontes(), ensure_ascii=False, indent=2)}]}
-    if uri == 'genealogia://guia':
-        guia = RAIZ / 'docs' / 'guia' / 'genealogia-pt-guia.md'
-        if not guia.exists():
+                              'text': json.dumps(_sources(), ensure_ascii=False, indent=2)}]}
+    if uri == 'genealogia://guide':
+        guide = ROOT / 'docs' / 'guia' / 'genealogia-pt-guia.md'
+        if not guide.exists():
             return {'contents': [{'uri': uri, 'mimeType': 'text/markdown',
-                                  'text': 'O guia ainda não foi gerado. Corra `python tools/build.py`.'}]}
+                                  'text': 'The guide has not been generated yet. Run `python tools/build.py`.'}]}
         return {'contents': [{'uri': uri, 'mimeType': 'text/markdown',
-                              'text': guia.read_text(encoding='utf-8')}]}
+                              'text': guide.read_text(encoding='utf-8')}]}
     if uri.startswith('genealogia://metodo/'):
         slug = uri.rsplit('/', 1)[-1]
-        ficheiro = RAIZ / 'metodo' / f'{slug}.md'
-        if ficheiro.exists():
+        file = ROOT / 'metodo' / f'{slug}.md'
+        if file.exists():
             return {'contents': [{'uri': uri, 'mimeType': 'text/markdown',
-                                  'text': ficheiro.read_text(encoding='utf-8')}]}
+                                  'text': file.read_text(encoding='utf-8')}]}
     if uri.startswith('genealogia://casos/'):
         slug = uri.rsplit('/', 1)[-1]
-        ficheiro = RAIZ / 'casos' / f'{slug}.md'
-        if ficheiro.exists():
+        file = ROOT / 'casos' / f'{slug}.md'
+        if file.exists():
             return {'contents': [{'uri': uri, 'mimeType': 'text/markdown',
-                                  'text': ficheiro.read_text(encoding='utf-8')}]}
-    raise ValueError(f'recurso desconhecido: {uri}')
+                                  'text': file.read_text(encoding='utf-8')}]}
+    raise ValueError(f'unknown resource: {uri}')
 
 
 # --------------------------------------------------------------------------- JSON-RPC
 
-def responder(id_pedido: Any, resultado: Any) -> dict[str, Any]:
-    return {'jsonrpc': '2.0', 'id': id_pedido, 'result': resultado}
+def respond(request_id: Any, result: Any) -> dict[str, Any]:
+    return {'jsonrpc': '2.0', 'id': request_id, 'result': result}
 
 
-def erro(id_pedido: Any, codigo: int, mensagem: str) -> dict[str, Any]:
-    return {'jsonrpc': '2.0', 'id': id_pedido, 'error': {'code': codigo, 'message': mensagem}}
+def error(request_id: Any, code: int, message: str) -> dict[str, Any]:
+    return {'jsonrpc': '2.0', 'id': request_id, 'error': {'code': code, 'message': message}}
 
 
-def tratar(pedido: dict[str, Any]) -> dict[str, Any] | None:
-    metodo = pedido.get('method')
-    id_pedido = pedido.get('id')
-    params = pedido.get('params') or {}
+def handle(request: dict[str, Any]) -> dict[str, Any] | None:
+    method = request.get('method')
+    request_id = request.get('id')
+    params = request.get('params') or {}
 
-    if metodo == 'initialize':
-        return responder(id_pedido, {
-            'protocolVersion': VERSAO_PROTOCOLO,
+    if method == 'initialize':
+        return respond(request_id, {
+            'protocolVersion': PROTOCOL_VERSION,
             'capabilities': {'tools': {'listChanged': False}, 'resources': {'listChanged': False}},
-            'serverInfo': {'name': NOME, 'version': '1.0.0'},
-            'instructions': 'Directório verificado de fontes de genealogia portuguesa, com nível de '
-                            'leitura e data. Cada entrada diz o que se conseguiu ler. Use `bloqueado` '
-                            'como resultado, não como falha.',
+            'serverInfo': {'name': NAME, 'version': '1.0.0'},
+            'instructions': 'Verified directory of Portuguese genealogy sources, with reading level and '
+                            'date. Each entry says what could be read. Use `blocked` '
+                            'as a result, not as a failure.',
         })
-    if metodo in ('notifications/initialized', 'notifications/cancelled'):
+    if method in ('notifications/initialized', 'notifications/cancelled'):
         return None
-    if metodo == 'ping':
-        return responder(id_pedido, {})
-    if metodo == 'tools/list':
-        return responder(id_pedido, {'tools': FERRAMENTAS})
-    if metodo == 'tools/call':
-        nome = params.get('name')
-        executar = EXECUTORES.get(nome)
-        if not executar:
-            return erro(id_pedido, -32602, f'ferramenta desconhecida: {nome}')
+    if method == 'ping':
+        return respond(request_id, {})
+    if method == 'tools/list':
+        return respond(request_id, {'tools': TOOLS})
+    if method == 'tools/call':
+        name = params.get('name')
+        handler = HANDLERS.get(name)
+        if not handler:
+            return error(request_id, -32602, f'ferramenta desconhecida: {name}')
         try:
-            return responder(id_pedido, executar(params.get('arguments') or {}))
-        except Exception as falha:  # noqa: BLE001 — o protocolo exige resposta, não crash
-            return erro(id_pedido, -32603, f'{type(falha).__name__}: {falha}')
-    if metodo == 'resources/list':
-        return responder(id_pedido, {'resources': _recursos()})
-    if metodo == 'resources/read':
+            return respond(request_id, handler(params.get('arguments') or {}))
+        except Exception as failure:  # noqa: BLE001 — the protocol requires a response, not a crash
+            return error(request_id, -32603, f'{type(failure).__name__}: {failure}')
+    if method == 'resources/list':
+        return respond(request_id, {'resources': _resources()})
+    if method == 'resources/read':
         try:
-            return responder(id_pedido, ler_recurso(str(params.get('uri', ''))))
-        except ValueError as falha:
-            return erro(id_pedido, -32602, str(falha))
-    if metodo in ('prompts/list', 'completion/complete'):
-        return responder(id_pedido, {'prompts': []} if metodo == 'prompts/list' else {'completion': {}})
-    if id_pedido is None:
+            return respond(request_id, read_resource(str(params.get('uri', ''))))
+        except ValueError as failure:
+            return error(request_id, -32602, str(failure))
+    if method in ('prompts/list', 'completion/complete'):
+        return respond(request_id, {'prompts': []} if method == 'prompts/list' else {'completion': {}})
+    if request_id is None:
         return None
-    return erro(id_pedido, -32601, f'método não suportado: {metodo}')
+    return error(request_id, -32601, f'unsupported method: {method}')
 
 
-def principal() -> int:
-    # O protocolo MCP é UTF-8; no Windows a consola usa a code page local e rebentaria nos acentos.
-    for fluxo in (sys.stdin, sys.stdout):
-        if hasattr(fluxo, 'reconfigure'):
-            fluxo.reconfigure(encoding='utf-8')
-    for linha in sys.stdin:
-        linha = linha.strip()
-        if not linha:
+def main() -> int:
+    # The MCP protocol is UTF-8; on Windows the console uses the local code page and would break on accented characters.
+    for stream in (sys.stdin, sys.stdout):
+        if hasattr(stream, 'reconfigure'):
+            stream.reconfigure(encoding='utf-8')
+    for line in sys.stdin:
+        line = line.strip()
+        if not line:
             continue
         try:
-            pedido = json.loads(linha)
+            request = json.loads(line)
         except json.JSONDecodeError:
-            print(json.dumps(erro(None, -32700, 'JSON inválido')), flush=True)
+            print(json.dumps(error(None, -32700, 'Invalid JSON')), flush=True)
             continue
-        resposta = tratar(pedido)
-        if resposta is not None:
-            print(json.dumps(resposta, ensure_ascii=False), flush=True)
+        response = handle(request)
+        if response is not None:
+            print(json.dumps(response, ensure_ascii=False), flush=True)
     return 0
 
 
 if __name__ == '__main__':
-    raise SystemExit(principal())
+    raise SystemExit(main())

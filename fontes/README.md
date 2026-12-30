@@ -24,7 +24,7 @@ Todos os ficheiros usam o mesmo esquema, definido em
 | `id` | Identificador estável, usado nas citações e no diário. |
 | `name` | Nome da instituição ou plataforma. |
 | `region` | Distrito, região autónoma, país ou `Portugal`. |
-| `category` | Catálogos, Índices, Arquivos, Imprensa, Emigração, Serviços, Bloqueio, Território. |
+| `category` | `Catalogs`, `Indexes`, `Archives`, `Press`, `Emigration`, `Services`, `Blocked`, `Territory`. |
 | `url` | Endereço de entrada. |
 | `coverage` | Que anos, que fundos, que território. |
 | `search` | Como se pesquisa, em concreto. |
@@ -32,7 +32,7 @@ Todos os ficheiros usam o mesmo esquema, definido em
 | `api` | Se existe interface pública. Quase sempre não. |
 | `fallback` | O que fazer quando não abre. |
 | `checked` | Data da verificação, em `AAAA-MM-DD`. |
-| `level` | O que se conseguiu ler: `imagem`, `registo`, `catálogo`, `informação`, `bloqueado`. |
+| `level` | O que se conseguiu ler: `image`, `record`, `catalog`, `information`, `blocked`. |
 | `evidence` | A prova da verificação, em uma ou duas frases. |
 | `links` | Ligações adicionais úteis (opcional). |
 

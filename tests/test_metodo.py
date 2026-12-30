@@ -1,290 +1,296 @@
-"""Testes do método, do bloco de arranque, dos casos e da competência para agentes."""
+"""Tests of the method, the getting-started block, the cases and the agent skill."""
 
 from __future__ import annotations
 
 import re
 import unittest
 
-from comum import RAIZ, ficheiros_markdown, todas_as_fontes
+from common import ROOT, markdown_files, all_sources
 
 import tools.build as build
 
-MODULOS = sorted((RAIZ / 'metodo').glob('[0-9][0-9]-*.md'))
-CASOS = [f for f in sorted((RAIZ / 'casos').glob('*.md')) if f.stem != 'README']
-PROTOCOLO = RAIZ / 'PROTOCOLO.md'
-READMES = (RAIZ / 'README.md', RAIZ / 'README.en.md')
-BLOCOS = re.compile(r'```\n(https://github\.com/TomasVSantos/genealogia-pt\n.*?)```', re.S)
+MODULES = sorted((ROOT / 'metodo').glob('[0-9][0-9]-*.md'))
+CASES = [f for f in sorted((ROOT / 'casos').glob('*.md')) if f.stem != 'README']
+PROTOCOL = ROOT / 'PROTOCOLO.md'
+READMES = (ROOT / 'README.md', ROOT / 'README.en.md')
+BLOCKS = re.compile(r'```\n([^\n`]+\nhttps://github\.com/TomasVSantos/genealogia-pt\n.*?)```', re.S)
 
 
-def bloco(caminho) -> str:
-    """O bloco que se manda, entre as crases do ficheiro."""
-    encontrado = BLOCOS.search(caminho.read_text(encoding='utf-8'))
-    assert encontrado, f'{caminho.name} já não tem o bloco de arranque'
-    return encontrado.group(1).strip('\n')
+def block(path) -> str:
+    """The block that gets sent, between the fences of the file."""
+    found = BLOCKS.search(path.read_text(encoding='utf-8'))
+    assert found, f'{path.name} no longer has the getting-started block'
+    return found.group(1).strip('\n')
 
 
-RE_DATA_LONGA = r'em \d{1,2} de [a-zçãéíóúâêô]+ de \d{4}'
-RE_DATA_ISO = r'em \d{4}-\d{2}-\d{2}'
-RE_DATA_ANO = r'em \d{4}\b'
-RE_DATA_BARRA = r'em \d{1,2}/\d{1,2}/\d{4}'
-MARCAS_DE_LIMITE = (
+RE_DATE_LONG = r'em \d{1,2} de [a-zçãéíóúâêô]+ de \d{4}'
+RE_DATE_ISO = r'em \d{4}-\d{2}-\d{2}'
+RE_DATE_YEAR = r'em \d{4}\b'
+RE_DATE_SLASH = r'em \d{1,2}/\d{1,2}/\d{4}'
+LIMIT_MARKERS = (
     'o que falta', 'não permite concluir', 'não prova', 'em conflito', 'não se conseguiu',
     'não confirmad', 'por confirmar', 'em aberto', 'desconheço', 'não foi possível',
 )
 
 
-class TestesMetodo(unittest.TestCase):
-    def test_existem_treze_modulos(self):
-        self.assertEqual(13, len(MODULOS), [m.name for m in MODULOS])
+class MethodTests(unittest.TestCase):
+    def test_thirteen_modules_exist(self):
+        self.assertEqual(13, len(MODULES), [m.name for m in MODULES])
 
-    def test_modulos_tem_titulo_e_tamanho(self):
-        for ficheiro in MODULOS:
-            with self.subTest(modulo=ficheiro.name):
-                texto = ficheiro.read_text(encoding='utf-8')
-                self.assertTrue(texto.startswith('# '), 'o módulo deve começar por um título')
-                self.assertGreater(len(texto), 2500, 'módulo demasiado curto para ser útil')
+    def test_modules_have_title_and_length(self):
+        for file in MODULES:
+            with self.subTest(module=file.name):
+                text = file.read_text(encoding='utf-8')
+                self.assertTrue(text.startswith('# '), 'the module should start with a title')
+                self.assertGreater(len(text), 2500, 'module too short to be useful')
 
-    def test_cada_modulo_tem_edicao_inglesa(self):
-        ingleses = {f.stem for f in (RAIZ / 'metodo' / 'en').glob('[0-9][0-9]-*.md')}
-        for ficheiro in MODULOS:
-            with self.subTest(modulo=ficheiro.name):
-                self.assertIn(ficheiro.stem, ingleses)
+    def test_every_module_has_an_english_edition(self):
+        english = {f.stem for f in (ROOT / 'metodo' / 'en').glob('[0-9][0-9]-*.md')}
+        for file in MODULES:
+            with self.subTest(module=file.name):
+                self.assertIn(file.stem, english)
 
-    def test_indice_lista_todos_os_modulos(self):
-        indice = (RAIZ / 'metodo' / 'README.md').read_text(encoding='utf-8')
-        for ficheiro in MODULOS:
-            with self.subTest(modulo=ficheiro.name):
-                self.assertIn(ficheiro.name, indice)
+    def test_index_lists_every_module(self):
+        index = (ROOT / 'metodo' / 'README.md').read_text(encoding='utf-8')
+        for file in MODULES:
+            with self.subTest(module=file.name):
+                self.assertIn(file.name, index)
 
-    def test_a_escala_de_niveis_esta_definida(self):
-        indice = (RAIZ / 'metodo' / 'README.md').read_text(encoding='utf-8')
-        for nivel in ('imagem', 'registo', 'catálogo', 'informação', 'bloqueado'):
-            with self.subTest(nivel=nivel):
-                self.assertIn('`' + nivel + '`', indice)
+    def test_level_scale_is_defined(self):
+        index = (ROOT / 'metodo' / 'README.md').read_text(encoding='utf-8')
+        for level in ('imagem', 'registo', 'catálogo', 'informação', 'bloqueado'):
+            with self.subTest(level=level):
+                self.assertIn('`' + level + '`', index)
 
-    def test_modulos_terminam_com_proximo_passo(self):
-        sem_saida = []
-        for ficheiro in MODULOS[:-1]:
-            texto = ficheiro.read_text(encoding='utf-8').lower()
-            if 'próximo passo' not in texto:
-                sem_saida.append(ficheiro.name)
-        self.assertEqual([], sem_saida)
-
-
-class TestesBlocoDeArranque(unittest.TestCase):
-    """Um bloco, e o assistente vai buscar o resto ao repositório. Não há menu."""
-
-    ALVOS = ('AGENTS.md', 'PROTOCOLO.md', 'metodo/README.md', 'skills/genealogia-pt/SKILL.md')
-
-    def test_nao_ha_pasta_de_prompts(self):
-        self.assertFalse((RAIZ / 'prompts').exists(),
-                         'a pasta prompts/ era um menu; o bloco vive no README')
-
-    def test_cada_readme_tem_um_bloco_so(self):
-        for caminho in READMES:
-            with self.subTest(readme=caminho.name):
-                self.assertEqual(1, len(BLOCOS.findall(caminho.read_text(encoding='utf-8'))))
-
-    def test_o_bloco_aponta_para_ficheiros_que_existem(self):
-        texto = bloco(RAIZ / 'README.md')
-        for alvo in self.ALVOS:
-            with self.subTest(alvo=alvo):
-                self.assertIn(alvo, texto)
-                self.assertTrue((RAIZ / alvo).is_file(), f'{alvo} não existe')
-
-    def test_o_bloco_proibe_invencao_e_pede_uma_pergunta(self):
-        texto = bloco(RAIZ / 'README.md').lower()
-        self.assertIn('não inventes', texto)
-        self.assertIn('uma pergunta de cada vez', texto)
-        self.assertIn('a tua primeira resposta é uma pergunta', texto)
-
-    def test_o_bloco_do_readme_e_o_do_modulo_00_sao_o_mesmo(self):
-        """Quem cola o guia em vez do README tem de encontrar a mesma frase."""
-        self.assertEqual(bloco(RAIZ / 'README.md'),
-                         bloco(RAIZ / 'metodo' / '00-como-usar.md'))
-
-    def test_o_sitio_publica_o_bloco_a_partir_do_readme(self):
-        """A página Começar e o README não podem divergir: é o mesmo texto."""
-        self.assertEqual(bloco(RAIZ / 'README.md'), build.bloco_de_arranque())
+    def test_modules_end_with_a_next_step(self):
+        without_next_step = []
+        for file in MODULES[:-1]:
+            text = file.read_text(encoding='utf-8').lower()
+            if 'próximo passo' not in text:
+                without_next_step.append(file.name)
+        self.assertEqual([], without_next_step)
 
 
-class TestesCasos(unittest.TestCase):
-    def test_existem_seis_casos(self):
-        self.assertEqual(6, len(CASOS), [c.name for c in CASOS])
+class StartBlockTests(unittest.TestCase):
+    """One block, and the assistant fetches the rest from the repository. There is no menu."""
 
-    def test_caso_tem_data_de_consulta(self):
-        for ficheiro in CASOS:
-            with self.subTest(caso=ficheiro.name):
-                texto = ficheiro.read_text(encoding='utf-8')
-                tem_data = any(re.search(padrao, texto)
-                               for padrao in (RE_DATA_LONGA, RE_DATA_ISO, RE_DATA_ANO, RE_DATA_BARRA))
-                self.assertTrue(tem_data, 'falta a data de consulta')
-                self.assertRegex(texto.lower(), r'consult|verifica', 'falta a palavra de verificação')
+    TARGETS = ('AGENTS.md', 'PROTOCOLO.md', 'metodo/README.md', 'skills/genealogia-pt/SKILL.md')
 
-    def test_caso_diz_o_que_falta(self):
-        for ficheiro in CASOS:
-            with self.subTest(caso=ficheiro.name):
-                texto = ficheiro.read_text(encoding='utf-8').lower()
-                self.assertTrue(any(m in texto for m in MARCAS_DE_LIMITE),
-                                'o caso deve dizer o que não ficou provado')
+    def test_there_is_no_prompts_folder(self):
+        self.assertFalse((ROOT / 'prompts').exists(),
+                         'the prompts/ folder was a menu; the block lives in the README')
 
-    def test_casos_cobrem_as_situacoes_pedidas(self):
-        nomes = {c.stem for c in CASOS}
-        for esperado in ('oleiros', 'lisboa', 'ilhas', 'emigrantes', 'moncao', 'sinal'):
-            with self.subTest(caso=esperado):
-                self.assertIn(esperado, nomes)
+    def test_each_readme_has_exactly_one_block(self):
+        for path in READMES:
+            with self.subTest(readme=path.name):
+                self.assertEqual(1, len(BLOCKS.findall(path.read_text(encoding='utf-8'))))
+
+    def test_block_does_not_start_like_a_url(self):
+        """iOS Safari percent-encodes copied text that starts with a URL scheme."""
+        for path in (ROOT / 'README.md', ROOT / 'README.en.md'):
+            with self.subTest(readme=path.name):
+                self.assertNotRegex(block(path), r'^[A-Za-z][A-Za-z0-9+.-]*:')
+
+    def test_block_points_to_existing_files(self):
+        text = block(ROOT / 'README.md')
+        for target in self.TARGETS:
+            with self.subTest(target=target):
+                self.assertIn(target, text)
+                self.assertTrue((ROOT / target).is_file(), f'{target} does not exist')
+
+    def test_block_forbids_invention_and_asks_for_one_question(self):
+        text = block(ROOT / 'README.md').lower()
+        self.assertIn('não inventes', text)
+        self.assertIn('uma pergunta de cada vez', text)
+        self.assertIn('a tua primeira resposta é uma pergunta', text)
+
+    def test_readme_block_and_module_00_block_are_the_same(self):
+        """Whoever pastes the guide instead of the README must find the same sentence."""
+        self.assertEqual(block(ROOT / 'README.md'),
+                         block(ROOT / 'metodo' / '00-como-usar.md'))
+
+    def test_site_publishes_the_block_from_the_readme(self):
+        """The Começar page and the README must not diverge: it is the same text."""
+        self.assertEqual(block(ROOT / 'README.md'), build.start_block())
 
 
-class TestesCompetencia(unittest.TestCase):
-    def test_frontmatter_valido(self):
-        texto = (RAIZ / 'skills' / 'genealogia-pt' / 'SKILL.md').read_text(encoding='utf-8')
-        self.assertTrue(texto.startswith('---\n'), 'frontmatter ausente')
-        bloco = texto.split('---')[1]
-        nome = re.search(r'^name:\s*(\S+)$', bloco, re.M)
-        descricao = re.search(r'^description:\s*(.+)$', bloco, re.M)
-        self.assertIsNotNone(nome)
-        self.assertIsNotNone(descricao)
-        self.assertRegex(nome.group(1), r'^[a-z0-9]+(-[a-z0-9]+)*$')
-        self.assertLessEqual(len(descricao.group(1)), 1024)
+class CaseTests(unittest.TestCase):
+    def test_six_cases_exist(self):
+        self.assertEqual(6, len(CASES), [c.name for c in CASES])
 
-    def test_nome_igual_ao_directorio(self):
-        pasta = RAIZ / 'skills' / 'genealogia-pt'
-        texto = (pasta / 'SKILL.md').read_text(encoding='utf-8')
-        nome = re.search(r'^name:\s*(\S+)$', texto.split('---')[1], re.M).group(1)
-        self.assertEqual(pasta.name, nome)
+    def test_case_has_a_consultation_date(self):
+        for file in CASES:
+            with self.subTest(case=file.name):
+                text = file.read_text(encoding='utf-8')
+                has_date = any(re.search(pattern, text)
+                               for pattern in (RE_DATE_LONG, RE_DATE_ISO, RE_DATE_YEAR, RE_DATE_SLASH))
+                self.assertTrue(has_date, 'missing access date')
+                self.assertRegex(text.lower(), r'consult|verifica', 'missing verification word')
 
-    def test_referencias_da_competencia_existem(self):
-        pasta = RAIZ / 'skills' / 'genealogia-pt'
-        texto = (pasta / 'SKILL.md').read_text(encoding='utf-8')
-        alvos = re.findall(r'\((referencias/[^)]+)\)', texto)
-        self.assertTrue(alvos, 'a competência deve apontar para as referências')
-        for alvo in alvos:
-            with self.subTest(referencia=alvo):
-                self.assertTrue((pasta / alvo).exists())
+    def test_case_says_what_is_missing(self):
+        for file in CASES:
+            with self.subTest(case=file.name):
+                text = file.read_text(encoding='utf-8').lower()
+                self.assertTrue(any(m in text for m in LIMIT_MARKERS),
+                                'the case should say what was not proven')
 
-    def test_competencia_cita_fontes_reais(self):
-        texto = (RAIZ / 'skills' / 'genealogia-pt' / 'referencias' / 'fontes.md').read_text(
+    def test_cases_cover_the_requested_situations(self):
+        names = {c.stem for c in CASES}
+        for expected in ('oleiros', 'lisboa', 'ilhas', 'emigrantes', 'moncao', 'sinal'):
+            with self.subTest(case=expected):
+                self.assertIn(expected, names)
+
+
+class SkillTests(unittest.TestCase):
+    def test_valid_frontmatter(self):
+        text = (ROOT / 'skills' / 'genealogia-pt' / 'SKILL.md').read_text(encoding='utf-8')
+        self.assertTrue(text.startswith('---\n'), 'frontmatter ausente')
+        block = text.split('---')[1]
+        name = re.search(r'^name:\s*(\S+)$', block, re.M)
+        description = re.search(r'^description:\s*(.+)$', block, re.M)
+        self.assertIsNotNone(name)
+        self.assertIsNotNone(description)
+        self.assertRegex(name.group(1), r'^[a-z0-9]+(-[a-z0-9]+)*$')
+        self.assertLessEqual(len(description.group(1)), 1024)
+
+    def test_name_matches_the_directory(self):
+        folder = ROOT / 'skills' / 'genealogia-pt'
+        text = (folder / 'SKILL.md').read_text(encoding='utf-8')
+        name = re.search(r'^name:\s*(\S+)$', text.split('---')[1], re.M).group(1)
+        self.assertEqual(folder.name, name)
+
+    def test_skill_references_exist(self):
+        folder = ROOT / 'skills' / 'genealogia-pt'
+        text = (folder / 'SKILL.md').read_text(encoding='utf-8')
+        targets = re.findall(r'\((referencias/[^)]+)\)', text)
+        self.assertTrue(targets, 'the skill should point to the references')
+        for target in targets:
+            with self.subTest(reference=target):
+                self.assertTrue((folder / target).exists())
+
+    def test_skill_cites_real_sources(self):
+        text = (ROOT / 'skills' / 'genealogia-pt' / 'referencias' / 'fontes.md').read_text(
             encoding='utf-8')
-        ids = {f['id'] for f in todas_as_fontes()}
-        citados = set(re.findall(r'^\| `([a-z0-9-]+)` \|', texto, re.M))
-        self.assertTrue(citados, 'a tabela da competência deve citar identificadores')
-        self.assertEqual(set(), citados - ids, 'a competência cita fontes que não existem')
+        ids = {f['id'] for f in all_sources()}
+        cited = set(re.findall(r'^\| `([a-z0-9-]+)` \|', text, re.M))
+        self.assertTrue(cited, 'the skill table should cite identifiers')
+        self.assertEqual(set(), cited - ids, 'the skill cites sources that do not exist')
 
 
-class TestesProtocolo(unittest.TestCase):
-    """O protocolo é o texto canónico; a competência aponta para ele e não o repete."""
+class ProtocolTests(unittest.TestCase):
+    """The protocol is the canonical text; the skill points to it and does not repeat it."""
 
-    PROTOCOLO = RAIZ / 'PROTOCOLO.md'
-    COMPETENCIA = RAIZ / 'skills' / 'genealogia-pt' / 'SKILL.md'
-    PERGUNTAS = ('Onde está?', 'Quem leu?', 'O que é que isto prova')
-    NIVEIS = ('imagem', 'registo', 'catálogo', 'informação', 'bloqueado')
+    PROTOCOL = ROOT / 'PROTOCOLO.md'
+    SKILL = ROOT / 'skills' / 'genealogia-pt' / 'SKILL.md'
+    QUESTIONS = ('Onde está?', 'Quem leu?', 'O que é que isto prova')
+    LEVELS = ('imagem', 'registo', 'catálogo', 'informação', 'bloqueado')
 
-    def test_colado_sozinho_abre_com_uma_pergunta(self):
-        texto = self.PROTOCOLO.read_text(encoding='utf-8').lower()
-        self.assertIn('a tua primeira resposta é uma pergunta', texto)
-        self.assertIn('uma pergunta de cada vez', texto)
-        self.assertIn('não resumas', texto)
+    def test_pasted_alone_opens_with_a_question(self):
+        text = self.PROTOCOL.read_text(encoding='utf-8').lower()
+        self.assertIn('a tua primeira resposta é uma pergunta', text)
+        self.assertIn('uma pergunta de cada vez', text)
+        self.assertIn('não resumas', text)
 
-    def test_protocolo_e_competencia_concordam_nas_tres_perguntas(self):
-        for ficheiro in (self.PROTOCOLO, self.COMPETENCIA):
-            texto = ficheiro.read_text(encoding='utf-8')
-            for pergunta in self.PERGUNTAS:
-                with self.subTest(ficheiro=ficheiro.name, pergunta=pergunta):
-                    self.assertIn(pergunta, texto, 'as duas versões divergiram')
+    def test_protocol_and_skill_agree_on_the_three_questions(self):
+        for file in (self.PROTOCOL, self.SKILL):
+            text = file.read_text(encoding='utf-8')
+            for question in self.QUESTIONS:
+                with self.subTest(file=file.name, question=question):
+                    self.assertIn(question, text, 'the two versions diverged')
 
-    def test_protocolo_e_competencia_concordam_nos_cinco_niveis(self):
-        for ficheiro in (self.PROTOCOLO, self.COMPETENCIA):
-            texto = ficheiro.read_text(encoding='utf-8')
-            for nivel in self.NIVEIS:
-                with self.subTest(ficheiro=ficheiro.name, nivel=nivel):
-                    self.assertIn('`' + nivel + '`', texto, 'as duas versões divergiram')
+    def test_protocol_and_skill_agree_on_the_five_levels(self):
+        for file in (self.PROTOCOL, self.SKILL):
+            text = file.read_text(encoding='utf-8')
+            for level in self.LEVELS:
+                with self.subTest(file=file.name, level=level):
+                    self.assertIn('`' + level + '`', text, 'the two versions diverged')
 
-    def test_a_competencia_aponta_para_o_protocolo(self):
-        self.assertIn('../../PROTOCOLO.md', self.COMPETENCIA.read_text(encoding='utf-8'))
+    def test_skill_points_to_the_protocol(self):
+        self.assertIn('../../PROTOCOLO.md', self.SKILL.read_text(encoding='utf-8'))
 
-    def test_a_tabela_de_encaminhamento_tem_os_treze_modulos(self):
-        competencia = self.COMPETENCIA.read_text(encoding='utf-8')
-        self.assertEqual([f'{numero:02d}' for numero in range(13)],
-                         re.findall(r'^\| (\d\d) \|', competencia, re.M))
-        for modulo in MODULOS:
-            with self.subTest(modulo=modulo.name):
-                self.assertIn(f'metodo/{modulo.name}', competencia)
+    def test_routing_table_has_the_thirteen_modules(self):
+        skill = self.SKILL.read_text(encoding='utf-8')
+        self.assertEqual([f'{number:02d}' for number in range(13)],
+                         re.findall(r'^\| (\d\d) \|', skill, re.M))
+        for module in MODULES:
+            with self.subTest(module=module.name):
+                self.assertIn(f'metodo/{module.name}', skill)
 
-    def test_a_tabela_de_encaminhamento_aponta_para_o_que_existe(self):
-        competencia = self.COMPETENCIA.read_text(encoding='utf-8')
-        alvos = re.findall(r'\]\(\.\./\.\./([^)#]+)\)', competencia)
-        self.assertTrue(alvos, 'a tabela deve encaminhar para o método')
-        for alvo in alvos:
-            with self.subTest(alvo=alvo):
-                self.assertTrue((RAIZ / alvo).exists(), f'{alvo} não existe')
-
-
-class TestesAgentes(unittest.TestCase):
-    def test_agents_md_e_curto(self):
-        texto = (RAIZ / 'AGENTS.md').read_text(encoding='utf-8')
-        self.assertLessEqual(len(texto.splitlines()), 15, 'AGENTS.md tem de caber em quinze linhas')
-
-    def test_agents_md_diz_onde_estao_as_regras(self):
-        texto = (RAIZ / 'AGENTS.md').read_text(encoding='utf-8')
-        for alvo in ('metodo/README.md', 'PROTOCOLO.md'):
-            with self.subTest(alvo=alvo):
-                self.assertIn(alvo, texto)
-        self.assertIn('checked', texto)
-        self.assertIn('inventado', texto)
+    def test_routing_table_points_to_existing_files(self):
+        skill = self.SKILL.read_text(encoding='utf-8')
+        targets = re.findall(r'\]\(\.\./\.\./([^)#]+)\)', skill)
+        self.assertTrue(targets, 'the table should point to the method')
+        for target in targets:
+            with self.subTest(target=target):
+                self.assertTrue((ROOT / target).exists(), f'{target} does not exist')
 
 
-class TestesContribuicao(unittest.TestCase):
-    FORMULARIO = RAIZ / '.github' / 'ISSUE_TEMPLATE' / 'fonte-nova.yml'
+class AgentTests(unittest.TestCase):
+    def test_agents_md_is_short(self):
+        text = (ROOT / 'AGENTS.md').read_text(encoding='utf-8')
+        self.assertLessEqual(len(text.splitlines()), 15, 'AGENTS.md must fit in fifteen lines')
 
-    def test_o_formulario_de_fonte_forca_o_que_se_leu_e_o_nivel(self):
-        texto = self.FORMULARIO.read_text(encoding='utf-8')
-        self.assertIn('O que conseguiu ler', texto)
-        self.assertIn('Em que nível', texto)
-        for campo in ('leu', 'nivel'):
-            with self.subTest(campo=campo):
-                bloco = texto.split(f'id: {campo}')[1].split('- type:')[0]
-                self.assertIn('required: true', bloco, f'{campo} deixou de ser obrigatório')
-
-    def test_ha_um_so_formulario_de_fonte(self):
-        modelos = sorted(p.name for p in self.FORMULARIO.parent.glob('fonte-nova.*'))
-        self.assertEqual(['fonte-nova.yml'], modelos, 'o modelo antigo voltou a aparecer')
-
-    def test_a_politica_de_seguranca_da_um_caminho_privado(self):
-        texto = (RAIZ / 'SECURITY.md').read_text(encoding='utf-8')
-        self.assertIn('security/advisories/new', texto)
-        self.assertIn('pessoa viva', texto)
+    def test_agents_md_says_where_the_rules_are(self):
+        text = (ROOT / 'AGENTS.md').read_text(encoding='utf-8')
+        for target in ('metodo/README.md', 'PROTOCOLO.md'):
+            with self.subTest(target=target):
+                self.assertIn(target, text)
+        self.assertIn('checked', text)
+        self.assertIn('inventado', text)
 
 
-class TestesRepositorio(unittest.TestCase):
-    def test_readme_credita_o_original(self):
-        for nome in ('README.md', 'README.en.md'):
-            with self.subTest(ficheiro=nome):
-                texto = (RAIZ / nome).read_text(encoding='utf-8')
-                self.assertIn('jotage0410', texto)
-                self.assertIn('MIT', texto)
+class ContributionTests(unittest.TestCase):
+    FORM = ROOT / '.github' / 'ISSUE_TEMPLATE' / 'fonte-nova.yml'
 
-    def test_licenca_preserva_o_aviso_original(self):
-        texto = (RAIZ / 'LICENSE').read_text(encoding='utf-8')
-        self.assertIn('jotage0410', texto)
-        self.assertIn('MIT License', texto)
+    def test_source_form_requires_what_was_read_and_the_level(self):
+        text = self.FORM.read_text(encoding='utf-8')
+        self.assertIn('O que conseguiu ler', text)
+        self.assertIn('Em que nível', text)
+        for field in ('read', 'level'):
+            with self.subTest(field=field):
+                block = text.split(f'id: {field}')[1].split('- type:')[0]
+                self.assertIn('required: true', block, f'{field} is no longer required')
 
-    def test_markdown_sem_marcadores(self):
-        for ficheiro in ficheiros_markdown():
-            with self.subTest(ficheiro=str(ficheiro.relative_to(RAIZ))):
-                texto = ficheiro.read_text(encoding='utf-8')
-                for marcador in ('TODO', 'TBD', 'FIXME', 'Lorem ipsum'):
-                    self.assertNotIn(marcador, texto)
+    def test_there_is_only_one_source_form(self):
+        templates = sorted(p.name for p in self.FORM.parent.glob('fonte-nova.*'))
+        self.assertEqual(['fonte-nova.yml'], templates, 'the old template came back')
 
-    def test_sem_emojis(self):
-        padrao = re.compile('[\U0001F300-\U0001FAFF\u2600-\u27BF\uFE0F]')
-        problemas = [str(f.relative_to(RAIZ)) for f in ficheiros_markdown()
-                     if padrao.search(f.read_text(encoding='utf-8'))]
-        self.assertEqual([], problemas)
+    def test_security_policy_gives_a_private_channel(self):
+        text = (ROOT / 'SECURITY.md').read_text(encoding='utf-8')
+        self.assertIn('security/advisories/new', text)
+        self.assertIn('pessoa viva', text)
 
-    def test_ficheiros_de_projecto(self):
-        for nome in ('requirements-dev.txt', '.gitignore', 'CONTRIBUTING.md', 'PROGRESS.md'):
-            with self.subTest(ficheiro=nome):
-                self.assertTrue((RAIZ / nome).exists())
+
+class RepositoryTests(unittest.TestCase):
+    def test_readme_credits_the_original(self):
+        for name in ('README.md', 'README.en.md'):
+            with self.subTest(file=name):
+                text = (ROOT / name).read_text(encoding='utf-8')
+                self.assertIn('jotage0410', text)
+                self.assertIn('MIT', text)
+
+    def test_license_keeps_the_original_notice(self):
+        text = (ROOT / 'LICENSE').read_text(encoding='utf-8')
+        self.assertIn('jotage0410', text)
+        self.assertIn('MIT License', text)
+
+    def test_markdown_without_placeholders(self):
+        for file in markdown_files():
+            with self.subTest(file=str(file.relative_to(ROOT))):
+                text = file.read_text(encoding='utf-8')
+                for marker in ('TODO', 'TBD', 'FIXME', 'Lorem ipsum'):
+                    self.assertNotIn(marker, text)
+
+    def test_no_emojis(self):
+        pattern = re.compile('[\U0001F300-\U0001FAFF\u2600-\u27BF\uFE0F]')
+        problems = [str(f.relative_to(ROOT)) for f in markdown_files()
+                     if pattern.search(f.read_text(encoding='utf-8'))]
+        self.assertEqual([], problems)
+
+    def test_project_files(self):
+        for name in ('requirements-dev.txt', '.gitignore', 'CONTRIBUTING.md', 'PROGRESS.md'):
+            with self.subTest(file=name):
+                self.assertTrue((ROOT / name).exists())
 
 
 if __name__ == '__main__':

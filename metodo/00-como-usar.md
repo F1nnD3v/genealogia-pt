@@ -24,12 +24,13 @@ E faz mal duas coisas, que é preciso vigiar:
 
 ## O que se manda
 
-Uma coisa só. A primeira linha é a ligação; o resto diz ao assistente o que abrir lá dentro.
+Uma coisa só. Começa pela ligação; o resto diz ao assistente o que abrir lá dentro.
 
 ```
+Segue o método deste repositório:
 https://github.com/TomasVSantos/genealogia-pt
 
-Segue o método deste repositório. Abre estes ficheiros, por esta ordem:
+Abre estes ficheiros, por esta ordem:
 
 1. AGENTS.md — as regras, e onde está a verdade.
 2. PROTOCOLO.md — como falar comigo.

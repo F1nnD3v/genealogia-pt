@@ -3,7 +3,7 @@
     "id": "torre-tombo",
     "name": "Arquivo Nacional da Torre do Tombo",
     "region": "Portugal",
-    "category": "Catálogos",
+    "category": "Catalogs",
     "url": "https://antt.dglab.gov.pt/",
     "coverage": "Fundos de âmbito nacional e acervo distrital de Lisboa. Para processos do Santo Ofício ou habilitações, identifique primeiro tribunal ou instituição e período.",
     "search": "No Digitarq selecione o arquivo e pesquise título, nome e local. Abra a hierarquia, identifique o produtor e confirme se há processo ou só índice.",
@@ -11,7 +11,7 @@
     "api": "Não foi confirmada uma API pública para esta consulta.",
     "fallback": "Anote a referência completa e peça ao serviço de referência o instrumento de descrição e as condições de consulta.",
     "checked": "2026-12-29",
-    "level": "informação",
+    "level": "information",
     "evidence": "O aviso institucional remete para Digitarq e CRAV e confirma a integração do arquivo distrital de Lisboa.",
     "links": [
       "https://digitarq.arquivos.pt/",
@@ -22,7 +22,7 @@
     "id": "digitarq",
     "name": "Digitarq · rede DGLAB",
     "region": "Portugal",
-    "category": "Catálogos",
+    "category": "Catalogs",
     "url": "https://digitarq.arquivos.pt/",
     "coverage": "Descrições de fundos, séries, livros e documentos em vários arquivos. Uma pesquisa de nomes não percorre a letra dos livros.",
     "search": "Em Pesquisa avançada → Documentos, combine título e arquivo ou use Código de referência. Só depois experimente Multimédia. Atores e Lugares são pesquisas distintas.",
@@ -30,7 +30,7 @@
     "api": "Não se confirmou uma API pública documentada de pesquisa. Não dependa de pedidos internos do visualizador.",
     "fallback": "Volte ao título da série, arquivo e datas. Peça pelo CRAV a consulta do volume ou use a ligação atual no Tombo.pt.",
     "checked": "2026-12-29",
-    "level": "informação",
+    "level": "information",
     "evidence": "Li a ajuda de pesquisa e filtros. O visualizador da 5.ª Conservatória ficou em «A atualizar dados». Um endereço antigo de Aveiro abriu a entrada geral.",
     "links": [
       "https://digitarq.arquivos.pt/help",
@@ -42,7 +42,7 @@
     "id": "memorias-paroquiais",
     "name": "Memórias Paroquiais de 1758",
     "region": "Portugal",
-    "category": "Território",
+    "category": "Territory",
     "url": "https://arquivo.pt/noFrame/replay/20221009054607/https://digitarq.arquivos.pt/details?id=4242402",
     "coverage": "Respostas de párocos ao inquérito sobre as localidades. Úteis para relacionar lugares, oragos, termos e anexas. Não são listas completas de moradores.",
     "search": "No Digitarq procure MPRQ e o topónimo antigo. Veja suplementos e concelhos entretanto extintos.",
@@ -50,7 +50,7 @@
     "api": "Não foi confirmada uma API pública para esta consulta.",
     "fallback": "Procure a mesma cota na Torre do Tombo. Compare a divisão indicada com o cabeçalho de um livro paroquial coevo.",
     "checked": "2026-12-29",
-    "level": "registo",
+    "level": "record",
     "evidence": "Coentral, Pedrógão Grande, PT/TT/MPRQ/42/61, 1758, vol. 42, n.º 61, p. 38. A ficha de 2022 diz «Record not reviewed».",
     "links": [
       "https://digitarq.arquivos.pt/"
@@ -60,7 +60,7 @@
     "id": "caop",
     "name": "Carta Administrativa Oficial de Portugal",
     "region": "Portugal",
-    "category": "Território",
+    "category": "Territory",
     "url": "https://www.dgterritorio.gov.pt/atividades/cartografia/cartografia-tematica/caop",
     "coverage": "Divisões administrativas contemporâneas e alterações. Serve para localizar uma freguesia atual.",
     "search": "Consulte a versão e a lista de alterações. Guarde em campos separados a grafia do assento e o nome administrativo de hoje.",
@@ -68,7 +68,7 @@
     "api": "Dados e modelo disponíveis. Não é uma API de pessoas.",
     "fallback": "Para 1758 procure nas Memórias Paroquiais. Para datas intermédias siga os produtores no catálogo.",
     "checked": "2026-12-29",
-    "level": "informação",
+    "level": "information",
     "evidence": "A DGT descreve a CAOP2025, alterações de 16 de março a 31 de dezembro e aviso de fevereiro de 2026.",
     "links": [
       "https://arquivo.pt/noFrame/replay/20221009054607/https://digitarq.arquivos.pt/details?id=4242402"
@@ -78,7 +78,7 @@
     "id": "geneapt",
     "name": "GeneaPT · registos paroquiais e civis",
     "region": "Portugal",
-    "category": "Paroquiais",
+    "category": "Parish",
     "url": "https://paroquiais.genea.pt/pt/",
     "coverage": "Índices de batismos, casamentos, óbitos e outros atos, com cobertura desigual por livro.",
     "search": "Em Pesquisar pessoas use o nome próprio da criança, local e pais. Repita sem ano para incluir datas não normalizadas. Abra o ato e distinga ligação à página, ao livro ou ao catálogo.",
@@ -86,7 +86,7 @@
     "api": "MCP remoto de leitura, sem chave. Testados initialize, tools/list, parish_search_people e parish_act_detail.",
     "fallback": "Se faltar a página, procure PT/ADVCT/PRQ/PMNC17/001/00026 e os n.os 10 e 18 no arquivo.",
     "checked": "2026-12-29",
-    "level": "registo",
+    "level": "record",
     "evidence": "Li os atos aqa6v2wab0dsb e ae2xqs1waqw6a em Monção, 1875, tanto na ficha Web como via MCP. O tipo de leitura é desconhecido.",
     "links": [
       "https://paroquiais.genea.pt/pt/mcp/",
@@ -98,7 +98,7 @@
     "id": "nos-portugueses",
     "name": "NÓS Portugueses",
     "region": "Portugal",
-    "category": "Comunidade",
+    "category": "Community",
     "url": "https://nosportugueses.pt/pt",
     "coverage": "Fontes históricas, profissões, apelidos, índices e tabelas de registos paroquiais e civis.",
     "search": "Abra Registos Paroquiais, escolha local ou conservatória e confronte os campos de datas, imagens e índice.",
@@ -106,7 +106,7 @@
     "api": "Não foi confirmada uma API pública para esta consulta.",
     "fallback": "Use o ano e a conservatória no Tombo.pt. Não conclua que só houve um óbito.",
     "checked": "2026-12-29",
-    "level": "catálogo",
+    "level": "catalog",
     "evidence": "Lisboa, 5.ª Conservatória, óbitos de 1935, 076-O indica 314 imagens e 1 assento. A ligação redirecionou para o mesmo livro do Tombo.pt.",
     "links": [
       "https://nosportugueses.pt/pt/paroquiais/15005/05a-conservatoria-do-registo-civil",
@@ -117,7 +117,7 @@
     "id": "familysearch",
     "name": "FamilySearch · catálogo e coleções",
     "region": "Portugal",
-    "category": "Paroquiais",
+    "category": "Parish",
     "url": "https://www.familysearch.org/pt/search/catalog",
     "coverage": "Cópias de livros, índices e árvores colaborativas. Há coleções distintas para paroquiais, passaportes e inquirições de genere.",
     "search": "No Catálogo procure por lugar, Portugal → distrito → concelho → freguesia. Compare título, anos, filme e DGS. Consulte a legenda da câmara e as condições da coleção.",
@@ -125,7 +125,7 @@
     "api": "O portal de programadores requer candidatura, aprovação e chaves. A API não integra o percurso comum.",
     "fallback": "Se vir só um índice, guarde os dados permitidos e peça o original ao arquivo. Não partilhe credenciais nem imagens restritas.",
     "checked": "2026-12-29",
-    "level": "informação",
+    "level": "information",
     "evidence": "O catálogo pediu JavaScript. O guia do Tombo.pt distingue as coleções de Braga 1913410 e 2125025. Não foi aberta uma imagem no FamilySearch.",
     "links": [
       "https://tombo.pt/conteudo/familysearch",
@@ -137,7 +137,7 @@
     "id": "geneall",
     "name": "Geneall · fórum e índices",
     "region": "Portugal",
-    "category": "Comunidade",
+    "category": "Community",
     "url": "https://geneall.net/pt/",
     "coverage": "Discussões, genealogias, apelidos, casas e títulos. A cobertura depende de quem contribuiu.",
     "search": "Tente nome raro, local e profissão no fórum. Siga cada cota até ao livro mencionado, verificando também respostas posteriores.",
@@ -145,7 +145,7 @@
     "api": "Não foi confirmada uma API pública para esta consulta.",
     "fallback": "Sem acesso ao debate, volte aos assentos dos filhos e às testemunhas. Não cole dados familiares no fórum.",
     "checked": "2026-12-29",
-    "level": "informação",
+    "level": "information",
     "evidence": "A página distingue Fórum, Famílias, Fontes e pesquisa avançada Premium."
   },
   {
@@ -160,7 +160,7 @@
     "api": "Serviço transacional. Não foi identificado um índice nominal público por API.",
     "fallback": "Pergunte primeiro se o livro já foi incorporado no arquivo. Se necessário, use o balcão da conservatória.",
     "checked": "2026-12-29",
-    "level": "informação",
+    "level": "information",
     "evidence": "Li a opção digital e em papel e o prazo de seis meses para o código de nascimento. O Civil Online mostrava manutenção. Não foi pedido nenhum ato.",
     "links": [
       "https://www.gov.pt/servicos/pedir-uma-certidao-de-casamento",
@@ -180,7 +180,7 @@
     "api": "Não foi confirmada uma API pública para esta consulta.",
     "fallback": "Confirme a competência com o IRN e percorra os livros das repartições limítrofes.",
     "checked": "2026-12-29",
-    "level": "informação",
+    "level": "information",
     "evidence": "A tabela de Lisboa começa em 01/04/1911 e mostra mudanças, incluindo 1912, 1918 e 1927.",
     "links": [
       "https://tombo.pt/conteudo/livros-paroquiais-e-registo-civil"
@@ -190,7 +190,7 @@
     "id": "arquivo-pt",
     "name": "Arquivo.pt · páginas preservadas",
     "region": "Portugal",
-    "category": "Catálogos",
+    "category": "Catalogs",
     "url": "https://github.com/arquivo/pwa-technologies/wiki/APIs",
     "coverage": "Versões antigas de sites e descrições retiradas do ar. As capturas podem perder imagens ou menus.",
     "search": "Em arquivo.pt pesquise a expressão entre aspas e o domínio antigo. Registe a data da captura e a da consulta separadamente.",
@@ -198,7 +198,7 @@
     "api": "Testei GET https://arquivo.pt/textsearch com q, siteSearch e maxItems. Respeite os limites indicados na documentação.",
     "fallback": "Leve a cota recuperada à instituição de origem e confirme a descrição atual.",
     "checked": "2026-12-29",
-    "level": "registo",
+    "level": "record",
     "evidence": "Recuperei a ficha PT/AHM/G/LM de 2021 e PT/ADAVR/NOT/CNFRM de 2022. A busca apenas por Germil trouxe também o topónimo.",
     "links": [
       "https://arquivo.pt/noFrame/replay/20211022140747/https://ahmgermil-exercito.defesa.gov.pt/details?id=2413",
@@ -209,7 +209,7 @@
     "id": "portal-arquivos",
     "name": "Portal Português de Arquivos",
     "region": "Portugal",
-    "category": "Catálogos",
+    "category": "Catalogs",
     "url": "https://portal.arquivos.pt/search?q=Barbudo",
     "coverage": "Pesquisa conjunta da Rede Portuguesa de Arquivos. Permite distinguir resultados de vários arquivos para o mesmo topónimo.",
     "search": "Substitua Barbudo pelo topónimo pretendido e filtre por entidade, datas e nível de descrição.",
@@ -217,14 +217,14 @@
     "api": "Não foi confirmada uma API pública.",
     "fallback": "Repita a pesquisa no catálogo da entidade detentora com o título e a referência encontrados.",
     "checked": "2026-12-29",
-    "level": "catálogo",
+    "level": "catalog",
     "evidence": "A pesquisa por Barbudo devolveu 1783 resultados, incluindo dois fundos e cinco unidades de instalação. O filtro de datas começa em 1586."
   },
   {
     "id": "diario-republica",
     "name": "Diário da República · II Série",
     "region": "Portugal",
-    "category": "Imprensa",
+    "category": "Press",
     "url": "https://files.diariodarepublica.pt/gratuitos/2s/1993/04/2S099A0000S00.pdf",
     "coverage": "Atos da Administração Pública úteis para seguir carreiras, nomeações e aposentações.",
     "search": "Procure a entidade e o ano. Nos números digitalizados, use o sumário para chegar à página impressa do serviço.",
@@ -232,14 +232,14 @@
     "api": "Não foi confirmada uma API pública.",
     "fallback": "Procure pela data, série e número no portal do Diário da República e leia a página digitalizada.",
     "checked": "2026-12-29",
-    "level": "imagem",
-    "evidence": "No sumário do n.º 99, de 28 de abril de 1993, a 5.ª Repartição da Direção do Serviço de Pessoal do Exército remete para a página 4445."
+    "level": "image",
+    "evidence": "No sumário do n.º 99, de 28 de abril de 1993, a «Repartição de Pessoal Civil da Direcção do Serviço de Pessoal (Exército)» remete para a página 4445, e a «5.ª Repartição da Direcção do Pessoal (Força Aérea)» remete para a página 4447."
   },
   {
     "id": "fpc",
     "name": "Arquivo Histórico da Fundação Portuguesa das Comunicações",
     "region": "Portugal",
-    "category": "Arquivos",
+    "category": "Archives",
     "url": "https://www.fpc.pt/pt/arquivo-biblioteca/arquivo-historico/",
     "coverage": "Documentação administrativa e técnica dos correios e telecomunicações, sobretudo a partir do século XIX.",
     "search": "Em Arquivo Histórico, consulte Fundos e procure a entidade empregadora da época.",
@@ -247,7 +247,7 @@
     "api": "Não foi confirmada uma API pública.",
     "fallback": "Peça ao centro de documentação o inventário do serviço, indicando local e período de atividade.",
     "checked": "2026-12-29",
-    "level": "informação",
+    "level": "information",
     "evidence": "A página indica 729,6 metros lineares e identifica a Administração Geral dos Correios, Telégrafos e Telefones, a Anglo-Portuguese Telephone e a APT/TLP."
   }
 ]

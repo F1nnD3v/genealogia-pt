@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Gera e valida GEDCOM 5.5.1 a partir de um ficheiro JSON de família.
+"""Generate and validate GEDCOM 5.5.1 from a family JSON file.
 
-Uso:
-    python tools/gedcom.py exemplos/familia.json                 # escreve exemplos/familia.ged
+Usage:
+    python tools/gedcom.py exemplos/familia.json                 # writes exemplos/familia.ged
     python tools/gedcom.py exemplos/familia.json --out x.ged
-    python tools/gedcom.py exemplos/familia.json --check         # só valida, não escreve
+    python tools/gedcom.py exemplos/familia.json --check         # only validates, does not write
 
-O objectivo é produzir um ficheiro honesto: onde falta o pai, não se cria um pai.
+The goal is an honest file: where the father is missing, no father is invented.
 """
 
 from __future__ import annotations
@@ -18,143 +18,143 @@ import re
 import sys
 from pathlib import Path
 
-MESES = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN',
+MONTHS = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN',
          'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC']
 
-QUALIFICADORES = {
-    'exata': '',
-    'aproximada': 'ABT ',
-    'antes': 'BEF ',
-    'depois': 'AFT ',
+QUALIFIERS = {
+    'exact': '',
+    'approximate': 'ABT ',
+    'before': 'BEF ',
+    'after': 'AFT ',
 }
 
 
-def _mes(numero: int) -> str:
-    if not 1 <= numero <= 12:
-        raise ValueError(f'mês inválido: {numero}')
-    return MESES[numero - 1]
+def _month(number: int) -> str:
+    if not 1 <= number <= 12:
+        raise ValueError(f'invalid month: {number}')
+    return MONTHS[number - 1]
 
 
-def _dia_mes_ano(dia: int, mes: int, ano: int) -> str:
-    """Recusa dias que não existem. Até 1582 os anos bissextos são os do calendário juliano."""
-    nome_mes = _mes(mes)
-    bissexto = calendar.isleap(ano) or (ano <= 1582 and ano % 4 == 0)
-    ultimo = 29 if mes == 2 and bissexto else calendar.mdays[mes]
-    if not 1 <= dia <= ultimo:
-        raise ValueError(f'dia inválido: {dia:02d}/{mes:02d}/{ano}')
-    return f'{dia:02d} {nome_mes} {ano}'
+def _day_month_year(day: int, month: int, year: int) -> str:
+    """Reject days that do not exist. Until 1582 leap years are those of the Julian calendar."""
+    month_name = _month(month)
+    leap = calendar.isleap(year) or (year <= 1582 and year % 4 == 0)
+    last = 29 if month == 2 and leap else calendar.mdays[month]
+    if not 1 <= day <= last:
+        raise ValueError(f'invalid day: {day:02d}/{month:02d}/{year}')
+    return f'{day:02d} {month_name} {year}'
 
 
-def data_gedcom(texto: str, qualificador: str = 'exata') -> str:
-    """Converte 26/11/1899 ou 1875-03-27 numa data GEDCOM, com qualificador."""
-    texto = (texto or '').strip()
-    if not texto:
+def gedcom_date(text: str, qualifier: str = 'exact') -> str:
+    """Convert 26/11/1899 or 1875-03-27 into a GEDCOM date, with a qualifier."""
+    text = (text or '').strip()
+    if not text:
         return ''
-    prefixo = QUALIFICADORES.get(qualificador, '')
+    prefix = QUALIFIERS.get(qualifier, '')
 
-    m = re.fullmatch(r'(\d{1,2})[/-](\d{1,2})[/-](\d{4})', texto)
+    m = re.fullmatch(r'(\d{1,2})[/-](\d{1,2})[/-](\d{4})', text)
     if m:
-        dia, mes, ano = int(m.group(1)), int(m.group(2)), int(m.group(3))
-        return prefixo + _dia_mes_ano(dia, mes, ano)
+        day, month, year = int(m.group(1)), int(m.group(2)), int(m.group(3))
+        return prefix + _day_month_year(day, month, year)
 
-    m = re.fullmatch(r'(\d{4})-(\d{2})-(\d{2})', texto)
+    m = re.fullmatch(r'(\d{4})-(\d{2})-(\d{2})', text)
     if m:
-        ano, mes, dia = int(m.group(1)), int(m.group(2)), int(m.group(3))
-        return prefixo + _dia_mes_ano(dia, mes, ano)
+        year, month, day = int(m.group(1)), int(m.group(2)), int(m.group(3))
+        return prefix + _day_month_year(day, month, year)
 
-    m = re.fullmatch(r'(\d{4})', texto)
+    m = re.fullmatch(r'(\d{4})', text)
     if m:
-        return f'{prefixo}{m.group(1)}'
+        return f'{prefix}{m.group(1)}'
 
-    # Intervalo explícito: "1893-1895"
-    m = re.fullmatch(r'(\d{4})\s*[–-]\s*(\d{4})', texto)
+    # Explicit range: "1893-1895"
+    m = re.fullmatch(r'(\d{4})\s*[–-]\s*(\d{4})', text)
     if m:
         return f'BET {m.group(1)} AND {m.group(2)}'
 
-    raise ValueError(f'data não reconhecida: {texto!r}')
+    raise ValueError(f'unrecognised date: {text!r}')
 
 
-def _xref(identificador: str) -> str:
-    """GEDCOM só aceita letras, dígitos e underscore dentro de @...@."""
-    return '@' + re.sub(r'[^A-Za-z0-9_]', '', identificador) + '@'
+def _xref(identifier: str) -> str:
+    """GEDCOM only accepts letters, digits and underscores inside @...@."""
+    return '@' + re.sub(r'[^A-Za-z0-9_]', '', identifier) + '@'
 
 
-def _limpar(texto: str) -> str:
-    """GEDCOM 5.5.1 não gosta de quebras de linha dentro de valores."""
-    return ' '.join(str(texto).split())
+def _clean(text: str) -> str:
+    """GEDCOM 5.5.1 does not like line breaks inside values."""
+    return ' '.join(str(text).split())
 
 
-def _nome_gedcom(pessoa: dict) -> str:
-    """Só vai entre barras o apelido registado. Nunca se deduz da última palavra do nome."""
-    nome = _limpar(pessoa['nome'])
-    apelido = _limpar(pessoa.get('apelido', ''))
-    if not apelido or '/' in nome:
-        return nome
-    return f"{nome.removesuffix(f' {apelido}')} /{apelido}/"
+def _gedcom_name(person: dict) -> str:
+    """Only the recorded surname goes between slashes. It is never inferred from the last word of the name."""
+    name = _clean(person['name'])
+    surname = _clean(person.get('surname', ''))
+    if not surname or '/' in name:
+        return name
+    return f"{name.removesuffix(f' {surname}')} /{surname}/"
 
 
-def validar(dados: dict) -> list[str]:
-    """Devolve a lista de problemas encontrados. Lista vazia significa válido."""
-    problemas: list[str] = []
-    pessoas = dados.get('pessoas', [])
-    familias = dados.get('familias', [])
+def validate(data: dict) -> list[str]:
+    """Return the list of problems found. An empty list means valid."""
+    problems: list[str] = []
+    people = data.get('people', [])
+    families = data.get('families', [])
 
-    if not pessoas:
-        problemas.append('sem pessoas')
+    if not people:
+        problems.append('no people')
 
-    ids = [p.get('id') for p in pessoas]
+    ids = [p.get('id') for p in people]
     if len(ids) != len(set(ids)):
-        problemas.append('identificadores de pessoa repetidos')
+        problems.append('duplicate person identifiers')
     for i in ids:
         if not re.fullmatch(r'P-\d{4}', i or ''):
-            problemas.append(f'identificador inválido: {i!r}')
+            problems.append(f'invalid identifier: {i!r}')
 
-    conhecidos = set(ids)
-    filhos_por_pessoa: dict[str, int] = {}
-    for fam in familias:
-        fid = fam.get('id', '?')
-        if not re.fullmatch(r'F-\d{4}', fid):
-            problemas.append(f'identificador de família inválido: {fid!r}')
-        for chave in ('marido_id', 'mulher_id'):
-            ref = fam.get(chave)
-            if ref and ref not in conhecidos:
-                problemas.append(f'{fid}: {chave} aponta para pessoa inexistente ({ref})')
-        for filho in fam.get('filhos', []):
-            if filho not in conhecidos:
-                problemas.append(f'{fid}: filho inexistente ({filho})')
-            filhos_por_pessoa[filho] = filhos_por_pessoa.get(filho, 0) + 1
-        if not fam.get('marido_id') and not fam.get('mulher_id'):
-            problemas.append(f'{fid}: família sem nenhum cônjuge')
+    known = set(ids)
+    families_per_child: dict[str, int] = {}
+    for family in families:
+        family_id = family.get('id', '?')
+        if not re.fullmatch(r'F-\d{4}', family_id):
+            problems.append(f'invalid family identifier: {family_id!r}')
+        for key in ('husband_id', 'wife_id'):
+            ref = family.get(key)
+            if ref and ref not in known:
+                problems.append(f'{family_id}: {key} points to a person who does not exist ({ref})')
+        for child in family.get('children', []):
+            if child not in known:
+                problems.append(f'{family_id}: child does not exist ({child})')
+            families_per_child[child] = families_per_child.get(child, 0) + 1
+        if not family.get('husband_id') and not family.get('wife_id'):
+            problems.append(f'{family_id}: family without any spouse')
 
-    for pessoa, n in filhos_por_pessoa.items():
+    for person, n in families_per_child.items():
         if n > 1:
-            problemas.append(f'{pessoa}: aparece como filho em {n} famílias')
+            problems.append(f'{person}: appears as a child in {n} families')
 
-    for pessoa in pessoas:
-        for evento in pessoa.get('eventos', []):
-            if 'data' in evento:
+    for person in people:
+        for event in person.get('events', []):
+            if 'date' in event:
                 try:
-                    data_gedcom(evento['data'], evento.get('qualificador', 'exata'))
-                except ValueError as erro:
-                    problemas.append(f'{pessoa.get("id")}: {erro}')
-    return problemas
+                    gedcom_date(event['date'], event.get('qualifier', 'exact'))
+                except ValueError as error:
+                    problems.append(f'{person.get("id")}: {error}')
+    return problems
 
 
-def gerar(dados: dict) -> str:
-    pessoas = dados['pessoas']
-    familias = dados.get('familias', [])
-    fontes = dados.get('fontes', [])
+def generate(data: dict) -> str:
+    people = data['people']
+    families = data.get('families', [])
+    sources = data.get('sources', [])
 
-    pai_de: dict[str, str] = {}
-    conjuge_de: dict[str, list[str]] = {}
-    for fam in familias:
-        for filho in fam.get('filhos', []):
-            pai_de[filho] = fam['id']
-        for chave in ('marido_id', 'mulher_id'):
-            if fam.get(chave):
-                conjuge_de.setdefault(fam[chave], []).append(fam['id'])
+    child_family_of: dict[str, str] = {}
+    spouse_families_of: dict[str, list[str]] = {}
+    for family in families:
+        for child in family.get('children', []):
+            child_family_of[child] = family['id']
+        for key in ('husband_id', 'wife_id'):
+            if family.get(key):
+                spouse_families_of.setdefault(family[key], []).append(family['id'])
 
-    linhas: list[str] = [
+    lines: list[str] = [
         '0 HEAD',
         '1 SOUR genealogia-pt',
         '2 VERS 1.0',
@@ -163,85 +163,85 @@ def gerar(dados: dict) -> str:
         '2 VERS 5.5.1',
         '2 FORM LINEAGE-LINKED',
         '1 CHAR UTF-8',
-        f'1 DATE {data_gedcom("2026-12-29")}',
+        f'1 DATE {gedcom_date("2026-12-29")}',
     ]
 
-    for fonte in fontes:
-        linhas.append(f'0 {_xref("S" + str(fonte["id"]))} SOUR')
-        if fonte.get('titulo'):
-            linhas.append(f'1 TITL {_limpar(fonte["titulo"])}')
-        if fonte.get('autor'):
-            linhas.append(f'1 AUTH {_limpar(fonte["autor"])}')
-        if fonte.get('publicacao'):
-            linhas.append(f'1 PUBL {_limpar(fonte["publicacao"])}')
-        if fonte.get('nota'):
-            linhas.append(f'1 NOTE {_limpar(fonte["nota"])}')
+    for source in sources:
+        lines.append(f'0 {_xref("S" + str(source["id"]))} SOUR')
+        if source.get('title'):
+            lines.append(f'1 TITL {_clean(source["title"])}')
+        if source.get('author'):
+            lines.append(f'1 AUTH {_clean(source["author"])}')
+        if source.get('publication'):
+            lines.append(f'1 PUBL {_clean(source["publication"])}')
+        if source.get('note'):
+            lines.append(f'1 NOTE {_clean(source["note"])}')
 
-    for pessoa in pessoas:
-        linhas.append(f'0 {_xref(pessoa["id"])} INDI')
-        linhas.append(f'1 NAME {_nome_gedcom(pessoa)}')
-        if pessoa.get('sexo') in ('M', 'F'):
-            linhas.append(f'1 SEX {pessoa["sexo"]}')
-        for evento in pessoa.get('eventos', []):
-            linhas.append(f'1 {evento["gedcom"]}')
-            if evento.get('data'):
-                linhas.append(f'2 DATE {data_gedcom(evento["data"], evento.get("qualificador", "exata"))}')
-            if evento.get('lugar'):
-                linhas.append(f'2 PLAC {_limpar(evento["lugar"])}')
-            if evento.get('fonte'):
-                linhas.append(f'2 SOUR {_xref("S" + str(evento["fonte"]))}')
-                if evento.get('pagina'):
-                    linhas.append(f'3 PAGE {_limpar(evento["pagina"])}')
-        if pessoa['id'] in pai_de:
-            linhas.append(f'1 FAMC {_xref(pai_de[pessoa["id"]])}')
-        for fam_id in conjuge_de.get(pessoa['id'], []):
-            linhas.append(f'1 FAMS {_xref(fam_id)}')
+    for person in people:
+        lines.append(f'0 {_xref(person["id"])} INDI')
+        lines.append(f'1 NAME {_gedcom_name(person)}')
+        if person.get('sex') in ('M', 'F'):
+            lines.append(f'1 SEX {person["sex"]}')
+        for event in person.get('events', []):
+            lines.append(f'1 {event["gedcom"]}')
+            if event.get('date'):
+                lines.append(f'2 DATE {gedcom_date(event["date"], event.get("qualifier", "exact"))}')
+            if event.get('place'):
+                lines.append(f'2 PLAC {_clean(event["place"])}')
+            if event.get('source'):
+                lines.append(f'2 SOUR {_xref("S" + str(event["source"]))}')
+                if event.get('page'):
+                    lines.append(f'3 PAGE {_clean(event["page"])}')
+        if person['id'] in child_family_of:
+            lines.append(f'1 FAMC {_xref(child_family_of[person["id"]])}')
+        for family_id in spouse_families_of.get(person['id'], []):
+            lines.append(f'1 FAMS {_xref(family_id)}')
 
-    for fam in familias:
-        linhas.append(f'0 {_xref(fam["id"])} FAM')
-        if fam.get('marido_id'):
-            linhas.append(f'1 HUSB {_xref(fam["marido_id"])}')
-        if fam.get('mulher_id'):
-            linhas.append(f'1 WIFE {_xref(fam["mulher_id"])}')
-        for filho in fam.get('filhos', []):
-            linhas.append(f'1 CHIL {_xref(filho)}')
-        casamento = fam.get('casamento') or {}
-        if casamento.get('data') or casamento.get('lugar'):
-            linhas.append('1 MARR')
-            if casamento.get('data'):
-                linhas.append(f'2 DATE {data_gedcom(casamento["data"])}')
-            if casamento.get('lugar'):
-                linhas.append(f'2 PLAC {_limpar(casamento["lugar"])}')
-            if casamento.get('fonte'):
-                linhas.append(f'2 SOUR {_xref("S" + str(casamento["fonte"]))}')
+    for family in families:
+        lines.append(f'0 {_xref(family["id"])} FAM')
+        if family.get('husband_id'):
+            lines.append(f'1 HUSB {_xref(family["husband_id"])}')
+        if family.get('wife_id'):
+            lines.append(f'1 WIFE {_xref(family["wife_id"])}')
+        for child in family.get('children', []):
+            lines.append(f'1 CHIL {_xref(child)}')
+        marriage = family.get('marriage') or {}
+        if marriage.get('date') or marriage.get('place'):
+            lines.append('1 MARR')
+            if marriage.get('date'):
+                lines.append(f'2 DATE {gedcom_date(marriage["date"])}')
+            if marriage.get('place'):
+                lines.append(f'2 PLAC {_clean(marriage["place"])}')
+            if marriage.get('source'):
+                lines.append(f'2 SOUR {_xref("S" + str(marriage["source"]))}')
 
-    linhas.append('0 TRLR')
-    return '\r\n'.join(linhas) + '\r\n'
+    lines.append('0 TRLR')
+    return '\r\n'.join(lines) + '\r\n'
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description='Gera GEDCOM 5.5.1 a partir de JSON.')
-    parser.add_argument('origem', type=Path, help='ficheiro JSON de família')
-    parser.add_argument('--out', type=Path, default=None, help='ficheiro .ged de saída')
-    parser.add_argument('--check', action='store_true', help='validar sem escrever')
+    parser = argparse.ArgumentParser(description='Generate GEDCOM 5.5.1 from JSON.')
+    parser.add_argument('source', type=Path, help='family JSON file')
+    parser.add_argument('--out', type=Path, default=None, help='output .ged file')
+    parser.add_argument('--check', action='store_true', help='validate without writing')
     args = parser.parse_args(argv)
 
-    dados = json.loads(args.origem.read_text(encoding='utf-8'))
-    problemas = validar(dados)
-    if problemas:
-        for p in problemas:
-            print(f'ERRO: {p}', file=sys.stderr)
+    data = json.loads(args.source.read_text(encoding='utf-8'))
+    problems = validate(data)
+    if problems:
+        for p in problems:
+            print(f'ERROR: {p}', file=sys.stderr)
         return 1
 
-    ged = gerar(dados)
+    ged = generate(data)
     if args.check:
-        print(f'{args.origem}: {len(dados["pessoas"])} pessoas, '
-              f'{len(dados.get("familias", []))} famílias, sem problemas')
+        print(f'{args.source}: {len(data["people"])} people, '
+              f'{len(data.get("families", []))} families, no problems')
         return 0
 
-    destino = args.out or args.origem.with_suffix('.ged')
-    destino.write_text(ged, encoding='utf-8', newline='')
-    print(f'escrito {destino} ({len(ged)} bytes)')
+    destination = args.out or args.source.with_suffix('.ged')
+    destination.write_text(ged, encoding='utf-8', newline='')
+    print(f'wrote {destination} ({len(ged)} bytes)')
     return 0
 
 

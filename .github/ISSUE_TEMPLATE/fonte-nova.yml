@@ -10,19 +10,19 @@ body:
         Sem o que se conseguiu ler e o nível alcançado, a ficha não entra no directório: um código
         200 não é verificação.
   - type: input
-    id: endereco
+    id: address
     attributes:
       label: Nome, instituição detentora e endereço
       placeholder: Arquivo Distrital de Bragança — https://…
     validations:
       required: true
   - type: textarea
-    id: cobre
+    id: coverage
     attributes:
       label: O que cobre
       description: Anos, fundos, território. Se não souber os limites, diga que não sabe — é informação útil.
   - type: textarea
-    id: leu
+    id: read
     attributes:
       label: O que conseguiu ler
       description: "Concreto: o que abriu, até onde chegou, o que a página dizia. «Parece bom» não é leitura."
@@ -30,7 +30,7 @@ body:
     validations:
       required: true
   - type: dropdown
-    id: nivel
+    id: level
     attributes:
       label: Em que nível
       description: O nível é o que se alcançou, não o que se esperava alcançar.
@@ -43,17 +43,17 @@ body:
     validations:
       required: true
   - type: textarea
-    id: erro
+    id: error
     attributes:
       label: Se ficou bloqueado, cole o erro exacto
       description: Código HTTP, mensagem, ou «ficou em A atualizar dados». Sem isto, não se distingue «indisponível» de «mudou de endereço».
   - type: textarea
-    id: como
+    id: how
     attributes:
       label: Como se pesquisa
       description: Passos concretos, do ecrã inicial até uma ficha. Se dependeu de um filtro ou de um campo, diga qual.
   - type: dropdown
-    id: testou
+    id: tested
     attributes:
       label: Testou a fonte?
       options:
@@ -64,7 +64,7 @@ body:
     validations:
       required: true
   - type: checkboxes
-    id: declaracoes
+    id: declarations
     attributes:
       label: Antes de enviar
       options:

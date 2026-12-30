@@ -138,7 +138,7 @@ behind every fact and the level reached, a timeline with the lives overlapped â€
 file, generated from the same JSON:
 
 ```bash
-python tools/arvore.py exemplos/familia.json -o exemplos/arvore.html
+python tools/tree.py exemplos/familia.json -o exemplos/arvore.html
 ```
 
 One HTML file comes out, CSS and JavaScript inside: two clicks, no internet, no account. Every bond

@@ -31,14 +31,15 @@ when it does not know.
 ## Start in three minutes
 
 1. **Open a new chat** in ChatGPT or Claude.
-2. **Send this, as it is.** The first line is the address; the rest tells the assistant what to open
+2. **Send this, as it is.** It starts with the address; the rest tells the assistant what to open
    there.
 3. **Answer one question.** Only one.
 
 ```
+Follow the method in this repository:
 https://github.com/TomasVSantos/genealogia-pt
 
-Follow this repository's method. Open these files, in this order:
+Open these files, in this order:
 
 1. AGENTS.md — the rules, and where the truth lives.
 2. PROTOCOLO.md — how to talk to me.
@@ -71,7 +72,7 @@ written next step — which is more than most trees have.
 | [`metodo/`](metodo/) | The method in thirteen modules, in European Portuguese. |
 | [`metodo/en/`](metodo/en/) | English working editions of every module. |
 | [`PROTOCOLO.md`](PROTOCOLO.md) | How the assistant works: one question at a time, no invented call numbers. |
-| [`fontes/`](fontes/) | 49 verified Portuguese sources, with access level and check date. |
+| [`fontes/`](fontes/) | 63 verified Portuguese sources, with access level and check date. |
 | [`casos/`](casos/) | Six real investigations, failures included. |
 | [`schemas/`](schemas/) | JSON schemas for sources, people, citations, research logs. |
 | [`exemplos/`](exemplos/) | GEDCOM, transcription, person cards and log, ready to copy. |
@@ -120,7 +121,7 @@ Fieldwork, not illustrations.
 
 ## Sources, and what "verified" means
 
-[`fontes/`](fontes/) holds 49 entries: the National Archive and DigitArq, the district archives,
+[`fontes/`](fontes/) holds 63 entries: the National Archive and DigitArq, the district archives,
 GeneaPT, Tombo.pt, FamilySearch, Arquivo.pt, the military archive's GERMIL project, Lisbon's Santa
 Casa, the Casa Comum newspaper archive, Madeira's Travessa and DRABL, the Azores archives, and the
 passport registers.
