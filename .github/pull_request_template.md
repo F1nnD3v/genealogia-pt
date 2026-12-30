@@ -1,18 +1,19 @@
-## O que muda
+## What changed
 
-Uma frase.
+Summarise the change in English.
 
-## Porquê
+## Why
 
-Que problema resolve. Se é uma fonte nova, o que conseguiu ler e em que nível.
+Explain the problem this solves. For a new source, say what you read and which evidence level you reached.
 
-## Verificação
+## Verification
 
-- [ ] `python -m unittest discover -s tests` passa
-- [ ] `python tools/build.py` corrido e `docs/` incluído no commit
-- [ ] Se é conteúdo novo, tem citação ou fonte
-- [ ] Se é uma fonte, o `evidence` descreve o que se viu, não o que se esperava
+- [ ] `python tools/check_hidden_text.py` passes.
+- [ ] `python -m unittest discover -s tests` passes.
+- [ ] Ran `python tools/build.py` and included any changes under `docs/`.
+- [ ] Added citations or sources for new content where applicable.
+- [ ] For source updates, `evidence` describes what was actually read or why access was blocked.
 
-## Notas
+## Notes
 
-O que ficou por fazer, se ficou.
+List anything still to verify.
