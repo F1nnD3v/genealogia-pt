@@ -54,8 +54,7 @@ Then the signs: a tilde abbreviates a nasal (`que`, `nao`); a stroke over a word
 ## Numbers and dates
 
 - Years in Arabic numerals from the 16th century, but `1` looks like `l` and `7` often has a bar.
-- Months written out, or abbreviated: **`8bro` = October**, `9bro` = November, `10bro` = November or
-  December (ambiguous: check the book's sequence), `Xbro` = December.
+- Months written out, or abbreviated: `7bro` = September, **`8bro` = October**, `9bro` = November, `10bro` and `Xbro` = December. `7bro` is September, not July, because these numbers come from the Latin names of the months.
 - Ages: "aged forty-five years" or "de 45 annos". Approximate unless it says "completos".
 
 A check that saves years of error: **confirm the year against the book's date range and the neighbouring

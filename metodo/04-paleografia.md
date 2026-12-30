@@ -62,8 +62,7 @@ que se tornam invisíveis: `S.ᵗᵒ` = Santo, `R.ᵗᵉ` = Reverendo, `Fr.ᵒ` 
 ## Números e datas
 
 - Os anos aparecem em arábico a partir do século XVI, mas com `1` parecido a `l` e `7` com barra.
-- Os meses vêm escritos, ou abreviados: **`8bro` = Outubro**, `9bro` = Novembro, `10bro` =
-  Novembro ou Dezembro (ambíguo: confirme pela sequência do livro), `Xbro` = Dezembro.
+- Os meses vêm escritos, ou abreviados: `7bro` = Setembro, **`8bro` = Outubro**, `9bro` = Novembro, `10bro` e `Xbro` = Dezembro. `7bro` é Setembro, não Julho, porque estes números vêm dos nomes latinos dos meses.
 - «Aos doze dias do mês» aparece por extenso; «12» aparece pouco.
 - Idades: «de idade de quarenta e cinco anos» ou «de 45 annos». Trate como aproximação, salvo se
   o assento disser «completos».
