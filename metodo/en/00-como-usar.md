@@ -24,8 +24,7 @@ One thing: the block in
 It starts with the repository address; the rest tells the assistant what to open there.
 
 The assistant opens `AGENTS.md` (the rules), `PROTOCOLO.md` (how to talk to you) and the method, and
-from then on picks the module it needs. There is no block per situation, and no prompt to choose:
-the choice was the part that went wrong.
+from then on picks the module it needs.
 
 If the account cannot open links — common on phones and free plans — the assistant says so on the
 first line. The fallback is to paste the single-file guide in parts.

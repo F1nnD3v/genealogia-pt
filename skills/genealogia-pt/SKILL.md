@@ -109,9 +109,7 @@ Full directory, with coverage and access notes: [`referencias/fontes.md`](refere
 
 ## Where to go next — the thirteen modules
 
-One row per module: our surface is thirteen modules, not seventeen skills. There is no prompt to
-choose from, either — the person sends the repository link, and you are reading this because you
-followed it. That is the whole routing.
+One row per module. Open the one that matches the person's situation.
 
 | # | Situation | Module |
 | --- | --- | --- |
