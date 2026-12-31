@@ -1,6 +1,9 @@
 """Research plans are private leads, never evidence."""
 import json
+import os
 from pathlib import Path
+import subprocess
+import sys
 import tempfile
 import unittest
 
@@ -72,6 +75,17 @@ class ResearchTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 plan(self.case)
             del person['deceased']
+
+    def test_output_does_not_depend_on_the_local_code_page(self):
+        self.case['target']['name'] = 'Иван Петров'
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / 'case.json'
+            path.write_text(json.dumps(self.case), encoding='utf-8')
+            result = subprocess.run([sys.executable, str(ROOT / 'tools/research.py'), str(path)],
+                                    env=dict(os.environ, PYTHONIOENCODING='cp1252', PYTHONUTF8='0'),
+                                    capture_output=True, timeout=60)
+        self.assertEqual(0, result.returncode, result.stderr.decode('utf-8', 'replace'))
+        self.assertIn('Иван Петров', json.loads(result.stdout.decode('utf-8'))['variants'])
 
     def test_initials_and_ambiguity(self):
         self.assertGreater(similarity('A. Silva', 'Ana Maria Silva'),
