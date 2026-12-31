@@ -602,14 +602,14 @@ def build(destination: Path = DOCS) -> dict:
         body = render(text, rel)
         depth = rel.count('/')
         if rel.startswith('metodo/en/'):
-            lang, locale = 'en', 'en_GB'
+            lang, locale, subject = 'en', 'en_GB', 'Portuguese genealogy method'
         else:
-            lang, locale = 'pt-PT', 'pt_PT'
+            lang, locale, subject = 'pt-PT', 'pt_PT', 'método de genealogia portuguesa'
         output = rel[:-3] + '.html'
         if output.endswith('README.html'):
             output = output.replace('README.html', 'index.html')
         emit(output, page(shell, title=title + ' · Raízes',
-                           description=f'{title} — método de genealogia portuguesa.',
+                           description=f'{title} — {subject}.',
                            body=f'<section class="wrap doc">{body}</section>',
                            depth=depth, lang=lang, locale=locale))
 

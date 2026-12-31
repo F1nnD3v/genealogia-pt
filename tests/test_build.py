@@ -140,6 +140,14 @@ class BuildTests(unittest.TestCase):
                 self.assertIn('<meta name="description"', text)
                 self.assertRegex(text, r'<html lang="(pt-PT|en)"')
 
+    def test_description_is_in_the_language_of_the_page(self):
+        for page in sorted((DOCS / 'metodo').rglob('*.html')):
+            with self.subTest(page=str(page.relative_to(DOCS))):
+                text = page.read_text(encoding='utf-8')
+                english = '<html lang="en"' in text
+                self.assertEqual(3 * english, text.count('Portuguese genealogy method.">'))
+                self.assertEqual(3 * (not english), text.count('método de genealogia portuguesa.">'))
+
     def test_translations_link_to_each_other(self):
         """Search engines ignore the pair unless both pages exist and name each other."""
         found = {}
