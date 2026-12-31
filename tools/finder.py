@@ -26,6 +26,11 @@ PARISHES = {
     'ad-viseu': ('Calde', 1600, 1911),
 }
 
+# Offered with their region, since names such as Santa Maria are also those of many parishes.
+ISLANDS = [*(f'{island}, Açores' for island in (
+    'Corvo', 'Faial', 'Flores', 'Graciosa', 'Pico', 'Santa Maria', 'São Jorge', 'São Miguel', 'Terceira')),
+    'Funchal, Madeira', 'Porto Santo, Madeira']
+
 
 def finder(sources: list[dict], en: bool) -> str:
     def tr(pt, english):
@@ -33,7 +38,7 @@ def finder(sources: list[dict], en: bool) -> str:
 
     by_id = {source['id']: source for source in sources}
     routes = {}
-    places = ['Madeira', 'Açores']
+    places = ['Madeira', 'Açores', *ISLANDS]
     for key in [*PARISHES, 'tombo-pt', 'travessa', 'drabl', 'acores-portal',
                 'passaportes', 'passaportes-aveiro', 'digitarq', 'registo-civil']:
         source = by_id[key]
