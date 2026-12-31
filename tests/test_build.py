@@ -166,6 +166,19 @@ class BuildTests(unittest.TestCase):
                 for other in links.values():
                     self.assertEqual(links, found[other])
 
+    def test_menu_switches_language_on_the_same_page(self):
+        for page, link in {
+            'index.html': '<a href="en/index.html" lang="en">English</a>',
+            'en/index.html': '<a href="../index.html" lang="pt-PT">Português</a>',
+            'metodo/01-entrevista.html': '<a href="en/01-entrevista.html" lang="en">English</a>',
+            'metodo/en/01-entrevista.html': '<a href="../01-entrevista.html" lang="pt-PT">Português</a>',
+            'metodo/en/index.html': '<a href="../index.html" lang="pt-PT">Português</a>',
+            # A page with no translation still offers the English home page.
+            'casos/oleiros.html': '<a href="../en/index.html" lang="en">English</a>',
+        }.items():
+            with self.subTest(page=page):
+                self.assertIn(link, (DOCS / page).read_text(encoding='utf-8'))
+
     def test_canonical_version_of_an_index_is_the_folder(self):
         """One page, one address: it is what a share card identifies itself by."""
         for page in site_pages():

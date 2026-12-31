@@ -154,7 +154,7 @@ def page(shell: str, *, title: str, description: str, body: str, depth: int,
       <a href="{{root}}en/index.html#investigar">Archives</a>
       <a href="{{root}}en/index.html#continuar">Notebook</a>
       <a href="{{root}}metodo/en/index.html">Method</a>
-      <a href="{{root}}index.html" lang="pt-PT">Português</a></nav>""", shell, flags=re.S)
+      <a href="{{translation}}" lang="pt-PT">Português</a></nav>""", shell, flags=re.S)
         shell = re.sub(r'<footer .*?</footer>', """<footer class="site"><div class="wrap">
       <a href="{{root}}metodo/en/08-privacidade.html">Privacy</a> ·
       <a href="{{root}}metodo/en/12-roteiro.html">First hour</a> ·
@@ -180,15 +180,25 @@ def address(rel: str) -> str:
     return BASE_URL + (rel[:-len('index.html')] if rel.endswith('index.html') else rel)
 
 
+# Each Portuguese page that has an English one.
+TRANSLATIONS = {'index.html': 'en/index.html', 'metodo/index.html': 'metodo/en/index.html',
+                **{f'metodo/{slug}.html': f'metodo/en/{slug}.html' for slug, _ in MODULES}}
+
+
 def alternates(rel: str) -> str:
     """Links between a page and its translation. A page with no translation gets none."""
-    pairs = {'index.html': 'en/index.html', 'metodo/index.html': 'metodo/en/index.html'}
-    pairs.update({f'metodo/{slug}.html': f'metodo/en/{slug}.html' for slug, _ in MODULES})
-    for portuguese, english in pairs.items():
+    for portuguese, english in TRANSLATIONS.items():
         if rel in (portuguese, english):
             return (f'<link rel="alternate" hreflang="pt-PT" href="{address(portuguese)}">\n'
                     f'<link rel="alternate" hreflang="en" href="{address(english)}">\n')
     return ''
+
+
+def translation(rel: str) -> str:
+    """Relative link to the same page in the other language, or to the English home page."""
+    to_portuguese = {english: portuguese for portuguese, english in TRANSLATIONS.items()}
+    other = to_portuguese.get(rel) or TRANSLATIONS.get(rel, 'en/index.html')
+    return posixpath.relpath(other, posixpath.dirname(rel) or '.')
 
 
 # --------------------------------------------------------------------------- guide
@@ -538,7 +548,8 @@ def build(destination: Path = DOCS) -> dict:
 
     def emit(rel: str, text: str) -> None:
         path = destination / rel
-        write(path, text.replace('{{absolute}}', address(rel)).replace('{{alternates}}', alternates(rel)))
+        write(path, text.replace('{{absolute}}', address(rel)).replace('{{alternates}}', alternates(rel))
+              .replace('{{translation}}', translation(rel)))
         generated.append(path)
 
     if destination.exists():
