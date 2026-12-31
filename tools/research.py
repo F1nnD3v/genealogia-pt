@@ -5,6 +5,7 @@ from difflib import SequenceMatcher
 import json
 from pathlib import Path
 import re
+import sys
 import unicodedata
 
 # Only expand explicitly selected languages. Preserve the supplied form first.
@@ -213,5 +214,7 @@ if __name__ == '__main__':
     parser.add_argument('case', type=Path)
     parser.add_argument('--record', type=Path, help='Private JSON observation file')
     args = parser.parse_args()
+    # On Windows a pipe uses the local code page, which has no Cyrillic or Chinese letters.
+    sys.stdout.reconfigure(encoding='utf-8')
     observation = json.loads(args.record.read_text(encoding='utf-8')) if args.record else None
     print(json.dumps(resume(args.case, observation), indent=2, ensure_ascii=False))
