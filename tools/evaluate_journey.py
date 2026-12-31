@@ -46,6 +46,8 @@ def evaluate(browser, axe, width, directory):
             ('Madeira', 1950, 'marriage', '1860'),
             ('Lisboa', 1880, 'passport', '1839'),
             ('Lisbon', 1880, 'passport', '1839'),
+            ('Sertã, Castelo Branco', 1890, 'birth', '1842'),
+            ('Pico, Açores, Portugal', 1890, 'birth', 'blocked' if en else 'bloqueado'),
             ('<unknown>', 1890, 'birth', 'No reliable' if en else 'Sem correspondência')
         ]:
             page.fill('#finder-place', place)
