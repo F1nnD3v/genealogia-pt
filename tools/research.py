@@ -194,7 +194,9 @@ def resume(path, entry=None):
     log = path.with_suffix(path.suffix + '.jsonl')
     history = case.setdefault('history', [])
     if log.exists():
-        history.extend(json.loads(line) for line in log.read_text(encoding='utf-8').splitlines())
+        # A note may hold other line separators, such as U+2028, so only newlines end an entry.
+        with log.open(encoding='utf-8') as stream:
+            history.extend(json.loads(line) for line in stream)
     if entry is None:
         return plan(case)
     entry.setdefault('date', date.today().isoformat())

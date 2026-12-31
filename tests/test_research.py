@@ -64,6 +64,16 @@ class ResearchTests(unittest.TestCase):
                 resume(path, dict(status='found'))
             self.assertEqual(len(resume(path)['history']), 3)
 
+    def test_history_keeps_unusual_line_separators(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / 'case.json'
+            path.write_bytes(EXAMPLE.read_bytes())
+            note = 'First line\u2028second line\x85third line\nfourth line'
+            resume(path, dict(query='Pasted text', status='searched', note=note))
+            resume(path, dict(query='Another', status='searched', note='No entry in range'))
+            self.assertEqual([note, 'No entry in range'],
+                             [entry['note'] for entry in resume(path)['history']])
+
     def test_privacy(self):
         for flag in (False, None, 'true', 1):
             with self.assertRaises(ValueError):
